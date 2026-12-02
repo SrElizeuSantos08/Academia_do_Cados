@@ -44,10 +44,10 @@ sql.close();
 // the video; expose server feedback and release the guard after a failed attempt.
 const portal = read('public/portal.js');
 const home = read('public/index.html');
-assert(home.includes('id="nexo"') && home.includes('assets/bbs-mascote-nexo.webp'));
-assert(home.includes('Nexo representa a conexão entre conhecimento, tecnologia e proteção digital'));
-assert((portal.match(/src="\/assets\/bbs-mascote-nexo\.webp"/g)||[]).length>=2 && portal.includes('bbs-mascote-nexo-avatar.webp'),'Nexo appears on both dashboards, with a portrait in support');
-assert(portal.includes('Nexo conecta conhecimento, tecnologia e proteção digital e acompanha a jornada de aprendizagem.'));
+assert(home.includes('id="bbs-guardiao"') && home.includes('assets/bbs-mascote-bbs-guardiao.webp'));
+assert(home.includes('BBS Guardião representa a conexão entre conhecimento, tecnologia e proteção digital'));
+assert((portal.match(/src="\/assets\/bbs-mascote-bbs-guardiao\.webp"/g)||[]).length>=2 && portal.includes('bbs-mascote-bbs-guardiao-avatar.webp'),'BBS Guardião appears on both dashboards, with a portrait in support');
+assert(portal.includes('BBS Guardião conecta conhecimento, tecnologia e proteção digital e acompanha a jornada de aprendizagem.'));
 const helper = portal.slice(portal.indexOf('let quizSubmitting='),portal.indexOf('function renderClassroom('));
 let marked = 0, calls = 0, ended = false, highlighted = false;
 const result = { textContent: '' }, button = { disabled: false };

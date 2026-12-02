@@ -81,15 +81,15 @@ body:has(.hero):not(:has(.top)) { background: var(--bbs-paper); }
 .visual-bottom { color: #617076; }
 .topic-strip { flex-wrap: wrap; gap: 18px 34px; padding: 17px 24px; border-color: var(--bbs-line); background: #fff; color: #536168; font-size: 9px; letter-spacing: 1.25px; }
 .topic-strip b { color: var(--bbs-gold-dark); }
-.intro, .course-section, .method, .faq, .partners, .nexo-home { width: min(100%, 1320px); }
+.intro, .course-section, .method, .faq, .partners, .bbs-guardiao-home { width: min(100%, 1320px); }
 .intro { padding-top: 84px; padding-bottom: 80px; }
-.intro>.eyebrow, .course-section .eyebrow, .method .eyebrow, .faq .eyebrow, .partners .eyebrow, .nexo-home .eyebrow { color: #765b1b; }
+.intro>.eyebrow, .course-section .eyebrow, .method .eyebrow, .faq .eyebrow, .partners .eyebrow, .bbs-guardiao-home .eyebrow { color: #765b1b; }
 h2 { color: var(--bbs-graphite); }
 .intro h2 span { color: var(--bbs-petrol); }
-.intro p, .method p, .course-copy p, .faq p, .partners > p, .nexo-home p { color: #58666b; }
+.intro p, .method p, .course-copy p, .faq p, .partners > p, .bbs-guardiao-home p { color: #58666b; }
 .course-section { padding-top: 12px; padding-bottom: 74px; }
 .section-heading { align-items: end; }
-.section-heading h2, .method > h2, .faq > h2, .partners h2, .nexo-home-copy h2 { color: var(--bbs-graphite); }
+.section-heading h2, .method > h2, .faq > h2, .partners h2, .bbs-guardiao-home-copy h2 { color: var(--bbs-graphite); }
 .badge { border-color: #d6c58d; background: #fbf7e9; color: #6e551a; }
 .course-feature { grid-template-columns: minmax(250px,.75fr) minmax(0,1.25fr); border-color: #d7dfdd; border-radius: 18px; background: #fff; box-shadow: 0 12px 34px #1830330c; }
 .course-feature:hover { border-color: #b89b50; }
@@ -127,14 +127,14 @@ h2 { color: var(--bbs-graphite); }
 .partner-card.bbs { background: var(--bbs-graphite); border-color: var(--bbs-graphite); }
 .partner-card.bbs span { color: #e4d08e; }
 .partner-card.bug span { color: #536168; }
-.nexo-home { border-color: #dce1df; }
-.nexo-stage { border-color: #d7dfdd; border-radius: 22px; background: radial-gradient(circle at 50% 42%, #e7eeeb 0,#f6f7f5 62%,#e9efed 100%); box-shadow: 0 16px 42px #17313912; }
-.nexo-orbit { border-color: #c9a84c58; box-shadow: 0 0 24px #c9a84c12,inset 0 0 24px #c9a84c0a; }
-.nexo-orbit:before { border-color: #12343b24; }
-.nexo-scan { background: linear-gradient(180deg,transparent 40%,#c9a84c18 50%,transparent 61%); }
-.nexo-spark { background: var(--bbs-gold); box-shadow: 0 0 14px 4px #c9a84c55; }
-.nexo-signals { color: #45565b; }
-.nexo-signals b { color: var(--bbs-gold-dark); }
+.bbs-guardiao-home { border-color: #dce1df; }
+.bbs-guardiao-stage { border-color: #d7dfdd; border-radius: 22px; background: radial-gradient(circle at 50% 42%, #e7eeeb 0,#f6f7f5 62%,#e9efed 100%); box-shadow: 0 16px 42px #17313912; }
+.bbs-guardiao-orbit { border-color: #c9a84c58; box-shadow: 0 0 24px #c9a84c12,inset 0 0 24px #c9a84c0a; }
+.bbs-guardiao-orbit:before { border-color: #12343b24; }
+.bbs-guardiao-scan { background: linear-gradient(180deg,transparent 40%,#c9a84c18 50%,transparent 61%); }
+.bbs-guardiao-spark { background: var(--bbs-gold); box-shadow: 0 0 14px 4px #c9a84c55; }
+.bbs-guardiao-signals { color: #45565b; }
+.bbs-guardiao-signals b { color: var(--bbs-gold-dark); }
 
 /* Company, login and legal pages share the same surface and type scale. */
 .company-hero { background: radial-gradient(ellipse at 86% 18%,#c9a84c14,transparent 48%); }
@@ -252,7 +252,7 @@ body:has(#view) { background: #f2f4f3; color: var(--bbs-ink); }
   .terminal { margin-inline: 12px; padding: 14px; }
   .topic-strip { justify-content: center; gap: 10px 16px; padding: 15px 18px; font-size: 8px; }
   .topic-strip b { display: none; }
-  .intro, .course-section, .method, .faq, .partners, .nexo-home { padding-left: 22px; padding-right: 22px; }
+  .intro, .course-section, .method, .faq, .partners, .bbs-guardiao-home { padding-left: 22px; padding-right: 22px; }
   .intro { grid-template-columns: 1fr; gap: 8px; padding-top: 54px; padding-bottom: 52px; }
   .course-feature { grid-template-columns: 1fr; }
   .course-art { min-height: 205px; }
@@ -310,7 +310,7 @@ html[data-theme="dark"] .terminal{background:#101713;border-color:#34413a;color:
 html[data-theme="dark"] .terminal p{color:#d1dbd4}
 html[data-theme="dark"] .terminal-label,html[data-theme="dark"] .hero-copy .eyebrow,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .live{color:#dfc66f}
 html[data-theme="dark"] .topic-strip{background:#1b2420;border-color:#34413a;color:#c1ccc5}
-html[data-theme="dark"] .intro h2,html[data-theme="dark"] .nexo-home-copy h2{color:#edf2ed}
+html[data-theme="dark"] .intro h2,html[data-theme="dark"] .bbs-guardiao-home-copy h2{color:#edf2ed}
 html[data-theme="dark"] .course-feature,html[data-theme="dark"] .steps article,html[data-theme="dark"] .faq details,html[data-theme="dark"] .partner-card:not(.bbs),html[data-theme="dark"] .planner form,html[data-theme="dark"] .legal-page article,html[data-theme="dark"] .support-dialog{background:#1b2420;border-color:#34413a;color:#edf2ed;box-shadow:0 12px 36px #0004}
 html[data-theme="dark"] .badge{background:#302a18;border-color:#806b35;color:#f0d46d}
 html[data-theme="dark"] .tags span{border-color:#435148;color:#d3ddd6}
