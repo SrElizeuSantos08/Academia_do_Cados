@@ -45,6 +45,7 @@ sql.close();
 const portal = read('public/portal.js');
 const home = read('public/index.html');
 assert(home.includes('id="nexo"') && home.includes('assets/bbs-mascote-nexo.webp'));
+assert(home.includes('Nexo representa a conexão entre conhecimento, tecnologia e proteção digital'));
 assert((portal.match(/src="\/assets\/bbs-mascote-nexo\.webp"/g)||[]).length>=2 && portal.includes('bbs-mascote-nexo-avatar.webp'),'Nexo appears on both dashboards, with a portrait in support');
 assert(portal.includes('Nexo conecta conhecimento, tecnologia e proteção digital e acompanha a jornada de aprendizagem.'));
 const helper = portal.slice(portal.indexOf('let quizSubmitting='),portal.indexOf('function renderClassroom('));
