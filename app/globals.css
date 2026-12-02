@@ -19,38 +19,38 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --card: #ffffff;
-  --card-foreground: #171717;
-  --popover: #ffffff;
-  --popover-foreground: #171717;
-  --primary: #171717;
-  --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-  --accent: #f5f5f5;
-  --accent-foreground: #171717;
+  --background: #F4F5F4;
+  --foreground: #24272B;
+  --card: #FFFFFF;
+  --card-foreground: #24272B;
+  --popover: #FFFFFF;
+  --popover-foreground: #24272B;
+  --primary: #C9A84C;
+  --primary-foreground: #101113;
+  --secondary: #EAECED;
+  --secondary-foreground: #24272B;
+  --muted: #EAECED;
+  --muted-foreground: #667076;
+  --accent: #12343B;
+  --accent-foreground: #F2F3F4;
   --destructive: #e7000b;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a1a1a1;
-  --chart-1: #f54900;
-  --chart-2: #009689;
-  --chart-3: #104e64;
-  --chart-4: #ffb900;
-  --chart-5: #fe9a00;
+  --border: #D8DCDE;
+  --input: #D8DCDE;
+  --ring: #8A6A1E;
+  --chart-1: #E8C84A;
+  --chart-2: #12343B;
+  --chart-3: #12343B;
+  --chart-4: #C9A84C;
+  --chart-5: #8A6A1E;
   --radius: 0.625rem;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #171717;
-  --sidebar-primary: #171717;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #171717;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #a1a1a1;
+  --sidebar: #101113;
+  --sidebar-foreground: #F2F3F4;
+  --sidebar-primary: #C9A84C;
+  --sidebar-primary-foreground: #101113;
+  --sidebar-accent: #24272B;
+  --sidebar-accent-foreground: #E8C84A;
+  --sidebar-border: #34383C;
+  --sidebar-ring: #8A6A1E;
 }
 
 @theme inline {
@@ -89,49 +89,49 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: Inter, Poppins, "Aptos", "Segoe UI", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --card: #171717;
-    --card-foreground: #ededed;
-    --popover: #171717;
-    --popover-foreground: #ededed;
-    --primary: #ededed;
-    --primary-foreground: #171717;
-    --secondary: #262626;
-    --secondary-foreground: #ededed;
-    --muted: #262626;
-    --muted-foreground: #a1a1a1;
-    --accent: #262626;
-    --accent-foreground: #ededed;
+    --background: #101113;
+    --foreground: #F2F3F4;
+    --card: #24272B;
+    --card-foreground: #F2F3F4;
+    --popover: #24272B;
+    --popover-foreground: #F2F3F4;
+    --primary: #C9A84C;
+    --primary-foreground: #101113;
+    --secondary: #24272B;
+    --secondary-foreground: #F2F3F4;
+    --muted: #24272B;
+    --muted-foreground: #A9AEB1;
+    --accent: #12343B;
+    --accent-foreground: #F2F3F4;
     --destructive: #ff6467;
-    --border: #ffffff1a;
-    --input: #ffffff26;
-    --ring: #737373;
-    --chart-1: #8e51ff;
-    --chart-2: #00bc7d;
-    --chart-3: #fe9a00;
-    --chart-4: #ad46ff;
-    --chart-5: #ff2056;
-    --sidebar: #171717;
-    --sidebar-foreground: #ededed;
-    --sidebar-primary: #8e51ff;
-    --sidebar-primary-foreground: #ededed;
-    --sidebar-accent: #262626;
-    --sidebar-accent-foreground: #ededed;
-    --sidebar-border: #ffffff1a;
-    --sidebar-ring: #737373;
+    --border: #34383C;
+    --input: #3A3F43;
+    --ring: #8A6A1E;
+    --chart-1: #E8C84A;
+    --chart-2: #12343B;
+    --chart-3: #C9A84C;
+    --chart-4: #8A6A1E;
+    --chart-5: #C9A84C;
+    --sidebar: #101113;
+    --sidebar-foreground: #F2F3F4;
+    --sidebar-primary: #C9A84C;
+    --sidebar-primary-foreground: #101113;
+    --sidebar-accent: #24272B;
+    --sidebar-accent-foreground: #E8C84A;
+    --sidebar-border: #34383C;
+    --sidebar-ring: #8A6A1E;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Inter, Poppins, "Aptos", "Segoe UI", Arial, sans-serif;
 }
