@@ -20,7 +20,7 @@ sql.exec(read('tests/fixtures/local-drizzle/' + journal.entries[0].tag + '.sql')
 const legacy = structuredClone(historicalModules);
 for(const module of legacy)for(const lesson of module.lessons){lesson.quiz.splice(1);delete lesson.materials;}
 sql.prepare('INSERT INTO courses(id,title,body,updated) VALUES(?,?,?,?)').run(pilotCourse.id, pilotCourse.title, JSON.stringify(legacy), '2026-10-15');
-sql.prepare('INSERT INTO people(id,login_email,email,name,ra,created) VALUES(?,?,?,?,?,?)').run('original-user','osmar.cabral@bugbusters.com.br','osmar.cabral@bugbusters.com.br','Osmar Cabral','AC-OLD','2026-10-15');
+sql.prepare('INSERT INTO people(id,login_email,email,name,ra,created) VALUES(?,?,?,?,?,?)').run('original-user','aluno.teste@example.test','aluno.teste@example.test','Estudante de Teste','AC-OLD','2026-10-15');
 sql.prepare('INSERT INTO enrollments VALUES(?,?,?)').run('original-user',pilotCourse.id,'2026-10-15');
 sql.prepare('INSERT INTO progress VALUES(?,?,?,?,?,?,?)').run('original-user',pilotCourse.id,'pilot-l1',42,1,100,'2026-10-15');
 sql.prepare('INSERT INTO certificates VALUES(?,?,?,?,?,?)').run('original-certificate','original-user',pilotCourse.id,'pilot-m1','{"ra":"AC-OLD"}','2026-10-15');
@@ -31,7 +31,7 @@ assert.deepEqual(migrated[0].lessons[0].quiz, historicalModules[0].lessons[0].qu
 assert.deepEqual(migrated[0].lessons[0].materials, pilotCourse.modules[0].lessons[0].materials);
 assert.deepEqual(migrated.slice(1), historicalModules.slice(1));
 assert.deepEqual(['enrollments','progress','certificates'].map(table => sql.prepare('SELECT * FROM ' + table).all()), history);
-assert.equal(sql.prepare('SELECT ra FROM people').get().ra,'AC-2026-0003');
+assert.equal(sql.prepare('SELECT ra FROM people').get().ra,'AC-2026-0007');
 assert.equal(validateModules(migrated, pilotCourse.id)[0].lessons[0].materials.length,1);
 assert.throws(() => validateModules(migrated, 'other-course'), /Material não autorizado/);
 sql.exec(read('tests/fixtures/local-drizzle/0004_aula01_video_and_quiz.sql'));
@@ -44,9 +44,9 @@ sql.close();
 // the video; expose server feedback and release the guard after a failed attempt.
 const portal = read('public/portal.js');
 const home = read('public/index.html');
-assert(home.includes('id="sentinela"') && home.includes('assets/mascote-sentinela.webp'));
-assert((portal.match(/src="\/assets\/mascote-sentinela\.webp"/g)||[]).length>=3,'Mascot appears on both dashboards and support');
-assert(portal.includes('Sentinela é o mascote e guia visual da plataforma.'));
+assert(home.includes('id="nexo"') && home.includes('assets/bbs-mascote-nexo.webp'));
+assert((portal.match(/src="\/assets\/bbs-mascote-nexo\.webp"/g)||[]).length>=2 && portal.includes('bbs-mascote-nexo-avatar.webp'),'Nexo appears on both dashboards, with a portrait in support');
+assert(portal.includes('Nexo conecta conhecimento, tecnologia e proteção digital e acompanha a jornada de aprendizagem.'));
 const helper = portal.slice(portal.indexOf('let quizSubmitting='),portal.indexOf('function renderClassroom('));
 let marked = 0, calls = 0, ended = false, highlighted = false;
 const result = { textContent: '' }, button = { disabled: false };
