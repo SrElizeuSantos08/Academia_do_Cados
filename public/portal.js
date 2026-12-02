@@ -23,12 +23,12 @@ function moduleAchievement(c,m){return moduleComplete(c,m)?moduleBadges.forModul
 function lessonRecognition(c,l){
  const p=progress(c.id,l.id);if(!p?.done)return '';
  const badge=moduleBadges.forModule(c.id,l.module);
- return `<article class="lesson-award"><img src="${esc(badge?.image||'/assets/favicon.svg')}" alt="Selo digital da aula"><div><div class="eyebrow">✓ AULA CONCLUÍDA · SELO DIGITAL</div><h3>${esc(l.title)}</h3><p>${esc(S.me.name)} · progresso registrado${p.score==null?'':' · aproveitamento '+p.score+'%'}</p></div></article>`;
+ return `<article class="lesson-award"><img src="${esc(badge?.image||'/assets/favicon.svg?v=20261202-bbs-academy')}" alt="Selo digital da aula"><div><div class="eyebrow">✓ AULA CONCLUÍDA · SELO DIGITAL</div><h3>${esc(l.title)}</h3><p>${esc(S.me.name)} · progresso registrado${p.score==null?'':' · aproveitamento '+p.score+'%'}</p></div></article>`;
 }
 function courseRecognition(c){
  const state=c.certification;if(c.development&&!isStaff()||!state?.ready)return '';
  if(!state.passed)return `<section class="card"><div class="eyebrow">ÚLTIMA ETAPA</div><h3>Todos os módulos concluídos</h3><p>Faça a avaliação de fechamento de ${esc(c.title)} para conquistar o certificado final. Mínimo de ${state.minimumScore}%.</p>${state.available?btn('Realizar avaliação final →','course-assessment',c.id):'<p>Avaliação de fechamento em preparação.</p>'}</section>`;
- return `<article class="course-finish"><div class="finish-plaque"><img class="finish-mark" src="/assets/favicon.svg" alt=""><div class="eyebrow">FORMAÇÃO CONCLUÍDA · ${esc(c.level)}</div><h2>Conhecimento para agir.</h2><div class="finish-name">${esc(S.me.name)}</div><p>${esc(c.title)}</p><p>${Number(hours(c)).toLocaleString('pt-BR')} horas · avaliação final: ${state.score}%<br>Todos os módulos e avaliações concluídos.</p><div class="actions">${btn('Emitir certificado do curso →','issue-cert',c.id+'|course')}</div></div></article>`;
+ return `<article class="course-finish"><div class="finish-plaque"><img class="finish-mark" src="/assets/favicon.svg?v=20261202-bbs-academy" alt=""><div class="eyebrow">FORMAÇÃO CONCLUÍDA · ${esc(c.level)}</div><h2>Conhecimento para agir.</h2><div class="finish-name">${esc(S.me.name)}</div><p>${esc(c.title)}</p><p>${Number(hours(c)).toLocaleString('pt-BR')} horas · avaliação final: ${state.score}%<br>Todos os módulos e avaliações concluídos.</p><div class="actions">${btn('Emitir certificado do curso →','issue-cert',c.id+'|course')}</div></div></article>`;
 }
 async function openClosingAssessment(cid){
  const data=await api('course-assessment?course='+encodeURIComponent(cid));
