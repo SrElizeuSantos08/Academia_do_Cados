@@ -26,7 +26,7 @@ Deno.serve(async (request:Request)=>{
  let commitResponse:Response;
  try{
   commitResponse=await fetch(`https://api.github.com/repos/${repository}/commits/${claims.sha}`,{
-   headers:{Accept:'application/vnd.github+json','User-Agent':'Academia-do-Caos-release-logger','X-GitHub-Api-Version':'2022-11-28'},
+   headers:{Accept:'application/vnd.github+json','User-Agent':'BBS-Academy-release-logger','X-GitHub-Api-Version':'2022-11-28'},
    signal:AbortSignal.timeout(10000)
   });
  }catch{return json({error:'Could not verify the GitHub commit.'},502)}

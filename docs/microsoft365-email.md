@@ -10,7 +10,7 @@ A aplicação tem suporte a Microsoft Graph com `client_credentials`, HTML insti
 
 Estas etapas exigem acesso administrativo à organização e não foram executadas pela integração desta conversa:
 
-1. Registrar um aplicativo dedicado, de um único tenant, para o envio transacional da Academia do Caos.
+1. Registrar um aplicativo dedicado, de um único tenant, para o envio transacional da BBS Academy.
 2. Registrar o Tenant ID, Application/Client ID e a credencial de aplicativo. A implementação atual aceita client secret; armazená-lo exclusivamente como segredo na hospedagem. Não é a senha da caixa compartilhada.
 3. Autorizar somente envio à caixa da academia. Preferir Exchange Application RBAC com papel `Application Mail.Send` e escopo limitado a essa caixa, seguido de `Test-ServicePrincipalAuthorization`. Não conceder leitura, exclusão ou acesso geral a todas as caixas.
 4. Revisar permissões globais pré-existentes: autorizações do Entra e do Exchange são cumulativas. Um escopo RBAC não limita uma permissão global independente já concedida.
@@ -26,7 +26,7 @@ Referências oficiais:
 ```text
 ACADEMY_EMAIL_PROVIDER=microsoft365
 ACADEMY_PUBLIC_URL=https://academiadocaos.bbsone.com.br
-ACADEMY_EMAIL_FROM=Academia do Caos <academiadocaos@bbsone.com.br>
+ACADEMY_EMAIL_FROM=BBS Academy <academiadocaos@bbsone.com.br>
 M365_MAILBOX_UPN=academiadocaos@bbsone.com.br
 M365_TENANT_ID=<identificador real do tenant>
 M365_CLIENT_ID=<identificador real do aplicativo>

@@ -134,7 +134,7 @@ def render(item):
     destination = ROOT / "public/materials" / item["file"]
     c = canvas.Canvas(str(destination), pagesize=A4, invariant=1)
     c.setTitle(item["materialTitle"])
-    c.setAuthor("BBS One | Academia do Caos")
+    c.setAuthor("BBS One | BBS Academy")
     course_title = item.get("courseTitle", "Segurança Digital na Prática")
     c.setSubject(f"Módulo {item['number']:02} - {course_title}")
     def content_page(number, content):

@@ -101,7 +101,7 @@ export async function startPreview({port=5190,stateDirectory=resolve(root,'outpu
       let bytes=await readFile(path);
       if(extname(path)==='.html'){
         const selector='<div class="preview-profile"><small>AMBIENTE LOCAL · PERFIS DE TESTE</small><a href="/admin?perfil=admin">Administrador</a><a href="/admin?perfil=professor">Professor</a><a href="/aluno?perfil=aluno">Aluno</a></div>';
-        let html=bytes.toString('utf8');html=html.replace('<small>ACADEMIA DO CAOS',selector+'<small>ACADEMIA DO CAOS');
+        let html=bytes.toString('utf8');html=html.replace('<small>BBS ACADEMY',selector+'<small>BBS ACADEMY');
         html=html.replace('</head>','<style>.preview-profile{display:grid;gap:5px;border-top:1px solid #455535;padding-top:12px}.preview-profile small{font-size:9px;color:#bdce9d}</style></head>');bytes=Buffer.from(html);
       }
       const headers={'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-store','Accept-Ranges':'bytes'};

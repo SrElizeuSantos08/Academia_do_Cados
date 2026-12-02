@@ -19,7 +19,7 @@ export function VideoFrame({chapter,children,accent=col.yellow}){
  return <AbsoluteFill style={{fontFamily:'Segoe UI, Arial, sans-serif',background:col.bg,color:col.ink}}>
   <div style={{height:88,padding:'0 62px',display:'flex',alignItems:'center',justifyContent:'space-between',borderBottom:'1px solid #293b4a'}}><div style={{fontSize:28,color:col.yellow,fontWeight:750,letterSpacing:1}}>PARE. PENSE. VERIFIQUE.</div><div style={{color:col.dim,fontSize:23,letterSpacing:1.5}}>AULA 02 / {chapter}</div></div>
   <div style={{position:'absolute',inset:'111px 58px 226px',opacity:interpolate(f,[0,.25*fps],[0,1],clamp),translate:interpolate(f,[0,.4*fps],['0px 10px','0px 0px'],clamp)}}>{children}</div>
-  <div style={{position:'absolute',bottom:18,left:62,right:62,color:'#92a4b6',fontSize:18,display:'flex',justifyContent:'space-between'}}><span>ACADEMIA DO CAOS · SEGURANÇA DIGITAL NA PRÁTICA</span><span>Simulação de tela do Outlook · Mensagens e arquivos fictícios</span></div>
+  <div style={{position:'absolute',bottom:18,left:62,right:62,color:'#92a4b6',fontSize:18,display:'flex',justifyContent:'space-between'}}><span>BBS ACADEMY · SEGURANÇA DIGITAL NA PRÁTICA</span><span>Simulação de tela do Outlook · Mensagens e arquivos fictícios</span></div>
   <div style={{position:'absolute',top:88,left:0,width:100,height:3,background:accent}}/>
  </AbsoluteFill>;
 }

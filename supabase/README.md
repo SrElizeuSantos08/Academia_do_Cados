@@ -1,4 +1,4 @@
-# Supabase — Academia do Caos
+# Supabase — BBS Academy
 
 Projeto: `snboppvknkqlremkwrjf` (Chaos Academy Project). URL da API: https://snboppvknkqlremkwrjf.supabase.co.
 Repositório já vinculado no painel: SrElizeuSantos08/Academia_do_Cados.

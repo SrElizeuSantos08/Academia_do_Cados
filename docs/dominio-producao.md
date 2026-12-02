@@ -1,7 +1,7 @@
-# Domínio oficial da Academia do Caos
+# Domínio oficial da BBS Academy
 
 - Site: https://academiadocaos.bbsone.com.br
-- Remetente aprovado: Academia do Caos <academiadocaos@bbsone.com.br>
+- Remetente aprovado: BBS Academy <academiadocaos@bbsone.com.br>
 - Hospedagem atual: Sites, com Worker, banco D1 e armazenamento R2.
 - Projeto existente: `appgprj_6ad110d3547c8191b146bfa491d07235`.
 - Código-fonte: https://github.com/SrElizeuSantos08/Academia_do_Cados
@@ -26,7 +26,7 @@ O arquivo `.env.example` documenta o endereço oficial e o remetente. Ele não �
 
 ```text
 ACADEMY_PUBLIC_URL=https://academiadocaos.bbsone.com.br
-ACADEMY_EMAIL_FROM=Academia do Caos <academiadocaos@bbsone.com.br>
+ACADEMY_EMAIL_FROM=BBS Academy <academiadocaos@bbsone.com.br>
 ```
 
 Configure `RESEND_API_KEY` como segredo. Depois, publique uma versão salva para aplicar a revisão do ambiente. Não grave a chave em `.env.example`, arquivos públicos, commits, issues ou logs. Variáveis do GitHub Actions não são transferidas automaticamente ao Sites.

@@ -1,4 +1,4 @@
-# Consultar e validar a Academia do Caos
+# Consultar e validar a BBS Academy
 
 No projeto `snboppvknkqlremkwrjf`, abra Table Editor e selecione o schema **academia**. O schema public fica vazio porque os cadastros da escola estão no schema privado academia. As tabelas contêm a cópia importada do D1; o site ainda não grava suas novas alterações automaticamente neste banco.
 

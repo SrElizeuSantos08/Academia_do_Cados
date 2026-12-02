@@ -33,7 +33,7 @@ try{
   for(const route of ['/admin','/admin.html','/aluno','/aluno.html','/portal','/empresa']){
     const response=await fetch(base+route);assert.equal(response.status,200,route);
   }
-  const html=await (await fetch(base+'/admin')).text();assert(html.includes('Painel da Empresa | Academia do Caos'));assert(html.includes('AMBIENTE LOCAL'));
+  const html=await (await fetch(base+'/admin')).text();assert(html.includes('Painel da Empresa | BBS Academy'));assert(html.includes('AMBIENTE LOCAL'));
   let boot=await call('bootstrap');assert.equal(boot.me.role,'admin');assert.equal(boot.people.length,3);
   const emailStatus=await call('email-events');assert.equal(typeof emailStatus.emailReady,'boolean');assert.deepEqual(emailStatus.events,[]);await call('email-events','GET',null,'student',403);
   const created=await call('people','POST',{name:'Pessoa de teste',email:'new-person@example.test',role:'student'},'admin',201);

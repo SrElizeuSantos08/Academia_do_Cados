@@ -2,7 +2,7 @@
 
 ## Estrutura
 
-Os dados da Academia do Caos ficam no schema privado `academia`. As tabelas têm RLS habilitado; o acesso de aplicação é concedido somente ao `service_role`. O schema não deve ser exposto a `anon` ou `authenticated` no Data API.
+Os dados da BBS Academy ficam no schema privado `academia`. As tabelas têm RLS habilitado; o acesso de aplicação é concedido somente ao `service_role`. O schema não deve ser exposto a `anon` ou `authenticated` no Data API.
 
 O schema contém cadastros, cursos, matrículas, progresso, certificados, fórum, denúncias, suporte, notificações, configurações, auditoria, tutor, perfis e hashes de senha. As relações de aluno, curso, aula, conversa, suporte e certificado são declaradas com chaves estrangeiras. Índices cobrem as consultas do portal e as relações entre tabelas.
 

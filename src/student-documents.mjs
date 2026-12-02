@@ -22,12 +22,12 @@ export async function certificatePdf(s,cid='',options={}){
  centered(page,'CÓDIGO DO CERTIFICADO: '+clean(s.code),450,10,f.bold,lime);
  if(cid){const origin=options.origin||location.origin,url=origin+'/certificado.html?id='+encodeURIComponent(cid),matrix=QR.create(url,{errorCorrectionLevel:'M'}).modules,size=64,unit=size/(matrix.size+8),qx=(W-size)/2,qy=H-476-size;page.drawRectangle({x:qx,y:qy,width:size,height:size,color:rgb(1,1,1)});for(let y=0;y<matrix.size;y++)for(let x=0;x<matrix.size;x++)if(matrix.data[y*matrix.size+x])page.drawRectangle({x:qx+(x+4)*unit,y:qy+(matrix.size-y+3)*unit,width:unit+.01,height:unit+.01,color:dark});centered(page,'Verifique a autenticidade',543,6.6,f.regular)}else{centered(page,'MODELO',500,8,f.bold,lime);centered(page,'SEM VALIDADE DE CONCLUSÃO',515,5.5,f.regular)}
  centeredAt(page,'Instrutor(a) responsável',206,525,7.5,f.regular);centeredAt(page,'Coordenação acadêmica',636,525,7.5,f.regular);
- centered(page,(sample?'MODELO DEMONSTRATIVO · ':'')+'RA: '+clean(s.ra)+' · Academia do Caos',562,6,f.regular,muted);
- doc.setTitle('Certificado - '+name+' - '+clean(s.course));doc.setAuthor('Academia do Caos');doc.setSubject('Registro de conclusão '+clean(s.code));return doc.save();
+ centered(page,(sample?'MODELO DEMONSTRATIVO · ':'')+'RA: '+clean(s.ra)+' · BBS Academy',562,6,f.regular,muted);
+ doc.setTitle('Certificado - '+name+' - '+clean(s.course));doc.setAuthor('BBS Academy');doc.setSubject('Registro de conclusão '+clean(s.code));return doc.save();
 }
 function centeredAt(page,text,cx,top,size,font,color=white){line(page,text,cx-font.widthOfTextAtSize(text,size)/2,top,size,font,color)}
 export async function studentCardPdf(student,course='Cibersegurança',options={}){
- const load=options.load||defaultLoad,doc=await PDFDocument.create(),f=await fonts(doc,load),mm=72/25.4,W=85.6*mm,H=54*mm,logo=await doc.embedPng(await load('/assets/academia-do-caos-logo.png'));
+ const load=options.load||defaultLoad,doc=await PDFDocument.create(),f=await fonts(doc,load),mm=72/25.4,W=85.6*mm,H=54*mm,logo=await doc.embedPng(await load('/assets/bbs-academy-email.png'));
  let photo=null;if(options.photo){try{photo=await doc.embedPng(options.photo)}catch{try{photo=await doc.embedJpg(options.photo)}catch{}}}
  const year=new Date().getFullYear();
  function base(){const p=doc.addPage([W,H]);p.drawRectangle({x:0,y:0,width:W,height:H,color:dark});for(let i=0;i<7;i++){const x=175+i*7;p.drawLine({start:{x,y:28},end:{x:x-20,y:100},thickness:.2,color:rgb(.14,.19,.16)});p.drawCircle({x:x-20,y:100,size:.6,color:muted})}p.drawRectangle({x:0,y:5,width:W,height:1.4,color:lime});return p}
@@ -37,7 +37,7 @@ export async function studentCardPdf(student,course='Cibersegurança',options={}
  line(front,'ALUNO',80,48,4.5,f.regular,muted);const name=clean(student.name).toUpperCase();line(front,name,80,58,9.5,f.bold,white,151);
  front.drawLine({start:{x:80,y:H-80},end:{x:204,y:H-80},thickness:.3,color:muted});line(front,'REGISTRO ACADÊMICO',80,87,4.4,f.regular,muted);line(front,clean(student.ra),80,96,8.5,f.bold,white,151);
  line(front,'CURSO',80,115,4.4,f.regular,muted);line(front,clean(course).toUpperCase(),80,124,6.7,f.bold,white,151);front.drawRectangle({x:211,y:11,width:32,height:11,color:lime});line(front,String(year),217,133,7,f.bold,dark);
- line(front,'ACADEMIA DO CAOS · ESCOLA DE CIBERSEGURANÇA',10,140,3.6,f.regular,white,220);
- const back=base();back.drawImage(logo,{x:10,y:H-50,width:104,height:42});line(back,'CONHECIMENTO',13,62,15.5,f.bold,white,215);line(back,'PARA AGIR.',13,80,15.5,f.bold,lime,215);line(back,'Consciência para proteger.',13,102,7.5,f.regular,muted,215);line(back,clean(student.name),13,120,6.7,f.bold,white,215);line(back,'RA: '+clean(student.ra),13,132,7,f.bold,lime,215);line(back,'IDENTIFICAÇÃO INTERNA · ACADEMIA DO CAOS',13,140,3.6,f.regular,muted,215);
- doc.setTitle('Carteirinha - '+clean(student.name));doc.setAuthor('Academia do Caos');return doc.save();
+ line(front,'BBS ACADEMY · ESCOLA DE CIBERSEGURANÇA',10,140,3.6,f.regular,white,220);
+ const back=base();back.drawImage(logo,{x:10,y:H-50,width:104,height:42});line(back,'CONHECIMENTO',13,62,15.5,f.bold,white,215);line(back,'PARA AGIR.',13,80,15.5,f.bold,lime,215);line(back,'Consciência para proteger.',13,102,7.5,f.regular,muted,215);line(back,clean(student.name),13,120,6.7,f.bold,white,215);line(back,'RA: '+clean(student.ra),13,132,7,f.bold,lime,215);line(back,'IDENTIFICAÇÃO INTERNA · BBS ACADEMY',13,140,3.6,f.regular,muted,215);
+ doc.setTitle('Carteirinha - '+clean(student.name));doc.setAuthor('BBS Academy');return doc.save();
 }

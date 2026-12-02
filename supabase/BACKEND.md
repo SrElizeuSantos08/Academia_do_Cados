@@ -1,4 +1,4 @@
-# Backend PostgreSQL da Academia do Caos
+# Backend PostgreSQL da BBS Academy
 
 ## Atualização de produção — 28/10/2026
 O Site foi implantado com ACADEMY_DATABASE_PROVIDER=supabase e credencial protegida, revisão de ambiente 16. A exportação D1 final foi reconciliada durante uma pausa de gravações: todos os registros das 20 tabelas exportadas corresponderam ao Supabase antes da ativação. Backups criptografados ficaram fora do Git. Arquivos binários permanecem no R2 e sessões antigas não foram migradas. A validação final com novo login no navegador permanece pendente.

@@ -2,7 +2,7 @@
 
 A plataforma permite que cada pessoa ative a autenticação em duas etapas nas configurações do perfil. Para ativar, confirma a senha atual e informa o código enviado ao e-mail de acesso. Depois, cada login com senha exige outro código de seis dígitos enviado ao mesmo endereço.
 
-Os códigos expiram em 10 minutos, podem ser usados uma única vez e admitem no máximo cinco tentativas. O banco guarda apenas um HMAC do código vinculado ao desafio aleatório; o código em texto claro existe somente durante o envio. Mensagens são enviadas pelo provedor institucional já configurado (Microsoft 365 ou Resend), com identidade visual da Academia do Caos.
+Os códigos expiram em 10 minutos, podem ser usados uma única vez e admitem no máximo cinco tentativas. O banco guarda apenas um HMAC do código vinculado ao desafio aleatório; o código em texto claro existe somente durante o envio. Mensagens são enviadas pelo provedor institucional já configurado (Microsoft 365 ou Resend), com identidade visual da BBS Academy.
 
 A autenticação de contas externas permanece sob controle do provedor de identidade usado para entrar. A ativação por e-mail só fica disponível para contas com senha local e e-mail confirmado/acessível.
 
