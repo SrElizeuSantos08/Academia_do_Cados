@@ -13,7 +13,7 @@
   document.body.append(control);
   const update=()=>{
     root.dataset.motion=enabled?'on':'off';
-    control.textContent=enabled?'Ⅱ Pausar animações':'▷ Ativar animações';
+    control.textContent=enabled?'Ⅱ Pausar movimento':'▷ Ativar movimento';
     control.setAttribute('aria-pressed',String(enabled));
     if(!enabled){animations.forEach(a=>a.cancel());animations.clear();document.querySelectorAll('.hero-visual').forEach(el=>{el.style.removeProperty('--tilt-x');el.style.removeProperty('--tilt-y')})}
   };

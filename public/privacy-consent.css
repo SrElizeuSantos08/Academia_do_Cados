@@ -7,3 +7,18 @@
 /* Keep the cookie-preferences shortcut clear of the floating accessibility control. */
 .ac-privacy-reopen{bottom:86px!important}
 @media(max-width:520px){.ac-privacy-reopen{bottom:82px!important}}
+/* BBS Academy: cookie controls stay inside the viewport and do not cover one another. */
+.ac-privacy-reopen{left:auto!important;right:18px!important;bottom:18px!important;max-width:min(300px,calc(100vw - 36px));white-space:normal}
+.ac-privacy{left:auto!important;right:18px!important;bottom:18px!important}
+@media(max-width:520px){.ac-privacy-reopen{left:auto!important;right:10px!important;bottom:10px!important;max-width:calc(50vw - 18px);font-size:11px;padding:9px 10px}.ac-privacy{left:auto!important;right:10px!important;bottom:10px!important}}
+/* Compact consent card: keep the primary page content visible behind it. */
+.ac-privacy{left:50%!important;right:auto!important;bottom:16px!important;transform:translateX(-50%);width:min(860px,calc(100vw - 36px));padding:18px 22px}
+.ac-privacy-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,auto);column-gap:28px;align-items:center}
+.ac-privacy-brand{grid-column:1/-1;margin-bottom:4px}
+.ac-privacy h2{grid-column:1;grid-row:2;font-size:20px}
+.ac-privacy-content>p:not(.ac-privacy-links){grid-column:1;grid-row:3;margin:0;font-size:12px;line-height:1.5}
+.ac-privacy-actions{grid-column:2;grid-row:2/4;display:grid;align-content:center;gap:7px;margin:0}
+.ac-privacy-actions button{min-height:40px;padding:8px 11px;font-size:12px}
+.ac-privacy-options{grid-column:1/-1}
+.ac-privacy-links{grid-column:1/-1;grid-row:4;margin:10px 0 0!important;justify-content:flex-start}
+@media(max-width:620px){.ac-privacy{left:auto!important;right:10px!important;bottom:10px!important;transform:none;width:calc(100vw - 20px);padding:16px}.ac-privacy-content{display:block}.ac-privacy-brand{margin-bottom:8px}.ac-privacy h2{font-size:19px}.ac-privacy-content>p:not(.ac-privacy-links){font-size:12px}.ac-privacy-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}.ac-privacy-actions button{width:100%;min-height:42px;font-size:13px}.ac-privacy-links{justify-content:space-between;gap:10px}}

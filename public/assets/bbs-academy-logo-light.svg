@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
+  <title id="title">BBS Academy</title>
+  <desc id="desc">BBS Academy, educação em cibersegurança</desc>
+  <g fill="none" stroke="#c9a84c" stroke-linejoin="miter" stroke-width="18">
+    <path d="M220 30 375 88 352 256 220 370 88 256 65 88Z"/>
+    <path d="m125 268 95-178 95 178M164 196h112"/>
+  </g>
+  <path d="m102 111 114 44M338 111l-114 44M125 255l88 76M315 255l-88 76" fill="none" stroke="#c9a84c" stroke-width="13"/>
+  <g fill="#24272b" font-family="Arial,Helvetica,sans-serif">
+    <text x="460" y="133" font-size="58" font-weight="700" letter-spacing="15">BBS</text>
+    <text x="452" y="285" font-size="137" font-weight="800" letter-spacing="3">ACADEMY</text>
+    <text x="462" y="344" font-size="25" font-weight="500" letter-spacing="7" fill="#526168">SEGURANÇA DIGITAL NA PRÁTICA</text>
+  </g>
+</svg>
