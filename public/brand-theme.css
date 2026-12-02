@@ -350,3 +350,5 @@ html[data-theme="light"] .ac-privacy-options{border-color:#dce4df}
 @media(prefers-reduced-motion:reduce){.bbs-theme-toggle{transition:none}}
 html[data-theme="dark"] .textlink{color:#e2e9e3;border-bottom-color:#806b35}
 html[data-theme="dark"] .textlink:hover{color:#f0d46d;border-bottom-color:#c9a84c}
+
+.support-company-contact{border-color:var(--bbs-line)}.support-company-contact h3{color:var(--bbs-graphite)}.support-company-links a{border-color:var(--bbs-line);border-radius:9px;background:#f5f6f4;color:var(--bbs-petrol)}.support-company-links a:hover{background:#eef1ed}html[data-theme="dark"] .support-company-contact{border-color:#34413a}html[data-theme="dark"] .support-company-contact h3{color:#edf2ed}html[data-theme="dark"] .support-company-links a{background:#141c18;border-color:#435148;color:#d8c475}html[data-theme="dark"] .support-company-links a:hover{background:#202a24}
