@@ -1,8 +1,8 @@
 # BBS Academy
 
-Plataforma de cursos de cibersegurança com site institucional, painel administrativo e área do aluno.
+Ambiente de formação técnica da BBS ONE, com trilhas, conteúdos e ferramentas para desenvolver profissionais de suporte, infraestrutura, cloud e cibersegurança. A BBS Academy organiza o aprendizado ligado à operação da empresa e ajuda a explicar quem somos, como trabalhamos e os padrões que orientam o atendimento aos clientes.
 
-**Domínio oficial:** https://academiadocaos.bbsone.com.br
+**Domínio da plataforma:** https://academiadocaos.bbsone.com.br
 
 **Remetente:** BBS Academy <academiadocaos@bbsone.com.br>
 
@@ -15,7 +15,7 @@ Veja a configuração de DNS, HTTPS e ambiente em [Domínio de produção](docs/
 - `/aluno.html`: cursos liberados, última aula, fórum, suporte, perfil e certificados.
 - `/certificado.html?id=...`: consulta de um registro de conclusão.
 - `/certificado.html?modelo=1`: modelo demonstrativo do certificado.
-- `/piloto.html`: demonstração original de conscientização, preservada.
+- `/piloto.html`: trilha introdutória de segurança digital, com cenários práticos relacionados à rotina profissional.
 
 ## Recursos
 
@@ -23,7 +23,7 @@ Administrador: cadastro e atualização de nome, contato, perfil e situação; R
 
 Cursos organizados por pasta e ordem, com níveis Básico, Intermediário e Difícil. Cada módulo tem carga horária explícita para o certificado e aulas com descrição, vídeo e avaliação. A aprovação exige 75%. As aulas e os cursos da mesma pasta são liberados em sequência entre os cursos matriculados. Vídeos avançam ao terminar quando não há avaliação pendente; a reprodução automática seguinte depende da política do navegador.
 
-Os oito módulos da trilha Segurança Digital na Prática têm selos personalizados. Após a confirmação da conclusão de todas as aulas de um módulo, o aluno vê sua conquista antes de continuar. Os selos ficam no painel Meu aprendizado e na sala de aula, derivados do progresso salvo no servidor; não exigem novas tabelas. Rever uma aula não repete a janela de conquista. A edição piloto usa o mesmo visual com seu progresso local. As imagens WebP em `public/assets/badges/` correspondem aos oito crachás gerados; o catálogo e a apresentação estão em `public/module-badges.js` e `public/module-badges.css`.
+A trilha introdutória Segurança Digital na Prática reúne oito módulos com selos personalizados para reforçar fundamentos essenciais a quem atua em tecnologia. Após a confirmação da conclusão de todas as aulas de um módulo, o aluno vê sua conquista antes de continuar. Os selos ficam no painel Meu aprendizado e na sala de aula, derivados do progresso salvo no servidor; não exigem novas tabelas. Rever uma aula não repete a janela de conquista. A página de apresentação da trilha usa progresso local para demonstração; o portal oficial mantém o progresso no servidor. As imagens WebP em `public/assets/badges/` correspondem aos oito crachás gerados; o catálogo e a apresentação estão em `public/module-badges.js` e `public/module-badges.css`.
 
 O fórum suporta mensagens, respostas, imagens, vídeos, áudio, documentos e gravação de voz quando o navegador permite acesso ao microfone. O suporte é privado entre aluno e equipe docente. Notificações são consultadas a cada 30 segundos enquanto o portal está em uso.
 
@@ -116,7 +116,7 @@ O [projeto da videoaula](cursos/phishing-video-aula/README.md) inclui o [vídeo 
 
 O e-mail correto de Elizeu é `elizeu.santos@bugbusters.com.br`; somente esse endereço reserva o RA `AC-2026-0001` em novos cadastros. O endereço incorreto não é mais um alias de cadastro. A migração histórica `0007` foi preservada sem alterações: suas referências antigas serviram para atribuir RAs a cadastros existentes, não para criar contas ou atualizar e-mails. Esta correção no código não substitui os dados de um banco publicado.
 
-A aula 03 da básica, **Sou eu! Só mudou o número…**, usa como vídeo padrão `public/assets/videos/modulo-03-aula-01.mp4` (2min02s, 1280×720, H.264/AAC), tanto no portal quanto na demonstração piloto. O arquivo fornecido foi preservado, com áudio, música e legendas incorporadas. O caso do falso contato da filha pedindo Pix está alinhado ao portfólio Identidade antes da confiança: número novo, pressão, confirmação pelo contato conhecido e atenção ao destinatário; a palavra de segurança aparece como proteção extra, sem substituir confirmação independente. O vídeo padrão é apresentado em cursos novos e existentes sem regravar suas grades; uploads personalizados têm prioridade. A API exige o término do vídeo e aprovação na avaliação antes da primeira conclusão desta aula, preservando conclusões anteriores. `node tests/lesson03-video.test.mjs` verifica esse fluxo, a vinculação ao portfólio e a preservação de uploads/histórico.
+A aula 03 da básica, **Sou eu! Só mudou o número…**, usa como vídeo padrão `public/assets/videos/modulo-03-aula-01.mp4` (2min02s, 1280×720, H.264/AAC), tanto no portal quanto na demonstração da trilha. O arquivo fornecido foi preservado, com áudio, música e legendas incorporadas. O caso do falso contato da filha pedindo Pix está alinhado ao portfólio Identidade antes da confiança: número novo, pressão, confirmação pelo contato conhecido e atenção ao destinatário; a palavra de segurança aparece como proteção extra, sem substituir confirmação independente. O vídeo padrão é apresentado em cursos novos e existentes sem regravar suas grades; uploads personalizados têm prioridade. A API exige o término do vídeo e aprovação na avaliação antes da primeira conclusão desta aula, preservando conclusões anteriores. `node tests/lesson03-video.test.mjs` verifica esse fluxo, a vinculação ao portfólio e a preservação de uploads/histórico.
 
 ## Documentos e pausa do aluno
 
@@ -132,7 +132,7 @@ O fórum oferece tópicos por curso, fixação e encerramento pela equipe, denú
 
 O player mantém velocidade de 0,5× a 2×, posição ao mudar de qualidade, legendas WebVTT e variantes cadastradas pelo professor. A seleção de qualidade utiliza arquivos enviados, sem prometer transcodificação automática.
 
-O assistente consulta apenas as aulas liberadas, descrições, o PDF didático e a transcrição da aula piloto. A integração de IA usa OPENAI_API_KEY no servidor e OPENAI_MODEL opcional (padrão gpt-4.1-mini), com fontes, limite de consultas e encaminhamento ao professor. Sem credencial, a interface informa explicitamente que a consulta é feita sem IA. A migração 0005 ativa o assistente; a IA requer configuração válida no ambiente de produção. Nunca colocar credenciais no código ou no navegador.
+O assistente consulta apenas as aulas liberadas, descrições, o PDF didático e a transcrição da aula de demonstração. A integração de IA usa OPENAI_API_KEY no servidor e OPENAI_MODEL opcional (padrão gpt-4.1-mini), com fontes, limite de consultas e encaminhamento ao professor. Sem credencial, a interface informa explicitamente que a consulta é feita sem IA. A migração 0005 ativa o assistente; a IA requer configuração válida no ambiente de produção. Nunca colocar credenciais no código ou no navegador.
 
 Administradores iniciais de um banco novo podem ser definidos no servidor em BOOTSTRAP_ADMIN_EMAILS, separados por vírgula. A ausência dessa configuração não altera os administradores já cadastrados. Novos acessos administrativos também podem ser cadastrados por um administrador existente no painel; não há mais e-mails pessoais fixos no código.
 
