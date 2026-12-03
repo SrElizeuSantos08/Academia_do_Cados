@@ -29,7 +29,7 @@ async function injectPrivacyNotice(request: Request, response: Response) {
 export default {
   async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     if (new URL(request.url).pathname.startsWith("/api/lms/")) {
-      try { return await handleLms(request, configureSupabaseRuntime(env)); }
+      try { return await handleLms(request, configureSupabaseRuntime(env), ctx); }
       catch { return Response.json({ error: "A configuração segura do banco de dados está incompleta." }, { status: 503, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } }); }
     }
     let binding = ctx.props?.CONNECTORS;

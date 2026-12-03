@@ -402,3 +402,18 @@ html[data-theme="dark"] .bbs-guardiao-home-copy p{color:#c1ccc5}
 html[data-theme="dark"] .bbs-guardiao-home-copy .eyebrow{color:#dfc66f}
 html[data-theme="light"] .bbs-guardiao-home-copy h2 span{color:#12343b}
 html[data-theme="dark"] .bbs-guardiao-home-copy h2 span{color:#edf2ed}
+
+/* Correções de contraste e superfícies para componentes legados em todas as áreas. */
+html[data-theme="dark"] :is(main,dialog,.portal-header,.auth-card,.legal-page,.guide-page,.academy-footer) :is(h1,h2,h3,h4,p,li,label,legend,summary,strong,span,small,time,dt,dd,figcaption,blockquote,caption,output){color:#e5ece7}
+html[data-theme="dark"] :is(main,dialog,.portal-header,.auth-card,.legal-page,.guide-page,.academy-footer) :is(.muted,.small,.meta,.course-meta,.eyebrow,small,time){color:#b1beb6}
+html[data-theme="dark"] :is(main,dialog,.portal-header,.auth-card,.legal-page,.guide-page,.academy-footer) :is(a:not(.btn):not(.button),.textlink){color:#e5cb70}
+html[data-theme="dark"] #view :is(.pill,.badge){color:#e5cb70;background:#302a18;border-color:#806b35}
+html[data-theme="dark"] #view :is(.btn,.button){color:#172018}
+html[data-theme="dark"] #view :is(.btn.dark,.btn.danger){color:#edf2ed}
+html[data-theme="light"] #view :is(.card,.stat,.module,.course-card,.panel,.teacher-card,.message-card,.learning-map,.ticket,.composer,.management-card,.media-editor,.media-list,.course-content,.curriculum,.notification,.teacher-list,.table-wrap,.editing-module,.editing-lesson,.editing-question){background-color:#f8faf7;border-color:#dce3dd;color:#26332e}
+html[data-theme="light"] #view :is(.module summary,.editing-question,.editing-module){background-color:#f1f5f1;color:#26332e}
+html[data-theme="light"] .partner-card.bug{background:#fff;border-color:#dce1df}
+html[data-theme="dark"] .partner-card.bug{background:#fff;border-color:#dce1df;box-shadow:0 12px 36px #0005}
+html[data-theme="dark"] .partner-card.bug span{color:#536168}
+html[data-theme="light"] .partner-card.bbs,html[data-theme="dark"] .partner-card.bbs{background:#101713;border-color:#c9a84c}
+html[data-theme="light"] .partner-card.bbs img,html[data-theme="dark"] .partner-card.bbs img{object-fit:contain}
