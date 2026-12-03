@@ -397,3 +397,6 @@ html[data-theme="dark"] #view :is(.quiz-option,.options button){background:#202c
 html[data-theme="light"] dialog{box-shadow:0 26px 80px #17261f26}html[data-theme="dark"] dialog{box-shadow:0 26px 80px #0008}
 html[data-theme="light"] .bbs-theme-toggle{background:#fff;color:#28433b;border-color:#b89b50}html[data-theme="dark"] .bbs-theme-toggle{background:#202c26;color:#f0d46d;border-color:#806b35}
 html[data-theme="light"] :is(input[type="checkbox"],input[type="radio"]){accent-color:#84651f}html[data-theme="dark"] :is(input[type="checkbox"],input[type="radio"]){accent-color:#dfc66f}
+/* Keep the mentor introduction readable in dark mode; this legacy section used a fixed light-theme gray. */
+html[data-theme="dark"] .bbs-guardiao-home-copy p{color:#c1ccc5}
+html[data-theme="dark"] .bbs-guardiao-home-copy .eyebrow{color:#dfc66f}
