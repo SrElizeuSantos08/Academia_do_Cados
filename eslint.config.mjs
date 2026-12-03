@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated browser bundle; it is minified as one large line and is
+    // covered by the source module tests/build, not source linting.
+    "public/vendor/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
@@ -21,6 +24,14 @@ const eslintConfig = defineConfig([
       "@typescript-eslint/no-unused-vars": "off",
       "react-hooks/purity": "off",
       "react-hooks/set-state-in-effect": "off",
+    },
+  },
+  {
+    // `module` is a domain variable in the LMS model and Node test tooling,
+    // not the CommonJS module object the Next.js rule is intended to catch.
+    files: ["lib/**/*.mjs", "scripts/**/*.mjs", "tests/**/*.mjs"],
+    rules: {
+      "@next/next/no-assign-module-variable": "off",
     },
   },
 ]);
