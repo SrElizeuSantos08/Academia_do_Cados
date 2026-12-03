@@ -400,3 +400,5 @@ html[data-theme="light"] :is(input[type="checkbox"],input[type="radio"]){accent-
 /* Keep the mentor introduction readable in dark mode; this legacy section used a fixed light-theme gray. */
 html[data-theme="dark"] .bbs-guardiao-home-copy p{color:#c1ccc5}
 html[data-theme="dark"] .bbs-guardiao-home-copy .eyebrow{color:#dfc66f}
+html[data-theme="light"] .bbs-guardiao-home-copy h2 span{color:#12343b}
+html[data-theme="dark"] .bbs-guardiao-home-copy h2 span{color:#edf2ed}
