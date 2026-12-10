@@ -26,3 +26,9 @@ O fluxo permite correções urgentes sem aprovação obrigatória. Registre a mu
 ## Avisos de trabalho simultâneo
 
 Consulte a [central de coordenação (#7)](https://github.com/SrElizeuSantos08/Academia_do_Cados/issues/7) antes de editar. Informe usuário, módulo, arquivos previstos, branch e tarefa ao começar; atualize ao mudar de área, pausar ou terminar. Se houver sobreposição, converse com o colega. Os avisos são voluntários e não bloqueiam edições, commits ou merges. Não indicam presença em tempo real.
+
+## Histórico de alterações e documentação
+
+Prefira mensagens de commit claras em português, com um prefixo como feat, fix, docs, refactor, style, test ou chore. Exemplo: `feat(cursos): adiciona filtro por categoria`. No corpo do commit ou PR, registre motivo, comportamento anterior e novo, impacto e testes. O template de PR oferece um campo específico para documentação; seu uso é voluntário.
+
+Para gerar um relatório Markdown do histórico integrado, execute `node scripts/change-history.mjs main > historico-alteracoes.md` na raiz do repositório. Atualize a referência local antes de gerar o relatório. Também é possível informar um intervalo, como `v1.0.0..main`. O relatório inclui commits, datas, autores, mensagens e arquivos; não inventa explicações ausentes. Revise o conteúdo antes de publicar, especialmente em relação a informações sensíveis. O comando não altera a aplicação nem o Git. Os textos completos de PRs permanecem disponíveis no GitHub.
