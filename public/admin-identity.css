@@ -1,0 +1,88 @@
+/* BBS Academy: presentation scoped to administrative entry point. */
+body.bbs-admin-identity {
+  --admin-gold: #c9a84c;
+  --admin-gold-text: #775b1b;
+  --admin-surface: #fff;
+  --admin-border: #e2e0d8;
+  --admin-muted: #58666b;
+  --admin-text: #20282c;
+  --admin-shadow: 0 8px 24px #1011130a;
+}
+html[data-theme="dark"] body.bbs-admin-identity {
+  --admin-gold-text: #e8cf82;
+  --admin-surface: #1b2420;
+  --admin-border: #3b4941;
+  --admin-muted: #b1beb6;
+  --admin-text: #edf2ed;
+  --admin-shadow: 0 8px 24px #00000026;
+}
+body.bbs-admin-identity .sidebar nav button {
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+body.bbs-admin-identity .sidebar nav button.active {
+  border-color: #c9a84c80;
+  box-shadow: inset 3px 0 0 var(--admin-gold);
+}
+body.bbs-admin-identity .portal-header {
+  border-bottom: 1px solid var(--admin-border);
+  box-shadow: var(--admin-shadow);
+}
+body.bbs-admin-identity #view .page-title h1 {
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+body.bbs-admin-identity #view .management-overview {
+  margin-block: 28px;
+}
+body.bbs-admin-identity #view .management-card {
+  background-color: var(--admin-surface);
+  color: var(--admin-text);
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  box-shadow: var(--admin-shadow);
+  text-align: start;
+}
+body.bbs-admin-identity #view .management-card:hover {
+  border-color: var(--admin-gold);
+}
+body.bbs-admin-identity #view .management-card .management-icon {
+  color: var(--admin-gold-text);
+}
+body.bbs-admin-identity #view .management-card > span:not(.management-icon) {
+  color: var(--admin-muted);
+}
+body.bbs-admin-identity #view .management-card > b {
+  color: var(--admin-gold-text);
+}
+body.bbs-admin-identity #view .stat {
+  background-color: var(--admin-surface);
+  border-color: var(--admin-border);
+  border-radius: 14px;
+  box-shadow: var(--admin-shadow);
+}
+body.bbs-admin-identity #view .stat b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.bbs-admin-identity #view .stat small {
+  color: var(--admin-gold-text);
+}
+body.bbs-admin-identity #view .table-wrap {
+  border-color: var(--admin-border);
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow);
+}
+body.bbs-admin-identity #view .toolbar {
+  flex-wrap: wrap;
+}
+body.bbs-admin-identity #view .toolbar > :is(input, select) {
+  max-width: 100%;
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.bbs-admin-identity #view .management-card {
+    transition: none;
+    transform: none;
+  }
+}
