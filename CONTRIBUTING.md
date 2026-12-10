@@ -22,3 +22,7 @@ A branch main é a referência oficial. O fluxo abaixo é recomendado, não obri
 ## Emergências
 
 O fluxo permite correções urgentes sem aprovação obrigatória. Registre a mudança, valide o possível e revise depois. Nenhum teste elimina completamente o risco de falhas.
+
+## Avisos de trabalho simultâneo
+
+Consulte a [central de coordenação (#7)](https://github.com/SrElizeuSantos08/Academia_do_Cados/issues/7) antes de editar. Informe usuário, módulo, arquivos previstos, branch e tarefa ao começar; atualize ao mudar de área, pausar ou terminar. Se houver sobreposição, converse com o colega. Os avisos são voluntários e não bloqueiam edições, commits ou merges. Não indicam presença em tempo real.
