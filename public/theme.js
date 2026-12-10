@@ -7,6 +7,7 @@
   try{const saved=localStorage.getItem(KEY);if(saved==='dark'||saved==='light')mode=saved}catch{}
   const meta=document.querySelector('meta[name="theme-color"]');
   function swapLogos(){document.querySelectorAll('.top .brand img,.hero-visual .radar img').forEach(image=>{const current=image.getAttribute('src')||'';const light='bbs-academy-logo-light.png',dark='bbs-academy-logo-dark.png';if(mode==='dark'&&current.includes(light))image.setAttribute('src',current.replace(light,dark));else if(mode==='light'&&current.includes(dark))image.setAttribute('src',current.replace(dark,light))})}
+  function swapFavicon(){const href=mode==='dark'?'/assets/favicon-bbs.png?v=20261210-theme-favicon':'/assets/favicon-bbs-light.png?v=20261210-theme-favicon';document.querySelectorAll('link[data-bbs-theme-icon]').forEach(icon=>icon.setAttribute('href',href))}
   function apply(next){
     mode=next==='dark'?'dark':'light';
     root.dataset.theme=mode;
@@ -14,6 +15,7 @@
     if(meta)meta.content=mode==='dark'?'#111714':'#f5f6f4';
     const button=document.querySelector('.bbs-theme-toggle');
     swapLogos();
+    swapFavicon();
     if(button){
       const dark=mode==='dark';
       button.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');
