@@ -168,6 +168,8 @@ testPilot();
 for (const name of ['aluno', 'admin', 'portal', 'piloto']) {
   const html = readFileSync(new URL('../public/' + name + '.html', import.meta.url), 'utf8');
   assert(html.includes('module-badges.css'));
-  assert(html.indexOf('src="module-badges.js"') < html.indexOf('src="' + (name === 'piloto' ? 'app' : 'portal') + '.js"'));
+  const badgesScript = html.indexOf('src="module-badges.js"');
+  const appScript = html.search(new RegExp('src="' + (name === 'piloto' ? 'app' : 'portal') + '\\.js(?:\\?[^\"]*)?"'));
+  assert(badgesScript >= 0 && appScript > badgesScript, 'Module badges must load before the application script, including cache-busted URLs');
 }
 console.log('PASS: fourteen badge assets across both tracks, commented review before advancement, complete modules only, server confirmation, failed quizzes, replay, offline refresh, accessible dialog actions and controlled automatic advancement.');
