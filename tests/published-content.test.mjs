@@ -44,10 +44,11 @@ sql.close();
 // the video; expose server feedback and release the guard after a failed attempt.
 const portal = read('public/portal.js');
 const home = read('public/index.html');
-assert(home.includes('id="bbs-guardiao"') && home.includes('assets/bbs-mascote-bbs-guardiao.webp'));
-assert(home.includes('BBS Guardião representa a conexão entre conhecimento, tecnologia e proteção digital'));
-assert((portal.match(/src="\/assets\/bbs-mascote-bbs-guardiao\.webp"/g)||[]).length>=2 && portal.includes('bbs-mascote-bbs-guardiao-avatar.webp'),'BBS Guardião appears on both dashboards, with a portrait in support');
-assert(portal.includes('BBS Guardião conecta conhecimento, tecnologia e proteção digital e acompanha a jornada de aprendizagem.'));
+assert(home.includes('id="well"') && home.includes('id="bbs-guardiao"') && home.includes('assets/well-branding.webp'));
+assert(home.includes('Well é o mascote da BBS Academy'));
+assert((portal.match(/src="\/assets\/well-avatar\.webp"/g)||[]).length>=2 && portal.includes('well-signature.webp'),'Well appears on both dashboards and in the support portrait');
+assert(portal.includes('Well, mascote da BBS Academy'));
+for(const asset of ['well-avatar.webp','well-branding.webp','well-signature.webp','well-email.png'])assert(existsSync(new URL('../public/assets/'+asset,import.meta.url)),asset+' is included');
 const helper = portal.slice(portal.indexOf('let quizSubmitting='),portal.indexOf('function renderClassroom('));
 let marked = 0, calls = 0, ended = false, highlighted = false;
 const result = { textContent: '' }, button = { disabled: false };
