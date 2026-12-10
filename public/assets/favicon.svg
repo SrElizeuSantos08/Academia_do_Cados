@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">BBS Academy — BBS ONE</title>
   <rect width="64" height="64" rx="14" fill="#111714"/>
-  <path d="M32 5 55 14 52 34C50 45 42 53 32 59 22 53 14 45 12 34L9 14Z" fill="#1d2c25" stroke="#c9a84c" stroke-width="3" stroke-linejoin="round"/>
-  <path d="m17 40 13-23h4l13 23h-5l-3-6H25l-3 6zm10-10h10l-5-9z" fill="#c9a84c"/>
-  <path d="m14 16 14 8m22-8-14 8M16 36l14 13m18-13L34 49" fill="none" stroke="#b7ef2b" stroke-width="2" stroke-linecap="round"/>
+  <text x="32" y="30" text-anchor="middle" fill="#e0bd3e" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" letter-spacing="1">BBS</text>
+  <path d="M13 37h38" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+  <text x="32" y="53" text-anchor="middle" fill="#f1d66f" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="3">ONE</text>
 </svg>

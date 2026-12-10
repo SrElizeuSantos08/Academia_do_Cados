@@ -144,6 +144,14 @@
     "registration": false
   },
   {
+    "id": "b983384c50d0e9c8bc9fd058f4fd3bf043294445e2e0793d99a010d11d065359",
+    "sqlite": "INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM courses WHERE id=? AND updated=? AND body=?)",
+    "sql": "WITH affected AS (INSERT INTO audit SELECT %L,%L,%L,%L,%L WHERE EXISTS(SELECT 1 FROM courses WHERE id=%L AND updated=%L AND body=%L) RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
+    "arity": 8,
+    "write": true,
+    "registration": false
+  },
+  {
     "id": "24ab09e84f10b2b88ae62a2118ae33e75ae13d2b52179c4789e8ab62ce5bb17b",
     "sqlite": "INSERT INTO audit VALUES(?,?,?,?,?)",
     "sql": "WITH affected AS (INSERT INTO audit VALUES(%L,%L,%L,%L,%L) RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
@@ -332,6 +340,14 @@
     "sqlite": "INSERT INTO settings VALUES('robot',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
     "sql": "WITH affected AS (INSERT INTO settings VALUES('robot',%L) ON CONFLICT(key) DO UPDATE SET value=excluded.value RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
     "arity": 1,
+    "write": true,
+    "registration": false
+  },
+  {
+    "id": "f42539826359439d7c1a21dbff7f8422405164b4c1d0d9063bc1e70b24efb9ab",
+    "sqlite": "INSERT INTO settings(key,value) SELECT ?,? WHERE EXISTS(SELECT 1 FROM courses WHERE id=? AND updated=? AND body=?)",
+    "sql": "WITH affected AS (INSERT INTO settings(key,value) SELECT %L,%L WHERE EXISTS(SELECT 1 FROM courses WHERE id=%L AND updated=%L AND body=%L) RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
+    "arity": 5,
     "write": true,
     "registration": false
   },
@@ -1144,6 +1160,14 @@
     "registration": false
   },
   {
+    "id": "f7f494a00fb617002c612c1d61473ae6a8628f939f2f5a910c21130bd637949e",
+    "sqlite": "SELECT id,name,login_email FROM people WHERE active=1 AND role IN ('student','teacher','admin') AND login_email IS NOT NULL AND login_email<>'' ORDER BY role,name",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT id,name,login_email FROM people WHERE active=1 AND role IN ('student','teacher','admin') AND login_email IS NOT NULL AND login_email<>'' ORDER BY role,name) found",
+    "arity": 0,
+    "write": false,
+    "registration": false
+  },
+  {
     "id": "c326111eabcef5dfaf725c1ecb6b51e960a942ce9da90a45f908ee7ffc745692",
     "sqlite": "SELECT id,name,login_email FROM people WHERE id=? AND active=1",
     "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT id,name,login_email FROM people WHERE id=%L AND active=1) found",
@@ -1180,6 +1204,22 @@
     "sqlite": "SELECT key,value FROM settings WHERE key LIKE 'registration:%'",
     "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT key,value FROM settings WHERE key LIKE 'registration:%%') found",
     "arity": 0,
+    "write": false,
+    "registration": false
+  },
+  {
+    "id": "5b6d5356576639788978141df25b53662d56dd2c692be9112f6f72689325e245",
+    "sqlite": "SELECT key,value FROM settings WHERE key LIKE ? AND key<? ORDER BY key DESC LIMIT ?",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT key,value FROM settings WHERE key LIKE %L AND key<%L ORDER BY key DESC LIMIT %L) found",
+    "arity": 3,
+    "write": false,
+    "registration": false
+  },
+  {
+    "id": "f55a129adb31df33639d763eaa8fe1a35b14b37b0e7501a4cc0c942e01c7b02e",
+    "sqlite": "SELECT key,value FROM settings WHERE key LIKE ? ORDER BY key DESC LIMIT ?",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT key,value FROM settings WHERE key LIKE %L ORDER BY key DESC LIMIT %L) found",
+    "arity": 2,
     "write": false,
     "registration": false
   },
@@ -1436,6 +1476,14 @@
     "sqlite": "UPDATE courses SET published=0 WHERE id=?",
     "sql": "WITH affected AS (UPDATE courses SET published=0 WHERE id=%L RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
     "arity": 1,
+    "write": true,
+    "registration": false
+  },
+  {
+    "id": "56cac9736772e6becabc3dfb2edc80d45ee70992f086017127a58643b44c9800",
+    "sqlite": "UPDATE courses SET title=?,description=?,level=?,folder=?,published=?,sort=?,body=?,updated=? WHERE id=? AND body=? AND updated=?",
+    "sql": "WITH affected AS (UPDATE courses SET title=%L,description=%L,level=%L,folder=%L,published=%L,sort=%L,body=%L,updated=%L WHERE id=%L AND body=%L AND updated=%L RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
+    "arity": 11,
     "write": true,
     "registration": false
   },

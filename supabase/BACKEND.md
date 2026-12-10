@@ -38,7 +38,7 @@ O resultado esperado é active=d1, target=supabase, connected=true. A rota faz u
 - Os testes HTTP do adaptador utilizam respostas simuladas. A conexão HTTP real da hospedagem depende do segredo ainda não cadastrado; não foi anunciada como concluída.
 
 ## Manutenção e implantação
-Antes de adicionar consultas ao backend, executar scripts/build-postgres-catalogue.mjs com o checkout publicado como argumento adicional. O JSON resultante e supabase/backend-rpc.sql devem ser revisados e versionados juntos. Atualizar a função remota por migração e validar o catálogo novamente antes de ativar código com novos IDs.
+Ao adicionar consultas ao backend, executar scripts/build-postgres-catalogue.mjs com o checkout publicado como argumento adicional. O JSON resultante, supabase/backend-rpc.sql e uma migração aditiva devem ser revisados e versionados juntos. Atualizar a função remota por migração e validar o catálogo novamente antes de ativar código com novos IDs.
 
 A migração 20261027191348_academy_backend_fixed_query_gateway.sql reproduz exatamente a migração já aplicada, cujo número foi consultado no Supabase. Não reaplicar como se fosse outra migração. As três migrações anteriores pertencem ao trabalho existente na main do Elizeu, em supabase/migrations.
 
