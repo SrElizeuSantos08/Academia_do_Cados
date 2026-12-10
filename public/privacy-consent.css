@@ -22,3 +22,8 @@
 .ac-privacy-options{grid-column:1/-1}
 .ac-privacy-links{grid-column:1/-1;grid-row:4;margin:10px 0 0!important;justify-content:flex-start}
 @media(max-width:620px){.ac-privacy{left:auto!important;right:10px!important;bottom:10px!important;transform:none;width:calc(100vw - 20px);padding:16px}.ac-privacy-content{display:block}.ac-privacy-brand{margin-bottom:8px}.ac-privacy h2{font-size:19px}.ac-privacy-content>p:not(.ac-privacy-links){font-size:12px}.ac-privacy-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}.ac-privacy-actions button{width:100%;min-height:42px;font-size:13px}.ac-privacy-links{justify-content:space-between;gap:10px}}
+
+/* Keep the consent banner for first-time visitors, but remove the floating
+   shortcut after dismissal so it does not cover page content. Preferences
+   remain available through the footer links on every page. */
+.ac-privacy-reopen{display:none!important}
