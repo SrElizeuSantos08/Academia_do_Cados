@@ -17,7 +17,7 @@ assert.match(template.html,/Curso &lt;novo&gt;/);
 assert.match(template.html,/atualizada &amp; revisada/);
 assert.match(template.html,/href="https:\/\/academiadocaos\.bbsone\.com\.br\/login\.html\?space=student"/);
 assert.match(template.html,/cid:academia-logo/);
-assert.match(template.html,/cid:bbs-one-logo/);assert.match(template.html,/cid:well-avatar/);assert.match(template.html,/Well · mascote da BBS Academy/);
+assert.match(template.html,/cid:bbs-one-logo/);assert.match(template.html,/cid:well-avatar/);assert.match(template.html,/Well · Branding Persona da BBS Academy/);
 
 const originalFetch=globalThis.fetch,requests=[];
 globalThis.fetch=async (url,options)=>{requests.push({url:String(url),options,body:JSON.parse(options.body)});return Response.json({id:'course-email-test'})};
