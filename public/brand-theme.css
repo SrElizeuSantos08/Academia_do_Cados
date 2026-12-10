@@ -455,6 +455,10 @@ html[data-theme="dark"] #editorDialog :is(.notice,.notice.warn,.warn){color:#f0d
 
 /* Portal navigation rail: persistent compact icon mode for the working area. */
 .sidebar,body:has(#view) main{transition:width .22s ease,margin-left .22s ease}
+.sidebar{box-sizing:border-box;min-width:0;overflow-x:hidden}
+.sidebar #nav{min-width:0;max-width:100%;overflow-x:hidden}
+.sidebar #nav>button,.sidebar #nav>a{box-sizing:border-box;min-width:0;max-width:100%}
+.sidebar .nav-item-label{min-width:0;overflow-wrap:anywhere}
 .sidebar-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:40px;margin:12px 0 4px;padding:8px 10px;border:1px solid #ffffff25;border-radius:9px;background:#ffffff0b;color:#e6d38a;font-size:11px;font-weight:700;cursor:pointer}
 .sidebar-toggle:hover{background:#ffffff18;border-color:#c9a84c}
 .sidebar-toggle-icon{font-size:21px;line-height:1}
@@ -475,15 +479,15 @@ body:has(.sidebar.is-collapsed) main{margin-left:82px}
 .sidebar.is-collapsed .side-bottom a{justify-content:center;padding:7px 0}
 .sidebar.is-collapsed nav button:focus-visible,.sidebar.is-collapsed nav a:focus-visible{outline-offset:1px}
 @media(max-width:800px){
- .sidebar.is-collapsed{width:100%;padding:12px 15px}
- .sidebar.is-collapsed .brand{display:block;min-height:0;padding:0 0 12px;overflow:visible}
- .sidebar.is-collapsed .brand img{visibility:visible;height:auto}
- .sidebar.is-collapsed .brand:before{display:none}
- .sidebar-toggle{position:absolute;right:15px;top:12px;width:auto;margin:0;min-height:34px}
- .sidebar.is-collapsed .sidebar-toggle-label{display:inline}
- .sidebar.is-collapsed #spaceLabel,.sidebar.is-collapsed .nav-item-label{display:initial}
- .sidebar.is-collapsed nav{display:flex;gap:5px;margin-top:0}
- .sidebar.is-collapsed nav button,.sidebar.is-collapsed nav a.game-nav{justify-content:flex-start;gap:8px;width:auto;min-height:0;padding:8px 10px}
- .sidebar.is-collapsed .nav-icon{width:auto;font-size:15px}
+ .sidebar.is-collapsed{width:100%;padding:10px 14px}
+ .sidebar.is-collapsed .brand{position:relative;display:grid;place-items:center;width:100%;min-height:34px;margin:0;padding:0 0 8px;overflow:hidden}
+ .sidebar.is-collapsed .brand img{visibility:hidden;width:auto;height:28px}
+ .sidebar.is-collapsed .brand:before{content:'BBS';position:absolute;inset:0 0 8px;display:grid;place-items:center;color:#e4c856;font-size:19px;font-weight:900;letter-spacing:-1px}
+ .sidebar-toggle{position:absolute;right:12px;top:10px;width:auto;min-height:34px;margin:0}
+ .sidebar.is-collapsed .sidebar-toggle{padding:5px 8px}
+ .sidebar.is-collapsed .sidebar-toggle-label,.sidebar.is-collapsed #spaceLabel,.sidebar.is-collapsed .nav-item-label,.sidebar.is-collapsed .game-nav small{display:none}
+ .sidebar.is-collapsed nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0;overflow:hidden}
+ .sidebar.is-collapsed nav button,.sidebar.is-collapsed nav a.game-nav{justify-content:center;gap:0;width:42px;min-width:42px;min-height:42px;padding:8px}
+ .sidebar.is-collapsed .nav-icon{width:auto;margin:0;font-size:18px}
  body:has(#view) main{margin-left:0}
 }
