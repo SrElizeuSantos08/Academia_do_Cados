@@ -194,7 +194,7 @@ body:has(#view) { background: #f2f4f3; color: var(--bbs-ink); }
 .student-id:after { background: var(--bbs-gold); }
 .id-watermark { color: #c9a84c20; }
 .id-head .id-bbs-one { width: 17%; object-fit: contain; }
-.id-head .id-academy-logo { width: 42%; object-fit: contain; }
+.id-head .id-academy-logo { width: 60%; object-fit: contain; }
 .id-footer b { background: var(--bbs-gold); color: var(--bbs-black); }
 .student-id.back h2 em, .id-back-person b { color: #f0d46d; }
 
