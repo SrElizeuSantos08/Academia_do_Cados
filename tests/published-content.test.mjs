@@ -46,7 +46,7 @@ const portal = read('public/portal.js');
 const home = read('public/index.html');
 assert(home.includes('id="well"') && home.includes('id="bbs-guardiao"') && home.includes('assets/well-branding.webp'));
 assert(home.includes('Well é a Branding Persona da BBS Academy'));
-assert((portal.match(/src="\/assets\/well-avatar\.webp"/g)||[]).length>=2 && portal.includes('well-signature.webp'),'Well appears on both dashboards and in the support portrait');
+assert(portal.includes('/assets/bbs-one-icons/well-operations.webp') && portal.includes('/assets/bbs-one-icons/well-team.webp') && portal.includes('well-signature.webp'),'Branding Persona Well appears in admin/student dashboards and support');
 assert(portal.includes('Well, Branding Persona da BBS Academy'));
 assert(home.includes('Branding Persona da BBS Academy'));
 assert(home.includes('class="bbs-identity wrap"'));
