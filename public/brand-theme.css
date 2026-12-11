@@ -212,8 +212,6 @@ body:has(#view) { background: #f2f4f3; color: var(--bbs-ink); }
 .legal-footer-links a:hover, .legal-footer-links button:hover { color: #f0d46d; }
 
 /* Keep floating controls within the viewport and out of each other's way. */
-.motion-control { z-index: 9000; left: 18px; right: auto; bottom: 18px; max-width: calc(50vw - 28px); border-color: #d2d9d7; background: #fff; color: var(--bbs-petrol); box-shadow: 0 5px 20px #162c321c; }
-.motion-control:hover { border-color: var(--bbs-gold); color: #6c531b; }
 .ac-privacy { z-index: 10001; left: auto !important; right: 18px !important; bottom: 18px !important; width: min(480px,calc(100vw - 36px)); max-height: min(78vh,580px); border: 1px solid #d8c58b !important; border-radius: 18px; background: linear-gradient(145deg,#173d44fa,#24272bfa) !important; box-shadow: 0 22px 64px #1011134a !important; }
 .ac-binary-rain { opacity: .09; color: #e8c84a; text-shadow: none; }
 .ac-privacy-brand b, .ac-privacy-lock, .ac-privacy a { color: #f0d46d; }
@@ -265,7 +263,6 @@ body:has(#view) { background: #f2f4f3; color: var(--bbs-ink); }
   .academy-footer-groups { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 16px; }
   .academy-footer-meta { text-align: left; }
   .legal-footer-links { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 14px; padding: 18px; }
-  .motion-control { left: 10px; bottom: 10px; max-width: calc(50vw - 18px); padding: 8px 10px; font-size: 9px; }
   .ac-privacy, .ac-privacy-reopen { right: 10px !important; bottom: 10px !important; }
   .ac-privacy { width: calc(100vw - 20px); padding: 17px; }
   .ac-privacy-reopen { max-width: calc(50vw - 18px); padding: 9px 10px; font-size: 11px; }
@@ -418,6 +415,54 @@ html[data-theme="dark"] .partner-card.bug span{color:#536168}
 html[data-theme="light"] .partner-card.bbs,html[data-theme="dark"] .partner-card.bbs{background:#101713;border-color:#c9a84c}
 html[data-theme="light"] .partner-card.bbs img,html[data-theme="dark"] .partner-card.bbs img{object-fit:contain}
 
+/* BBS ONE primary palette for the learner, teacher and administrator workspaces. */
+html[data-theme="dark"]{--theme-canvas:#101113;--theme-surface:#24272b;--theme-raised:#2c3034;--theme-subtle:#1a1d20;--theme-text:#f5f6f4;--theme-muted:#b7bec0;--theme-border:#454b4f;--theme-control:#17191c;--theme-hover:#12343b;--theme-accent:#c9a84c;--theme-accent-soft:#302a18;--theme-gold:#c9a84c;--theme-petrol:#12343b}
+html[data-theme="dark"] body{background:#101113;color:#f5f6f4}
+html[data-theme="dark"] .sidebar{background:#101113;color:#d5d8d9;border-color:#303438}
+html[data-theme="dark"] .sidebar .nav-label,html[data-theme="dark"] .sidebar .side-bottom small{color:#aab0b2}
+html[data-theme="dark"] .sidebar nav button,html[data-theme="dark"] .sidebar nav a.game-nav{color:#d5d8d9}
+html[data-theme="dark"] .sidebar nav button.active,html[data-theme="dark"] .sidebar nav button:hover,html[data-theme="dark"] .sidebar nav a.game-nav:hover{background:#12343b;color:#f5f6f4;border-color:#c9a84c70}
+html[data-theme="dark"] .portal-header{background:#101113ed;color:#c7ccce;border-color:#303438}
+html[data-theme="dark"] #view :is(.card,.stat,.module,.course-card,.panel,.teacher-card,.message-card,.learning-map,.ticket,.composer,.management-card,.media-editor,.media-list,.course-content,.curriculum,.notification,.teacher-list,.table-wrap,.editing-module,.editing-lesson,.editing-question){background-color:#24272b;border-color:#454b4f;color:#f5f6f4}
+html[data-theme="dark"] #view :is(h1,h2,h3,h4,legend,label,th){color:#f5f6f4}
+html[data-theme="dark"] #view :is(p,.small,.muted,.meta,small,.course-meta){color:#b7bec0}
+html[data-theme="dark"] #view .banner{background:radial-gradient(ellipse at 92% 8%,#c9a84c15,transparent 48%),linear-gradient(125deg,#101113 0%,#12343b 100%);border:1px solid #454b4f;border-left:3px solid #c9a84c}
+html[data-theme="dark"] #view .banner :is(h2,.eyebrow){color:#f5f6f4}
+html[data-theme="dark"] #view .banner p{color:#c7ccce}
+html[data-theme="dark"] #view .banner .eyebrow{color:#c9a84c}
+html[data-theme="dark"] #view .stat{background:linear-gradient(150deg,#24272b,#1d2023);border-color:#454b4f}
+html[data-theme="dark"] #view .stat small,html[data-theme="dark"] #view .stat b{color:#c9a84c}
+html[data-theme="dark"] #view .course-cover{background:radial-gradient(ellipse at 72% 22%,#c9a84c1d,transparent 50%),linear-gradient(140deg,#12343b,#101113)}
+html[data-theme="dark"] #view .progress-track{background:#454b4f}
+html[data-theme="dark"] #view .progress-track>span{background:#c9a84c}
+html[data-theme="dark"] #view .btn,html[data-theme="dark"] #view .btn:not(.secondary):not(.dark):not(.danger){background:#c9a84c;border-color:#c9a84c;color:#101113}
+html[data-theme="dark"] #view .btn:hover{background:#e8c84a;border-color:#e8c84a;color:#101113}
+html[data-theme="dark"] #view :is(.btn.secondary,.secondary,.quiet,.text-button,.link-block){background:#24272b;color:#f5f6f4;border-color:#555b5e}
+html[data-theme="dark"] #view :is(.btn.secondary,.secondary,.quiet,.text-button,.link-block):hover{background:#12343b;border-color:#c9a84c;color:#f5f6f4}
+html[data-theme="dark"] #view :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){background:#17191c!important;color:#f5f6f4!important;border-color:#454b4f!important}
+html[data-theme="dark"] #view :is(.notice,.notice.warn,.warn,.audio-help,.reply-context,.course-meta,.lesson-review-notice,.course-development-notice){background:#1b1e21;color:#d5d8d9;border-color:#454b4f}
+html[data-theme="dark"] #view :is(.notice,.notice.warn,.warn) strong{color:#c9a84c}
+html[data-theme="dark"] #view .notification.unread{background:#12343b;border-color:#c9a84c70}
+html[data-theme="dark"] #view .message.own{background:#12343b;border-color:#41616a;color:#f5f6f4}
+html[data-theme="dark"] :is(main,dialog,.portal-header,.auth-card,.legal-page,.guide-page,.academy-footer) :is(a:not(.btn):not(.button),.textlink){color:#c9a84c}
+html[data-theme="dark"] #view :is(.pill,.badge){background:#302a18;color:#e8c84a;border-color:#c9a84c80}
+html[data-theme="dark"] :is(input[type="checkbox"],input[type="radio"]){accent-color:#c9a84c}
+html[data-theme="dark"] :is(.auth-story,.auth-card){background-color:#24272b}
+html[data-theme="dark"] .login-page .auth-story{background:radial-gradient(ellipse at 16% 82%,#12343b 0,transparent 62%),radial-gradient(#c9a84c12 1px,transparent 1px),linear-gradient(145deg,#101113,#12343b 78%,#101113)!important}
+html[data-theme="dark"] .login-page .auth-area{background:radial-gradient(ellipse at 88% 8%,#c9a84c0a,transparent 42%),#101113!important}
+html[data-theme="dark"] .login-page .auth-card{background-color:#24272b!important;background-image:radial-gradient(380px circle at var(--pointer-x,90%) var(--pointer-y,0%),#c9a84c12,transparent 72%),linear-gradient(145deg,#24272b,#17191c 68%)!important}
+html[data-theme="dark"] .login-page .auth-card :is(input:not([type="checkbox"]),select){background:#17191c!important;border-color:#454b4f!important}
+html[data-theme="dark"] .guide-page .hero h1 em{color:#c9a84c!important}
+html[data-theme="dark"] .guide-page .step-card{background-color:#24272b!important;background-image:radial-gradient(360px circle at var(--pointer-x,96%) var(--pointer-y,0%),#c9a84c0e,transparent 72%),linear-gradient(145deg,#24272b,#1b1e21)!important;border-color:#454b4f!important}
+html[data-theme="dark"] body[data-portal-role="student"] .sidebar nav button.active{box-shadow:inset 3px 0 0 #c9a84c}
+html[data-theme="dark"] body[data-portal-role="teacher"] .sidebar nav button.active{box-shadow:inset 3px 0 0 #c9a84c}
+html[data-theme="dark"] body[data-portal-role="admin"] .sidebar nav button.active{box-shadow:inset 3px 0 0 #c9a84c}
+html[data-theme="dark"] body[data-portal-role="student"] #view .banner{border-left-width:3px}
+html[data-theme="dark"] body[data-portal-role="teacher"] #view .banner{border-left-width:5px}
+html[data-theme="dark"] body[data-portal-role="admin"] #view .banner{border-left-width:7px}
+html[data-theme="dark"] .bbs-admin-identity{--admin-surface:#24272b;--admin-border:#454b4f;--admin-muted:#b7bec0;--admin-text:#f5f6f4;--admin-gold-text:#c9a84c}
+html[data-theme="dark"] .bbs-admin-identity .sidebar nav button.active{background:#12343b;border-color:#c9a84c80}
+
 /* Curso editor: high contrast controls, clear scrolling, and one selected module at a time. */
 #editorDialog{width:min(1080px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 #editorDialog #dialogBody{min-width:0}
@@ -493,3 +538,43 @@ body:has(.sidebar.is-collapsed) main{margin-left:82px}
 }
 
 .well-legacy-anchor{position:absolute;top:0;left:0;width:1px;height:1px}
+
+/* Tema permanente BBS ONE: superfícies escuras consistentes e contraste legível. */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] #accessSteps,
+html[data-theme="dark"] .auth-card :is(.notice,#accessSteps),
+html[data-theme="dark"] .auth-card form .notice{background:#1b2420!important;color:#edf2ed!important;border-color:#46564b!important}
+html[data-theme="dark"] #accessSteps :is(strong,li,p),
+html[data-theme="dark"] .auth-card :is(.notice,#accessSteps) :is(strong,li,p),
+html[data-theme="dark"] .auth-card form .notice :is(strong,li,p){color:#dce5df!important}
+html[data-theme="dark"] .auth-card :is(.intro,.form-note,.optional,.verified-link,.logout-button){color:#c1ccc5}
+html[data-theme="dark"] .auth-card .password-field button{background:#29362e;color:#edf2ed;border:1px solid #46564b}
+html[data-theme="dark"] :is(.card,.panel,.module,.course-card,.stat,.notice,.callout,.info-box,.empty-state,.access-option){background-color:#1b2420;color:#edf2ed;border-color:#3b4941}
+html[data-theme="dark"] :is(.card,.panel,.module,.course-card,.stat,.notice,.callout,.info-box,.empty-state,.access-option) :is(p,li,span,small,strong,label){color:inherit}
+html[data-theme="dark"] :is(.table-wrap,table){background-color:#1b2420;color:#edf2ed}
+html[data-theme="dark"] :is(input,select,textarea){color-scheme:dark}
+
+/* Final BBS ONE palette pass: replace remaining legacy green-tinted dark surfaces. */
+html[data-theme="dark"] body.login-page,
+html[data-theme="dark"] body.guide-page{background-color:#101113!important;color:#f5f6f4}
+html[data-theme="dark"] .login-page .auth-area{background:#101113!important}
+html[data-theme="dark"] .login-page .auth-story{background:radial-gradient(ellipse at 18% 78%,#12343b 0,transparent 58%),linear-gradient(145deg,#101113 0%,#17191c 55%,#12343b 100%)!important}
+html[data-theme="dark"] .login-page :is(.auth-card,#accessSteps,.notice,.access-option){background-color:#24272b!important;border-color:#454b4f!important;color:#f5f6f4}
+html[data-theme="dark"] .login-page #accessSteps :is(strong,li,p),
+html[data-theme="dark"] .login-page .auth-card :is(.notice,#accessSteps) :is(strong,li,p){color:#d5d8d9!important}
+html[data-theme="dark"] .login-page .auth-card :is(.intro,.form-note,.optional,.verified-link,.logout-button){color:#b7bec0}
+html[data-theme="dark"] .login-page .auth-card .password-field button{background:#17191c;color:#f5f6f4;border-color:#454b4f}
+html[data-theme="dark"] .guide-page :is(.step-card,.important-note,.help-card){background-color:#24272b!important;border-color:#454b4f!important;color:#f5f6f4}
+html[data-theme="dark"] .guide-page :is(.step-card,.important-note,.help-card) :is(p,li,span,small,strong){color:inherit}
+html[data-theme="dark"] #editorDialog{--editor-surface:#24272b;--editor-choice:#1a1d20;--editor-active:#12343b;--editor-number-bg:#17191c;--editor-question:#1a1d20;--editor-media:#1a1d20;--editor-input:#17191c;--editor-button:#24272b;--editor-sticky:#101113f2;--editor-ink:#f5f6f4;--editor-muted:#b7bec0;--editor-border:#454b4f;--editor-accent:#c9a84c}
+
+/* Institutional black navigation bar, matching the BBS ONE reference. */
+html[data-theme="dark"] .top{background:#050606!important;color:#f5f6f4;border-bottom:1px solid #c9a84c55;box-shadow:0 8px 26px #0005;backdrop-filter:blur(16px)}
+html[data-theme="dark"] .top nav a,
+html[data-theme="dark"] .top nav button.support-link{color:#e2e4e2;background:transparent;border-color:transparent}
+html[data-theme="dark"] .top nav a:hover,
+html[data-theme="dark"] .top nav a.active{background:#17191c;color:#e8c84a;border-color:#c9a84c35}
+html[data-theme="dark"] .top nav a:last-child,
+html[data-theme="dark"] .top nav button.support-link{color:#e8c84a;border-color:#c9a84c88}
+html[data-theme="dark"] .top nav a:last-child:hover,
+html[data-theme="dark"] .top nav button.support-link:hover{background:#17191c;color:#f5df91;border-color:#c9a84c}

@@ -5,7 +5,7 @@ import {env,call,admin,student,course,p} from './lms.test.mjs';
 import {media} from './enhancements.test.mjs';
 import {handleLms} from '../lib/lms.mjs';
 const windows=[];
-for(const page of ['admin.html','aluno.html','portal.html']){const html=readFileSync(new URL('../public/'+page,import.meta.url),'utf8');assert(html.includes('id="sidebarToggle"'),'sidebar control exists on '+page);assert(html.includes('brand-theme.css?v=20261210-sidebar'),'sidebar CSS is cache-busted on '+page);assert(html.includes('portal.js?v=20261210-sidebar'),'sidebar behavior is cache-busted on '+page);assert(html.includes('class="side-action-label">Voltar ao site</span>'),'compact sidebar actions expose icon-only labels on '+page)}
+for(const page of ['admin.html','aluno.html','portal.html']){const html=readFileSync(new URL('../public/'+page,import.meta.url),'utf8');assert(html.includes('id="sidebarToggle"'),'sidebar control exists on '+page);assert(html.includes('brand-theme.css?v=20261211-bbs-primary'),'BBS ONE palette is cache-busted on '+page);assert(html.includes('portal.js?v=20261211-bbs-primary'),'role-specific portal skin is cache-busted on '+page);assert(html.includes('class="side-action-label">Voltar ao site</span>'),'compact sidebar actions expose icon-only labels on '+page)}
 const tick=()=>new Promise(resolve=>setTimeout(resolve,20));
 async function until(fn,label){for(let i=0;i<100;i++){if(fn())return;await tick()}throw Error('Timed out: '+label)}
 async function portal(user,path,page='portal.html'){

@@ -1,7 +1,5 @@
 /* Shared motion layer — transform/opacity effects, no scroll hijacking. */
 :root{--motion-ease:cubic-bezier(.16,1,.3,1)}
-.motion-control{position:fixed;bottom:16px;left:16px;z-index:30;background:#111a15ed;color:#bacaad;border:1px solid #48573c;border-radius:30px;padding:9px 14px;font:10px Arial,sans-serif;letter-spacing:.2px;box-shadow:0 4px 24px #0002;backdrop-filter:blur(12px);cursor:pointer}
-.motion-control:hover{color:#C9A84C;border-color:#78974e}.motion-control:focus-visible{outline:2px solid #C9A84C;outline-offset:4px}
 .top{position:sticky;top:0;z-index:20;background:#080b0ce8;backdrop-filter:blur(18px);isolation:isolate}.top:after{content:'';position:absolute;height:1px;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent,#C9A84C50,transparent);pointer-events:none}
 .top nav a{position:relative;transition:background .25s,color .25s,border-color .25s}.top nav a:after{content:'';position:absolute;bottom:5px;left:18px;right:18px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--motion-ease)}.top nav a:hover:after,.top nav a.active:after{transform:scaleX(1)}
 .button{position:relative;overflow:hidden}.button svg,.textlink svg,.course-cta svg{transition:transform .35s var(--motion-ease)}.button:hover svg,.textlink:hover svg,.course-feature:hover .course-cta svg{transform:translateX(4px)}
@@ -17,6 +15,6 @@ input,textarea,select{transition:border-color .25s,box-shadow .25s}input:focus,t
 @media(hover:hover) and (pointer:fine){html[data-motion=on] .course-feature:hover{transform:translateY(-4px);box-shadow:0 20px 55px #0003}html[data-motion=on] .module:hover{transform:translateY(-3px);box-shadow:0 10px 20px #182d1010}}
 @keyframes caos-radar{to{transform:rotate(360deg)}}@keyframes caos-breathe{0%,100%{opacity:.5;transform:scale(.98)}50%{opacity:1;transform:scale(1.05)}}@keyframes caos-terminal{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}@keyframes caos-scan{to{transform:translateY(200%)}}@keyframes caos-dialog{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes caos-lock{0%,100%{transform:translate(-50%,-50%) rotate(-9deg)}50%{transform:translate(-50%,calc(-50% - 7px)) rotate(-6deg)}}
 html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html[data-motion=off] .hero-visual{transform:none}.motion-suspended *,.motion-suspended *:before,.motion-suspended *:after{animation-play-state:paused!important}
-@media(max-width:720px){.top{position:relative}.motion-control{bottom:10px;left:10px;padding:8px 11px;font-size:9px}.hero-visual{transform:none!important}footer{padding-bottom:62px}}
+@media(max-width:720px){.top{position:relative}.hero-visual{transform:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.hero-visual{transform:none!important}}
-@media print{.motion-control{display:none!important}}
+@media print{}

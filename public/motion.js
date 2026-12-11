@@ -3,22 +3,14 @@
   const root=document.documentElement;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
-  let preference=null;
-  try{preference=localStorage.getItem('caos-motion')}catch{}
-  let enabled=!reduce.matches&&preference!=='off';
+  let enabled=!reduce.matches;
   const animations=new Set();
-  const control=document.createElement('button');
-  control.className='motion-control';control.type='button';
-  control.setAttribute('aria-label','Ativar ou pausar animações decorativas');
-  document.body.append(control);
   const update=()=>{
     root.dataset.motion=enabled?'on':'off';
-    control.textContent=enabled?'Ⅱ Pausar movimento':'▷ Ativar movimento';
-    control.setAttribute('aria-pressed',String(enabled));
+    document.querySelectorAll('[data-motion-video]').forEach(video=>{if(enabled)video.play().catch(()=>{});else video.pause()});
     if(!enabled){animations.forEach(a=>a.cancel());animations.clear();document.querySelectorAll('.hero-visual').forEach(el=>{el.style.removeProperty('--tilt-x');el.style.removeProperty('--tilt-y')})}
   };
-  control.addEventListener('click',()=>{enabled=!enabled;preference=enabled?'on':'off';try{localStorage.setItem('caos-motion',preference)}catch{}update()});
-  reduce.addEventListener('change',()=>{enabled=!reduce.matches&&preference!=='off';update()});
+  reduce.addEventListener('change',()=>{enabled=!reduce.matches;update()});
   update();
   function enter(el,delay=0,duration=650){
     if(!enabled||!el.animate)return;

@@ -9,11 +9,11 @@ body.bbs-admin-identity {
   --admin-shadow: 0 8px 24px #1011130a;
 }
 html[data-theme="dark"] body.bbs-admin-identity {
-  --admin-gold-text: #e8cf82;
-  --admin-surface: #1b2420;
-  --admin-border: #3b4941;
-  --admin-muted: #b1beb6;
-  --admin-text: #edf2ed;
+  --admin-gold-text: #c9a84c;
+  --admin-surface: #24272b;
+  --admin-border: #454b4f;
+  --admin-muted: #b7bec0;
+  --admin-text: #f5f6f4;
   --admin-shadow: 0 8px 24px #00000026;
 }
 body.bbs-admin-identity .sidebar nav button {

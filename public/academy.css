@@ -9,3 +9,74 @@
 
 /* BBS ONE icon system: supplied light/dark artwork follows the saved site theme. */
 .bbs-identity{padding:64px 0 78px;border-top:1px solid var(--line)}.bbs-identity h2{margin:16px 0 10px;font-size:clamp(30px,4vw,46px);letter-spacing:-1.5px}.bbs-identity-intro{max-width:620px;color:var(--muted);line-height:1.7}.bbs-icon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}.bbs-icon-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 14px;text-align:center;text-decoration:none;color:var(--text);border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s}.bbs-icon-card:hover{transform:translateY(-3px);border-color:var(--bbs-gold);box-shadow:0 10px 28px #14231d12}.bbs-icon-card img{display:block;width:100%;max-width:144px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:7px}.bbs-icon-theme-art{display:block;line-height:0}.bbs-icon-dark{display:none!important}html[data-theme="dark"] .bbs-icon-light{display:none!important}html[data-theme="dark"] .bbs-icon-dark{display:block!important}.bbs-icon-title{font-size:14px;font-weight:700}.bbs-icon-description{max-width:240px;color:var(--muted);font-size:12px;line-height:1.55}.well-home-persona{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;animation:well-hover 4.6s ease-in-out infinite,well-glow 3.6s ease-in-out infinite;will-change:transform,filter}@media(max-width:850px){.bbs-identity{padding:48px 20px 56px}.bbs-icon-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bbs-icon-card{padding:13px 10px}}@media(max-width:560px){.bbs-icon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bbs-icon-card{padding:12px 8px}.bbs-icon-description{font-size:11px}}@media(prefers-reduced-motion:reduce){.bbs-icon-card{transition:none}.bbs-icon-card:hover{transform:none}.well-home-persona{animation:none!important;transform:none!important}}
+
+/* BBS ONE: apresentação institucional e canais de contato */
+.bbs-identity{padding:82px 0 88px;border-top:1px solid var(--line)}
+.bbs-identity-heading{display:grid;grid-template-columns:1fr minmax(280px,.72fr);align-items:end;gap:48px}
+.bbs-identity h2{margin:18px 0 0;font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-2.4px}
+.bbs-identity h2 span{color:var(--bbs-gold,var(--lime))}
+.bbs-identity-intro{max-width:470px;margin:0 0 5px;line-height:1.85}
+.bbs-identity-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}
+.bbs-identity-pillars article{min-height:180px;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.bbs-pillar-number,.bbs-contact-kicker{font:10px/1.5 monospace;letter-spacing:1.6px;color:var(--bbs-gold,var(--lime))}
+.bbs-identity-pillars h3{margin:26px 0 7px;font-size:17px;letter-spacing:-.3px}
+.bbs-identity-pillars p,.bbs-contact-band p{margin:0;font-size:13px;line-height:1.7}
+.bbs-contact-band{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;margin-top:18px;padding:27px 30px;border-radius:12px;background:linear-gradient(115deg,#111917,#1b211d);color:#f3f2e9}
+.bbs-contact-band h3{margin:9px 0 5px;font-size:23px;letter-spacing:-.6px}
+.bbs-contact-band p{color:#b5bdb6;max-width:390px}
+.bbs-contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bbs-contact-actions>a{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 34px 12px 14px;border:1px solid #444a3e;border-radius:8px;color:#e8e8df;font-size:11px;overflow-wrap:anywhere}
+.bbs-contact-actions>a span{color:#b7a05b;font:9px/1.4 monospace;letter-spacing:1px;text-transform:uppercase}
+.bbs-contact-actions>a strong{font-size:12px;font-weight:600}
+.bbs-contact-actions>a b{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#d5bd67;font-size:15px}
+.bbs-contact-actions>a:hover{border-color:#c9a84c;background:#ffffff08}
+.bbs-contact-actions>a.bbs-company-link{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;background:#c9a84c;border-color:#c9a84c;color:#171914;font-weight:700}
+.bbs-contact-actions>a.bbs-company-link b{position:static;transform:none;color:inherit}
+html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#172d2c,#20413e)}
+@media(max-width:850px){.bbs-identity{padding:60px 24px 68px}.bbs-identity-heading{grid-template-columns:1fr;gap:16px}.bbs-identity-pillars{gap:10px}.bbs-identity-pillars article{padding:18px;min-height:170px}.bbs-contact-band{grid-template-columns:1fr;gap:22px}}
+@media(max-width:560px){.bbs-identity-pillars{grid-template-columns:1fr}.bbs-identity-pillars article{min-height:0}.bbs-identity-pillars h3{margin-top:15px}.bbs-contact-band{padding:22px 18px}.bbs-contact-actions{grid-template-columns:1fr}.bbs-contact-actions>a.bbs-company-link{grid-column:auto}}
+
+/* Cinematic hero video: use the supplied BBS Academy opening animation. */
+.hero-cinematic{min-height:500px;aspect-ratio:1.04;isolation:isolate;background:#050606;border:1px solid #303c2d;border-radius:12px;box-shadow:0 22px 70px #05080638}
+.hero-motion,.hero-motion-shade{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.hero-motion{z-index:-2;object-fit:cover;object-position:center 52%;background:#050606}
+.hero-motion-shade{z-index:-1;background:linear-gradient(180deg,#050606a8 0%,transparent 22%,transparent 66%,#050606b8 100%),linear-gradient(90deg,#05060625,transparent 30%,transparent 70%,#05060625);pointer-events:none}
+.cinematic-top,.cinematic-bottom{position:absolute;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:19px 21px;color:#f1f0e8;font:10px/1.5 monospace;letter-spacing:1.2px}
+.cinematic-top{top:0}.cinematic-bottom{bottom:0;color:#d6c376}
+.cinematic-top .live{font:inherit;color:#d6c376}
+@media(max-width:850px){.hero-cinematic{min-height:420px;aspect-ratio:1.15}}
+@media(max-width:560px){.hero-cinematic{min-height:360px;aspect-ratio:1.08}.cinematic-top,.cinematic-bottom{padding:14px 13px;font-size:8px;letter-spacing:.7px}}
+@media(prefers-reduced-motion:reduce){.hero-motion{display:none}.hero-cinematic{background:#090d0b url("assets/bbs-academy-hero-poster.webp") center/cover no-repeat}}
+.bbs-pillar-label{display:block;font:10px/1.5 monospace;letter-spacing:1.4px;color:var(--bbs-gold,var(--lime))}
+.bbs-contact-actions>a b{display:none}
+
+/* BBS ONE full-screen cinematic home — black, white and institutional gold. */
+.home-page{background:#050606;color:#fff}
+.home-page .top{position:absolute;inset:0 0 auto;z-index:30;width:100%;max-width:none;height:88px;margin:0;padding:12px clamp(22px,5vw,76px);background:linear-gradient(180deg,#050606d9,#05060655);border-bottom:1px solid #ffffff1c;box-shadow:none;backdrop-filter:blur(8px)}
+.home-page .top .brand{width:clamp(170px,17vw,220px)}
+.home-page .top nav a,.home-page .top nav button.support-link,.home-page .top nav button.bbs-theme-toggle{color:#f1f1ec;border-color:transparent;background:transparent}
+.home-page .top nav a:hover,.home-page .top nav a.active,.home-page .top nav button:hover{color:#f3d56e;background:#ffffff12}
+.home-page .top nav button.support-link{border-color:#c9a84c88;color:#e4ce84}
+.home-page .hero-fullbleed{position:relative;isolation:isolate;display:flex;align-items:center;width:100%;max-width:none;min-height:100svh;margin:0;padding:150px clamp(28px,7vw,112px) 130px;overflow:hidden;background:#050606}
+.home-background-video,.home-video-shade{position:absolute;inset:0;width:100%;height:100%}
+.home-background-video{z-index:-2;object-fit:cover;object-position:center 52%;background:#050606}
+.home-video-shade{z-index:-1;background:linear-gradient(90deg,#050606f2 0%,#050606e0 28%,#0506069c 48%,#05060630 75%,#05060626 100%),linear-gradient(180deg,#05060658 0%,transparent 34%,transparent 70%,#050606b8 100%);pointer-events:none}
+.home-page .hero-copy{position:relative;z-index:1;width:min(100%,700px);min-width:0}
+.home-page .hero-copy .eyebrow{color:#e4ce84;font-size:11px;letter-spacing:2px}
+.home-page .hero-copy h1{max-width:720px;margin:24px 0 19px;color:#fff;font-size:clamp(44px,6.2vw,82px);font-weight:680;line-height:1.01;letter-spacing:-.058em}
+.home-page .hero-copy h1 em{color:#e3c45b;font-style:normal}
+.home-page .hero-copy>p{max-width:560px;margin:0;color:#e0e2dd;font-size:clamp(16px,1.5vw,19px);line-height:1.7}
+.home-page .hero .actions{gap:22px;margin-top:30px}
+.home-page .hero .button{min-height:54px;padding:15px 22px;border-radius:999px;background:#e0bf54!important;border-color:#e0bf54!important;color:#111!important}
+.home-page .hero .button:hover{background:#f0d878!important;border-color:#f0d878!important}
+.home-page .hero .textlink{color:#f5f2e7;border-color:#ffffff69;font-size:14px}
+.home-page .hero .textlink:hover{color:#f0d36d;border-color:#c9a84c}
+.home-page .hero-notes{gap:23px;margin-top:28px;color:#d4d6d0;font-size:12px}
+.home-page .hero-notes span:before{color:#e0bf54}
+.hero-scroll-cue{position:absolute;left:clamp(28px,7vw,112px);bottom:28px;display:flex;align-items:center;gap:12px;color:#d0c99f;font:10px/1.4 monospace;letter-spacing:1.5px}
+.hero-scroll-cue i{display:block;width:50px;height:1px;background:#d0bc65}
+.home-page .topic-strip{position:relative;z-index:1;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;background:#0b0e0d;color:#d6d8d1}
+.home-page .topic-strip b{color:#c9a84c}
+@media(max-width:850px){.home-page .top{height:76px;padding:10px 22px}.home-page .top .brand{width:165px}.home-page .top nav{gap:3px}.home-page .top nav a,.home-page .top nav button.support-link,.home-page .top nav button.bbs-theme-toggle{padding:8px 9px;font-size:11px}.home-page .hero-fullbleed{min-height:100svh;padding:130px 7vw 120px}.home-page .hero-copy{width:min(100%,610px)}.home-video-shade{background:linear-gradient(90deg,#050606ed 0%,#050606ca 44%,#05060670 74%,#05060650 100%),linear-gradient(180deg,#05060660,transparent 35%,#050606c9 100%)}}
+@media(max-width:600px){.home-page .top{height:72px;padding:9px 15px}.home-page .top .brand{width:133px}.home-page .top nav{gap:2px}.home-page .top nav a,.home-page .top nav button.support-link,.home-page .top nav button.bbs-theme-toggle{min-width:36px;min-height:36px;padding:7px;justify-content:center}.home-page .top nav a span,.home-page .top nav button.bbs-theme-toggle span,.home-page .top nav button.support-link span{display:none}.home-page .top nav a svg,.home-page .top nav button svg{width:18px;height:18px}.home-page .hero-fullbleed{align-items:flex-end;min-height:100svh;padding:122px 24px 110px}.home-background-video{object-position:52% center}.home-video-shade{background:linear-gradient(180deg,#05060680 0%,#05060635 22%,#0506069e 45%,#050606ee 75%,#050606 100%)}.home-page .hero-copy{width:100%}.home-page .hero-copy h1{font-size:clamp(40px,11vw,58px);line-height:1.02;letter-spacing:-.055em}.home-page .hero-copy>p{font-size:15px;line-height:1.6}.home-page .hero .actions{gap:14px}.home-page .hero .button{min-height:48px;padding:13px 17px}.home-page .hero .textlink{font-size:12px}.home-page .hero-notes{display:grid;gap:7px;font-size:11px}.hero-scroll-cue{left:24px;bottom:22px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.home-background-video{display:none}.home-page .hero-fullbleed{background:#050606 url("assets/bbs-academy-hero-poster.webp") center/cover no-repeat}.home-video-shade{background:linear-gradient(90deg,#050606ed,#050606a8 58%,#05060645),linear-gradient(180deg,#05060655,transparent,#050606b8)}}
