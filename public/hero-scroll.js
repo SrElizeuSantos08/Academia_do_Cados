@@ -60,9 +60,12 @@
       sync(true);
     }
   };
+  // The scene becomes sticky during the journey, so its own top stops moving.
+  // Measure the non-sticky wrapper to keep scroll progress advancing in both directions.
   const progress=()=>{
-    const travel=Math.max(1,scene.offsetHeight-innerHeight);
-    return Math.max(0,Math.min(1,-scene.getBoundingClientRect().top/travel));
+    const journey=scene.parentElement||scene;
+    const travel=Math.max(1,journey.offsetHeight-innerHeight);
+    return Math.max(0,Math.min(1,-journey.getBoundingClientRect().top/travel));
   };
   const sync=(force=false,now=performance.now())=>{
     frame=0;
