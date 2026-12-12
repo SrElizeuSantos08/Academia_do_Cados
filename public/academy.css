@@ -92,7 +92,6 @@ html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#17
 .home-page .scene-caption{position:absolute;z-index:2;left:clamp(24px,7vw,112px);right:clamp(24px,7vw,112px);top:50%;display:grid;gap:15px;max-width:700px;opacity:0;transform:translate3d(0,-42%,0);transition:opacity .12s linear;pointer-events:none}
 .home-page .scene-caption span{color:#e4ce84;font:10px/1.5 monospace;letter-spacing:2px}
 .home-page .scene-caption strong{max-width:680px;color:#fff;font-size:clamp(34px,5.5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
-.home-page 
 .home-page .hero-journey.is-ready .hero-scene{position:sticky;top:0}
 html[data-device-class="tablet"] .home-page .hero-journey.is-ready{height:195svh}
 html[data-device-class="mobile"] .home-page .hero-journey.is-ready{height:180svh}
