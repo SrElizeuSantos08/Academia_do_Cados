@@ -82,16 +82,16 @@
     if(!active.classList.contains('is-active')){
       active.classList.add('is-active');inactive.classList.remove('is-active');inactive.pause();
     }
+    // Keep the downward timing unchanged; accelerate the return journey so
+    // the portal reopens sooner while the heading fades back in.
+    const time=direction==='up'
+      ? Math.min(duration,(1-amount)*duration*1.55)
+      : amount*duration;
     const seekableEnd=active.seekable.length?active.seekable.end(active.seekable.length-1):0;
     const bufferedEnd=active.buffered.length?active.buffered.end(active.buffered.length-1):0;
     const seekableStart=active.seekable.length?active.seekable.start(0):0;
     const canSeek=(active.seekable.length>0&&seekableEnd-seekableStart>.25)||(active.buffered.length>0&&bufferedEnd>=time-.05);
     if(canSeek){
-      // Keep the downward timing unchanged; accelerate the return journey so
-      // the portal reopens sooner while the heading fades back in.
-      const time=direction==='up'
-        ? Math.min(duration,(1-amount)*duration*1.55)
-        : amount*duration;
       active.pause();
       if(force||Math.abs(active.currentTime-time)>.045){try{active.currentTime=Math.max(0,Math.min(duration,time))}catch{}}
     }else if(scrolled&&active.paused){active.play().catch(()=>{})}
