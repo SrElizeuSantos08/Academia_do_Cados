@@ -34,6 +34,10 @@
   const startIdle=()=>{
     if(!ready||staticMode()||scrollY>2)return;
     direction='down';scene.classList.add('is-idle');activate(down);
+    scene.style.setProperty('--scroll-progress','0');
+    scene.querySelector('.hero-copy')?.style.setProperty('opacity','1');
+    scene.querySelector('.hero-copy')?.style.setProperty('transform','translate3d(0,0,0)');
+    scene.querySelector('.scene-caption')?.style.setProperty('opacity','0');
     try{down.currentTime=0}catch{}
     down.play().catch(()=>{});
   };
@@ -63,6 +67,7 @@
   const sync=(force=false,now=performance.now())=>{
     frame=0;
     if(staticMode()||!ready)return;
+    if(scene.classList.contains('is-idle')&&scrollY<=2)return;
     const target=progress();
     const initialized=lastFrame>0;
     const elapsed=initialized?Math.min(.05,(now-lastFrame)/1000):0;
