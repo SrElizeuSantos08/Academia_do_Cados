@@ -80,3 +80,28 @@ html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#17
 @media(max-width:850px){.home-page .top{height:76px;padding:10px 22px}.home-page .top .brand{width:165px}.home-page .top nav{gap:3px}.home-page .top nav a,.home-page .top nav button.support-link,.home-page .top nav button.bbs-theme-toggle{padding:8px 9px;font-size:11px}.home-page .hero-fullbleed{min-height:100svh;padding:130px 7vw 120px}.home-page .hero-copy{width:min(100%,610px)}.home-video-shade{background:linear-gradient(90deg,#050606ed 0%,#050606ca 44%,#05060670 74%,#05060650 100%),linear-gradient(180deg,#05060660,transparent 35%,#050606c9 100%)}}
 @media(max-width:600px){.home-page .top{height:72px;padding:9px 15px}.home-page .top .brand{width:133px}.home-page .top nav{gap:2px}.home-page .top nav a,.home-page .top nav button.support-link,.home-page .top nav button.bbs-theme-toggle{min-width:36px;min-height:36px;padding:7px;justify-content:center}.home-page .top nav a span,.home-page .top nav button.bbs-theme-toggle span,.home-page .top nav button.support-link span{display:none}.home-page .top nav a svg,.home-page .top nav button svg{width:18px;height:18px}.home-page .hero-fullbleed{align-items:flex-end;min-height:100svh;padding:122px 24px 110px}.home-background-video{object-position:52% center}.home-video-shade{background:linear-gradient(180deg,#05060680 0%,#05060635 22%,#0506069e 45%,#050606ee 75%,#050606 100%)}.home-page .hero-copy{width:100%}.home-page .hero-copy h1{font-size:clamp(40px,11vw,58px);line-height:1.02;letter-spacing:-.055em}.home-page .hero-copy>p{font-size:15px;line-height:1.6}.home-page .hero .actions{gap:14px}.home-page .hero .button{min-height:48px;padding:13px 17px}.home-page .hero .textlink{font-size:12px}.home-page .hero-notes{display:grid;gap:7px;font-size:11px}.hero-scroll-cue{left:24px;bottom:22px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.home-background-video{display:none}.home-page .hero-fullbleed{background:#050606 url("assets/bbs-academy-hero-poster.webp") center/cover no-repeat}.home-video-shade{background:linear-gradient(90deg,#050606ed,#050606a8 58%,#05060645),linear-gradient(180deg,#05060655,transparent,#050606b8)}}
+
+/* BBS Academy cinematic scroll transition — both clips share the same visual timeline. */
+.home-page .hero-journey{position:relative;min-height:100svh;background:#050606}
+.home-page .hero-journey.is-ready{height:205svh;min-height:0}
+.home-page .hero-scene{position:relative;isolation:isolate;min-height:100svh;height:100svh;overflow:hidden}
+.home-page .scene-video{opacity:0;transition:opacity .24s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.home-page .scene-video.is-active{opacity:1}
+.home-page .scene-video-down{z-index:-2}.home-page .scene-video-up{z-index:-3}
+.home-page .hero-copy{transition:opacity .12s linear}
+.home-page .scene-caption{position:absolute;z-index:2;left:clamp(24px,7vw,112px);right:clamp(24px,7vw,112px);top:50%;display:grid;gap:15px;max-width:700px;opacity:0;transform:translate3d(0,-42%,0);transition:opacity .12s linear;pointer-events:none}
+.home-page .scene-caption span{color:#e4ce84;font:10px/1.5 monospace;letter-spacing:2px}
+.home-page .scene-caption strong{max-width:680px;color:#fff;font-size:clamp(34px,5.5vw,72px);font-weight:650;line-height:1.02;letter-spacing:-.055em;text-wrap:balance}
+.home-page .hero-scroll-cue{transition:opacity .12s linear}
+.home-page .hero-journey.is-ready .hero-scene{position:sticky;top:0}
+html[data-device-class="tablet"] .home-page .hero-journey.is-ready{height:195svh}
+html[data-device-class="mobile"] .home-page .hero-journey.is-ready{height:180svh}
+html[data-device-class="mobile"] .home-page .scene-caption{left:24px;right:24px;top:44%;gap:10px}
+html[data-device-class="mobile"] .home-page .scene-caption strong{max-width:17ch;font-size:clamp(34px,9vw,50px)}
+html[data-input-mode="touch"] .home-page .hero-scroll-cue{bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-height:520px) and (orientation:landscape){.home-page .hero-scene{min-height:520px;height:100svh}.home-page .hero-journey.is-ready{height:190svh}.home-page .hero-copy h1{font-size:clamp(36px,7vh,54px)}.home-page .hero-copy>p{max-width:48ch;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.home-page .hero-journey.is-ready{height:auto;min-height:100svh}.home-page .hero-journey.is-ready .hero-scene{position:relative;top:auto}.home-page .scene-video-up,.home-page .scene-caption{display:none}.home-page .scene-video-down{opacity:1}.home-page .hero-copy,.home-page .hero-scroll-cue{opacity:1;transform:none}}
+@media(max-width:699px) and (prefers-reduced-motion:reduce){.home-page .hero-scene{min-height:100svh;height:100svh}}
+.home-page .hero-journey[data-static="true"] .hero-scene{background-image:url("assets/bbs-academy-scroll-poster.webp");background-size:cover;background-position:center 55%}
+.home-page .hero-journey[data-static="true"] .scene-video-down{opacity:1}
+.home-page .hero-journey[data-static="true"] .scene-caption{display:none}
