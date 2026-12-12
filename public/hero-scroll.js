@@ -11,7 +11,7 @@
   const slowConnection=Boolean(connection&&(connection.saveData||/^(slow-2g|2g)$/.test(connection.effectiveType||'')));
   const small=matchMedia('(max-width: 699px)');
   const medium=matchMedia('(min-width: 700px) and (max-width: 1099px)');
-  let direction='down',lastY=scrollY,frame=0,ready=false,duration=0,scrolled=false,idleLoop=false,idleTimer=0;
+  let direction='down',lastY=scrollY,frame=0,ready=false,duration=0,scrolled=false,idleTimer=0,scrollEndTimer=0,easedProgress=0,lastFrame=0;
   const updateDevice=()=>{
     root.dataset.deviceClass=small.matches?'mobile':medium.matches?'tablet':'desktop';
     root.dataset.inputMode=touch.matches?'touch':'pointer';
@@ -26,32 +26,24 @@
     other.pause();
   };
   const stopIdle=()=>{
-    idleLoop=false;
     clearTimeout(idleTimer);
     scene.classList.remove('is-idle');
     down.pause();up.pause();
   };
   const startIdle=()=>{
     if(!ready||staticMode()||scrollY>2)return;
-    idleLoop=true;direction='down';scene.classList.add('is-idle');activate(down);
+    direction='down';scene.classList.add('is-idle');activate(down);
     try{down.currentTime=0}catch{}
-    down.play().catch(()=>{});
+    down.pause();
   };
   const scheduleIdle=()=>{
     clearTimeout(idleTimer);
     if(!staticMode()&&scrollY<=2)idleTimer=setTimeout(startIdle,450);
   };
-  const advanceIdle=video=>{
-    if(!idleLoop||scrollY>2||staticMode())return;
-    const next=video===down?up:down;
-    next.pause();
-    try{next.currentTime=0}catch{}
-    activate(next);next.play().catch(()=>{});
-  };
   const setStatic=()=>{
     if(staticMode()){
       scene.dataset.static='true';
-      scene.querySelectorAll('.hero-copy,.scene-caption,.hero-scroll-cue').forEach(el=>{el.style.removeProperty('opacity');el.style.removeProperty('transform')});
+      scene.querySelectorAll('.hero-copy,.scene-caption').forEach(el=>{el.style.removeProperty('opacity');el.style.removeProperty('transform')});
       scene.classList.remove('is-ready');
       root.removeAttribute('data-scroll-scene-ready');
       down.pause();up.pause();
@@ -67,35 +59,55 @@
     const travel=Math.max(1,scene.offsetHeight-innerHeight);
     return Math.max(0,Math.min(1,-scene.getBoundingClientRect().top/travel));
   };
-  const sync=(force=false)=>{
+  const sync=(force=false,now=performance.now())=>{
     frame=0;
     if(staticMode()||!ready)return;
-    const amount=progress();
+    const target=progress();
+    const initialized=lastFrame>0;
+    const elapsed=initialized?Math.min(.05,(now-lastFrame)/1000):0;
+    lastFrame=now;
+    if(force||!initialized)easedProgress=target;
+    else{
+      const blend=1-Math.exp(-elapsed/.12);
+      easedProgress+=(target-easedProgress)*blend;
+      if(Math.abs(target-easedProgress)<.001)easedProgress=target;
+    }
+    const amount=easedProgress;
     scene.style.setProperty('--scroll-progress',amount.toFixed(4));
     scene.querySelector('.hero-copy')?.style.setProperty('opacity',Math.max(0,1-amount*2.6).toFixed(3));
     scene.querySelector('.hero-copy')?.style.setProperty('transform',`translate3d(0,${(-amount*34).toFixed(1)}px,0)`);
     scene.querySelector('.scene-caption')?.style.setProperty('opacity',Math.max(0,Math.min(1,(amount-.28)*4)).toFixed(3));
-    scene.querySelector('.hero-scroll-cue')?.style.setProperty('opacity',Math.max(0,1-amount*5).toFixed(3));
     const active=direction==='up'?up:down;
     const inactive=direction==='up'?down:up;
     if(!active.classList.contains('is-active')){
       active.classList.add('is-active');inactive.classList.remove('is-active');inactive.pause();
     }
-    const canSeek=active.seekable.length>0&&active.seekable.end(active.seekable.length-1)-active.seekable.start(0)>.25;
+    const seekableEnd=active.seekable.length?active.seekable.end(active.seekable.length-1):0;
+    const bufferedEnd=active.buffered.length?active.buffered.end(active.buffered.length-1):0;
+    const seekableStart=active.seekable.length?active.seekable.start(0):0;
+    const canSeek=(active.seekable.length>0&&seekableEnd-seekableStart>.25)||(active.buffered.length>0&&bufferedEnd>=time-.05);
     if(canSeek){
       // Keep the downward timing unchanged; accelerate the return journey so
       // the portal reopens sooner while the heading fades back in.
       const time=direction==='up'
         ? Math.min(duration,(1-amount)*duration*1.55)
         : amount*duration;
+      active.pause();
       if(force||Math.abs(active.currentTime-time)>.045){try{active.currentTime=Math.max(0,Math.min(duration,time))}catch{}}
     }else if(scrolled&&active.paused){active.play().catch(()=>{})}
+    if(!force&&Math.abs(target-amount)>.001&&!frame)frame=requestAnimationFrame(nextTime=>sync(false,nextTime));
   };
-  const queue=()=>{if(!frame)frame=requestAnimationFrame(()=>sync())};
+  const queue=()=>{if(!frame)frame=requestAnimationFrame(now=>sync(false,now))};
   const onScroll=()=>{
     const y=scrollY;
     if(Math.abs(y-lastY)>1){direction=y<lastY?'up':'down';scrolled=true;stopIdle()}
     lastY=y;queue();
+    clearTimeout(scrollEndTimer);
+    scrollEndTimer=setTimeout(()=>{
+      scrolled=false;
+      const active=direction==='up'?up:down;
+      active.pause();
+    },140);
     if(y<=2)scheduleIdle();
   };
   const onReady=()=>{
@@ -114,8 +126,6 @@
   up.addEventListener('loadedmetadata',onReady,{once:true});
   down.addEventListener('loadeddata',onReady,{once:true});
   up.addEventListener('loadeddata',onReady,{once:true});
-  down.addEventListener('timeupdate',()=>{if(idleLoop&&down.currentTime>=duration-.08)advanceIdle(down)});
-  up.addEventListener('timeupdate',()=>{if(idleLoop&&up.currentTime>=duration-.08)advanceIdle(up)});
   if(down.readyState>=1&&up.readyState>=1)onReady();
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',()=>{updateDevice();queue()},{passive:true});
