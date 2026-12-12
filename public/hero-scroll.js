@@ -19,7 +19,9 @@
   };
   updateDevice();
   [small,medium,touch].forEach(query=>query.addEventListener('change',updateDevice));
-  // Keep the requested cinematic hero available even for reduced-motion users;\n  // the clip is a background and the scroll-seeking stays tightly bounded.\n  const staticMode=()=>slowConnection;
+  // Keep the requested cinematic hero available even for reduced-motion users;
+  // the clip is a background and the scroll-seeking stays tightly bounded.
+  const staticMode=()=>slowConnection;
   const activate=video=>{
     const other=video===down?up:down;
     video.classList.add('is-active');
