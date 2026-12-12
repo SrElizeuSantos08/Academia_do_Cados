@@ -73,8 +73,10 @@ html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#17
 .home-page .hero .textlink:hover{color:#f0d36d;border-color:#c9a84c}
 .home-page .hero-notes{gap:23px;margin-top:28px;color:#d4d6d0;font-size:12px}
 .home-page .hero-notes span:before{color:#e0bf54}
-.hero-scroll-cue{position:absolute;left:clamp(28px,7vw,112px);bottom:28px;display:flex;align-items:center;gap:12px;color:#d0c99f;font:10px/1.4 monospace;letter-spacing:1.5px}
-.hero-scroll-cue i{display:block;width:50px;height:1px;background:#d0bc65}
+.hero-scroll-cue{position:absolute;left:clamp(28px,7vw,112px);bottom:28px;display:flex;align-items:center;justify-content:center;width:24px;height:44px;color:#d0c99f}
+.hero-scroll-cue i{position:relative;display:block;width:1px;height:34px;background:#d0bc65;animation:scroll-cue-bob 1.6s ease-in-out infinite}
+.hero-scroll-cue i:after{content:"";position:absolute;left:-4px;bottom:0;width:8px;height:8px;border-right:1px solid #d0bc65;border-bottom:1px solid #d0bc65;transform:rotate(45deg)}
+@keyframes scroll-cue-bob{0%,100%{transform:translateY(-3px);opacity:.65}50%{transform:translateY(3px);opacity:1}}
 .home-page .topic-strip{position:relative;z-index:1;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;background:#0b0e0d;color:#d6d8d1}
 .home-page .topic-strip b{color:#c9a84c}
 @media(max-width:850px){.home-page .top{height:76px;padding:10px 22px}.home-page .top .brand{width:165px}.home-page .top nav{gap:3px}.home-page .top nav a,.home-page .top nav button.support-link,.home-page .top nav button.bbs-theme-toggle{padding:8px 9px;font-size:11px}.home-page .hero-fullbleed{min-height:100svh;padding:130px 7vw 120px}.home-page .hero-copy{width:min(100%,610px)}.home-video-shade{background:linear-gradient(90deg,#050606ed 0%,#050606ca 44%,#05060670 74%,#05060650 100%),linear-gradient(180deg,#05060660,transparent 35%,#050606c9 100%)}}
@@ -87,6 +89,8 @@ html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#17
 .home-page .hero-scene{position:relative;isolation:isolate;min-height:100svh;height:100svh;overflow:hidden}
 .home-page .scene-video{opacity:0;transition:opacity .24s cubic-bezier(.23,1,.32,1);pointer-events:none}
 .home-page .scene-video.is-active{opacity:1}
+.home-page .hero-scene.is-idle .scene-video.is-active{animation:home-idle-drift 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes home-idle-drift{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.075) translate3d(-.6%,.35%,0)}}
 .home-page .scene-video-down{z-index:-2}.home-page .scene-video-up{z-index:-3}
 .home-page .hero-copy{transition:opacity .12s linear}
 .home-page .scene-caption{position:absolute;z-index:2;left:clamp(24px,7vw,112px);right:clamp(24px,7vw,112px);top:50%;display:grid;gap:15px;max-width:700px;opacity:0;transform:translate3d(0,-42%,0);transition:opacity .12s linear;pointer-events:none}
@@ -100,7 +104,7 @@ html[data-device-class="mobile"] .home-page .scene-caption{left:24px;right:24px;
 html[data-device-class="mobile"] .home-page .scene-caption strong{max-width:17ch;font-size:clamp(34px,9vw,50px)}
 html[data-input-mode="touch"] .home-page .hero-scroll-cue{bottom:max(20px,env(safe-area-inset-bottom))}
 @media(max-height:520px) and (orientation:landscape){.home-page .hero-scene{min-height:520px;height:100svh}.home-page .hero-journey.is-ready{height:190svh}.home-page .hero-copy h1{font-size:clamp(36px,7vh,54px)}.home-page .hero-copy>p{max-width:48ch;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.home-page .hero-journey.is-ready{height:auto;min-height:100svh}.home-page .hero-journey.is-ready .hero-scene{position:relative;top:auto}.home-page .scene-video-up,.home-page .scene-caption{display:none}.home-page .scene-video-down{opacity:1}.home-page .hero-copy,.home-page .hero-scroll-cue{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.home-page .hero-journey.is-ready{height:auto;min-height:100svh}.home-page .hero-journey.is-ready .hero-scene{position:relative;top:auto}.home-page .scene-video-up,.home-page .scene-caption{display:none}.home-page .scene-video-down{opacity:1}.home-page .hero-copy,.home-page .hero-scroll-cue{opacity:1;transform:none}.home-page .hero-scene.is-idle .scene-video{animation:none!important;transform:none!important}.home-page .hero-scroll-cue i{animation:none!important}}
 @media(max-width:699px) and (prefers-reduced-motion:reduce){.home-page .hero-scene{min-height:100svh;height:100svh}}
 .home-page .hero-journey[data-static="true"] .hero-scene{background-image:url("assets/bbs-academy-scroll-poster.webp");background-size:cover;background-position:center 55%}
 .home-page .hero-journey[data-static="true"] .scene-video-down{opacity:1}
