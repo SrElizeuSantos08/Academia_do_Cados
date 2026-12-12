@@ -12,7 +12,7 @@
   const small=matchMedia('(max-width: 699px)');
   const medium=matchMedia('(min-width: 700px) and (max-width: 1099px)');
   let direction='down',lastY=scrollY,frame=0,ready=false,duration=0,scrolled=false,idleTimer=0,scrollEndTimer=0,easedProgress=0,lastFrame=0;
-  const downEnd=9.2,upStart=5.2,upEnd=13.15;
+  const downEnd=6.8,upStart=5.2,upEnd=13.15;
   const updateDevice=()=>{
     root.dataset.deviceClass=small.matches?'mobile':medium.matches?'tablet':'desktop';
     root.dataset.inputMode=touch.matches?'touch':'pointer';
