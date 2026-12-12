@@ -12,6 +12,7 @@
   const small=matchMedia('(max-width: 699px)');
   const medium=matchMedia('(min-width: 700px) and (max-width: 1099px)');
   let direction='down',lastY=scrollY,frame=0,ready=false,duration=0,scrolled=false,idleTimer=0,scrollEndTimer=0,easedProgress=0,lastFrame=0;
+  const downEnd=9.2,upStart=5.2,upEnd=13.15;
   const updateDevice=()=>{
     root.dataset.deviceClass=small.matches?'mobile':medium.matches?'tablet':'desktop';
     root.dataset.inputMode=touch.matches?'touch':'pointer';
@@ -34,7 +35,7 @@
     if(!ready||staticMode()||scrollY>2)return;
     direction='down';scene.classList.add('is-idle');activate(down);
     try{down.currentTime=0}catch{}
-    down.pause();
+    down.play().catch(()=>{});
   };
   const scheduleIdle=()=>{
     clearTimeout(idleTimer);
@@ -85,8 +86,8 @@
     // Keep the downward timing unchanged; accelerate the return journey so
     // the portal reopens sooner while the heading fades back in.
     const time=direction==='up'
-      ? Math.min(duration,(1-amount)*duration*1.55)
-      : amount*duration;
+      ? upStart+(1-amount)*(Math.min(duration,upEnd)-upStart)
+      : amount*Math.min(duration,downEnd);
     const seekableEnd=active.seekable.length?active.seekable.end(active.seekable.length-1):0;
     const bufferedEnd=active.buffered.length?active.buffered.end(active.buffered.length-1):0;
     const seekableStart=active.seekable.length?active.seekable.start(0):0;
@@ -122,6 +123,12 @@
       scheduleIdle();
     }
   };
+  down.addEventListener('timeupdate',()=>{
+    if(scene.classList.contains('is-idle')&&down.currentTime>=Math.min(duration||down.duration,downEnd)){
+      try{down.currentTime=0}catch{}
+      down.play().catch(()=>{});
+    }
+  });
   down.addEventListener('loadedmetadata',onReady,{once:true});
   up.addEventListener('loadedmetadata',onReady,{once:true});
   down.addEventListener('loadeddata',onReady,{once:true});
