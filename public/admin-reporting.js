@@ -7,7 +7,7 @@
  const percent=n=>n==null?'—':format(n)+'%';
  const request=async path=>{const res=await fetch('/api/lms/'+path,{credentials:'same-origin',cache:'no-store'});if(!res.ok)throw Error('Não foi possível consultar os relatórios.');return res.json()};
  let attached=null;
- function download(rows){const url=URL.createObjectURL(new Blob([R.csv(rows)],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='bbs-academy-relatorio.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ function download(rows,excel=false){const url=URL.createObjectURL(new Blob([excel?R.xlsx(rows):R.csv(rows)],{type:excel?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='bbs-academy-relatorio.'+(excel?'xlsx':'csv');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  async function mount(anchor){
   const panel=el('section',null,'bbs-reporting');panel.setAttribute('aria-label','Indicadores gerenciais');anchor.before(panel);panel.append(el('p','Carregando indicadores...'));
   try{
@@ -25,7 +25,8 @@
    const actions=el('div',null,'actions');panel.append(actions);
    const button=(label,fn)=>{const b=el('button',label,'btn secondary');b.type='button';b.addEventListener('click',fn);actions.append(b);return b};
    let filtered=[];
-   button('Exportar CSV filtrado (Excel)',()=>download(filtered));
+   button('Exportar CSV filtrado',()=>download(filtered));
+   button('Exportar Excel (.xlsx)',()=>download(filtered,true));
    button('Imprimir / salvar PDF',()=>window.print());
    button('Limpar filtros avançados',()=>{Object.values(fields).forEach(f=>f.value='');render()});
    const cards=el('div',null,'stat-grid'),charts=el('div',null,'bbs-report-charts'),tableWrap=el('div',null,'table-wrap');panel.append(cards,charts,tableWrap);
