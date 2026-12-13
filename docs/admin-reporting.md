@@ -1,0 +1,5 @@
+# Módulo 3 — Relatórios administrativos
+Acesse o painel administrativo > Relatórios. O novo painel complementa a API autenticada existente, sem alterar o banco, o tutor, a gestão editorial ou a interface do aluno. Em caso de falha de carregamento, o relatório original permanece disponível.
+
+Indicadores: alunos únicos, matrículas, conclusão, progresso médio, horas curriculares, nota média, distribuição por faixa de nota e certificados vinculados às matrículas (somente administradores, conforme permissão existente). Filtros combinados por nome/RA/e-mail, curso, situação, nível, pasta, cadastro, faixa de nota e última atividade. Exportação CSV compatível com Excel, com proteção contra fórmulas; PDF via impressão do navegador. Não há exportação XLSX nativa. A média de notas não comprova aprovação/reprovação final nem tentativas; horas não são presença cronometrada. Certificados são contados por registro, não por aluno, e o filtro de data refere-se à última atividade da matrícula. Turmas não são inferidas das pastas.
+Testes: node tests/admin-reporting.test.mjs; pipeline completo antes da integração. Reversão: reverter o PR, sem alterações de dados.
