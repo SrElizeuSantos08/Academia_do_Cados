@@ -748,3 +748,64 @@ html[data-theme="dark"] dialog#editorDialog :is(input,select,textarea) {
 @media(prefers-reduced-motion:reduce){
   .sidebar.is-collapsed #nav :is(button,a){transition:none;}
 }
+
+/* Mobile app shell: Academy masthead and an accessible off-canvas navigation. */
+@media(max-width:700px){
+  body:has(.sidebar.is-mobile-open)::before{content:"";position:fixed;inset:64px 0 0;background:#050607bf;backdrop-filter:blur(3px);z-index:29}
+  .sidebar{position:fixed!important;inset:0 0 auto!important;width:100%!important;height:64px;padding:8px 15px!important;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;background:#101113f5;color:#edf0ed;border-right:0;border-bottom:1px solid #c9a84c55;box-shadow:0 8px 24px #0005;overflow:visible;z-index:30}
+  .sidebar .brand{display:flex;align-items:center;width:158px;max-width:calc(100% - 66px);height:46px;margin:0;padding:0;overflow:hidden}
+  .sidebar .brand img,.sidebar.is-collapsed .brand .brand-full{display:block;visibility:visible;width:100%;max-width:100%;height:auto;max-height:44px;object-fit:contain}
+  .sidebar.is-collapsed .brand{min-height:0;padding:0}
+  .sidebar .brand:before{content:none!important}
+  .sidebar-toggle,.sidebar.is-collapsed .sidebar-toggle{position:relative;inset:auto;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;display:grid;place-items:center;border:1px solid #c9a84c70;border-radius:13px;background:#171819;color:#c9a84c;box-shadow:0 4px 14px #0004}
+  .sidebar-toggle:hover{background:#211d12;border-color:#c9a84c}
+  .sidebar-toggle-icon{font:600 20px/1 Arial,sans-serif}
+  .sidebar-toggle-label,.sidebar #spaceLabel{display:none!important}
+  .sidebar #nav,.sidebar.is-collapsed #nav{position:fixed;inset:64px auto 0 0;width:min(86vw,340px);max-width:340px;min-height:0;margin:0;padding:16px 14px calc(130px + env(safe-area-inset-bottom));display:flex!important;flex-direction:column;align-items:stretch;gap:7px;overflow-x:hidden;overflow-y:auto;background:#101113;border-right:1px solid #c9a84c70;box-shadow:18px 0 38px #0005;transform:translateX(-105%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.7,.2,1),visibility .24s;z-index:31;overscroll-behavior:contain}
+  .sidebar.is-mobile-open #nav{transform:translateX(0);visibility:visible}
+  .sidebar #nav :is(button,a),.sidebar.is-collapsed #nav :is(button,a){width:100%;min-width:0;min-height:49px;padding:10px 12px;display:flex;justify-content:flex-start;gap:13px;border:1px solid #292b2c;border-radius:12px;background:#17191a;color:#e6e8e5;text-align:left;font-size:13px}
+  .sidebar #nav :is(button,a) .nav-icon,.sidebar.is-collapsed #nav :is(button,a) .nav-icon{width:24px;min-width:24px;margin:0;color:#c9a84c;text-align:center;font-size:19px}
+  .sidebar #nav :is(button,a) .nav-icon svg{width:21px;height:21px;stroke:currentColor}
+  .sidebar #nav :is(button,a) .nav-item-label{display:block;min-width:0;overflow-wrap:anywhere}
+  .sidebar #nav :is(button,a).active,.sidebar.is-collapsed #nav :is(button,a).active{background:#211d12;color:#f5f2e8;border-color:#c9a84c;box-shadow:inset 3px 0 #c9a84c}
+  .sidebar #nav :is(button,a):hover{background:#211d12;border-color:#8f783e}
+  .sidebar #nav a.game-nav{white-space:normal}
+  .sidebar .side-bottom,.sidebar.is-collapsed .side-bottom{display:none}
+  .sidebar.is-mobile-open .side-bottom{position:fixed;left:0;bottom:0;width:min(86vw,340px);margin:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:6px;background:#101113;border-top:1px solid #c9a84c55;z-index:32}
+  .sidebar.is-mobile-open .side-bottom a{min-height:42px;padding:8px 5px;display:flex;align-items:center;gap:12px;color:#e6e8e5}
+  .sidebar .side-action-icon{width:22px;color:#c9a84c}
+  .sidebar.is-mobile-open .side-bottom small{display:block;margin:4px 5px 0;color:#a7a99f;font-size:9px}
+  main,body:has(.sidebar.is-collapsed) main,body:has(.sidebar.is-mobile-open) main{margin:64px 0 0!important;min-height:calc(100dvh - 64px)}
+  .portal-header{position:sticky;top:64px;height:58px;padding:0 14px;gap:8px;background:#111314f2;border-bottom-color:#303333;color:#c8cbc7;z-index:8;backdrop-filter:blur(18px)}
+  .portal-header>div:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .head-actions{flex:0 0 auto;gap:3px}
+  .head-actions :is(.quiet,.bell,.identity){min-width:38px;min-height:40px;padding:6px;color:#e9e7dd}
+  .head-actions .bell{display:flex;align-items:center;justify-content:center;gap:2px}
+  #view{width:100%;padding:24px 15px calc(42px + env(safe-area-inset-bottom));overflow:hidden}
+  #view .page-title{margin-bottom:20px;gap:10px}
+  #view h1{font-size:clamp(25px,7vw,32px);line-height:1.12;letter-spacing:-.7px}
+  #view h2{font-size:20px;line-height:1.25}
+  #view :is(.card,.panel,.management-card,.stat,.notice,.callout,.info-box,.empty-state){border-radius:16px}
+  #view :is(.card,.panel,.management-card){padding:17px;background:#191c1d;border-color:#353839;color:#f0f1ed;box-shadow:0 10px 26px #0002}
+  #view :is(.grid,.two-col,.course-layout,.planner,.management-grid,.stat-grid){grid-template-columns:minmax(0,1fr);gap:12px}
+  #view .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #view .stat{min-width:0;padding:14px}
+  #view .stat b{font-size:22px;overflow-wrap:anywhere}
+  #view :is(.actions,.page-navigation){gap:8px}
+  #view .actions>.btn,#view .page-navigation>*{min-height:44px}
+  #view :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:46px;font-size:16px}
+  #view textarea{min-height:115px}
+  #view :is(.table-wrap,.report-table-wrap){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  #view table{min-width:620px}
+  #view .course-layout .curriculum{order:0;max-height:220px}
+  #view .banner{padding:22px 18px;border-radius:18px}
+  #view .banner h2{font-size:25px}
+  dialog#editorDialog{width:calc(100vw - 12px);max-width:none;max-height:calc(100dvh - 12px);padding:14px;border-radius:18px}
+}
+@media(max-width:380px){
+  .sidebar .brand{width:140px}
+  #view{padding-left:12px;padding-right:12px}
+  #view .stat-grid{grid-template-columns:1fr 1fr;gap:8px}
+  #view .stat{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){.sidebar #nav{transition:none!important}}
