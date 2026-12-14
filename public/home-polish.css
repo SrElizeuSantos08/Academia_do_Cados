@@ -184,3 +184,21 @@
   .home-page .top nav button.support-link,
   .home-page .faq details { transition: none; }
 }
+
+/* The established dark-theme selectors are intentionally more specific than
+   the base theme, so these scoped rules keep the homepage palette authoritative. */
+html[data-theme="dark"] body.home-page { background: #101113; color: #f2f3f2; }
+html[data-theme="dark"] body.home-page .top {
+  background: rgb(16 17 19 / 90%);
+  border-bottom-color: rgb(201 168 76 / 26%);
+}
+html[data-theme="dark"] body.home-page .top nav a,
+html[data-theme="dark"] body.home-page .top nav button.support-link { color: #c5c9c6; }
+html[data-theme="dark"] body.home-page .top nav a:hover,
+html[data-theme="dark"] body.home-page .top nav a.active { color: #f1d775; background: rgb(201 168 76 / 12%); }
+html[data-theme="dark"] body.home-page .top nav button.support-link { color: #e8d28a; border-color: rgb(201 168 76 / 64%); }
+html[data-theme="dark"] body.home-page .hero-copy .eyebrow { color: #e1c56b; }
+html[data-theme="dark"] body.home-page .hero-copy h1 { color: #fff; }
+html[data-theme="dark"] body.home-page .hero-copy h1 em { color: #e8c84a; }
+html[data-theme="dark"] body.home-page .hero-copy > p { color: #e0e2dd; }
+html[data-theme="dark"] body.home-page .topic-strip { background: #151719; color: #d1d3cf; border-color: rgb(201 168 76 / 22%); }
