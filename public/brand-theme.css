@@ -690,3 +690,62 @@ html[data-theme="dark"] dialog#editorDialog .dialog-close {
 html[data-theme="dark"] dialog#editorDialog :is(input,select,textarea) {
   background:#111315!important;color:#f5f6f4!important;border-color:#555b5f!important;
 }
+
+
+/* Compact navigation branding and BBS ONE gold icon rail. */
+.sidebar .brand-compact { display:none; }
+.sidebar.is-collapsed .brand {
+  min-height:62px;
+  padding:4px 0 14px;
+}
+.sidebar.is-collapsed .brand:before { content:none!important; }
+.sidebar.is-collapsed .brand .brand-full { display:none; }
+.sidebar.is-collapsed .brand .brand-compact {
+  display:block;
+  visibility:visible;
+  width:54px;
+  height:28px;
+  object-fit:contain;
+  border-radius:3px;
+}
+.sidebar.is-collapsed #nav :is(button,a) {
+  color:#d9bd62;
+  background:#0b0c0e;
+  border:1px solid transparent;
+  border-radius:11px;
+  transition:background-color .16s,border-color .16s,color .16s,transform .16s;
+}
+.sidebar.is-collapsed #nav :is(button,a) .nav-icon { color:inherit; }
+.sidebar.is-collapsed #nav :is(button,a) .nav-icon svg {
+  width:21px;
+  height:21px;
+  stroke:currentColor;
+  stroke-width:1.8;
+}
+.sidebar.is-collapsed #nav :is(button,a):hover {
+  color:#f0d46d;
+  background:#19170f;
+  border-color:#806b35;
+  transform:translateY(-1px);
+}
+.sidebar.is-collapsed #nav :is(button,a).active {
+  color:#f0d46d;
+  background:#17150f;
+  border-color:#a88b3e;
+  box-shadow:inset 3px 0 0 #c9a84c,0 5px 16px #0006;
+}
+.sidebar.is-collapsed #nav :is(button,a):focus-visible,
+.sidebar.is-collapsed .side-bottom a:focus-visible {
+  outline:2px solid #f0d46d;
+  outline-offset:2px;
+}
+.sidebar.is-collapsed .side-bottom .side-action-icon { color:#d9bd62; }
+@media(max-width:800px){
+  .sidebar.is-collapsed .brand { min-height:44px;padding:0 0 8px; }
+  .sidebar.is-collapsed .brand .brand-compact { width:54px;height:27px; }
+  .sidebar.is-collapsed #nav :is(button,a) { width:42px;min-width:42px;min-height:42px; }
+  .sidebar.is-collapsed #nav :is(button,a) .nav-icon svg { width:20px;height:20px; }
+}
+@media(prefers-reduced-motion:reduce){
+  .sidebar.is-collapsed #nav :is(button,a){transition:none;}
+}
