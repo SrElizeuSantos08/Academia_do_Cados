@@ -578,3 +578,40 @@ html[data-theme="dark"] .top nav a:last-child,
 html[data-theme="dark"] .top nav button.support-link{color:#e8c84a;border-color:#c9a84c88}
 html[data-theme="dark"] .top nav a:last-child:hover,
 html[data-theme="dark"] .top nav button.support-link:hover{background:#17191c;color:#f5df91;border-color:#c9a84c}
+
+/* Keep the primary support action readable when the global dark-link rule is active. */
+html[data-theme="dark"] dialog#supportDialog .support-dialog-actions .support-send{background:#e8c84a;border-color:#c9a84c;color:#101113!important;font-weight:700;text-decoration:none}
+html[data-theme="dark"] dialog#supportDialog .support-dialog-actions .support-send:hover{background:#f0d46d;border-color:#f0d46d;color:#101113!important}
+html[data-theme="dark"] dialog#supportDialog .support-dialog-actions .support-send:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+
+
+/* Dark student surfaces use the BBS black-and-gold palette with readable text. */
+html[data-theme="dark"] .page-navigation.portal-navigation{background:#101113!important;border-bottom-color:#34373a}
+html[data-theme="dark"] .page-navigation.portal-navigation :is(button,a){background:#1b1d20;color:#f5f6f4!important;border-color:#454b4f}
+html[data-theme="dark"] .page-navigation.portal-navigation :is(button,a):hover{background:#c9a84c;color:#101113!important;border-color:#e8c84a}
+html[data-theme="dark"] #view .lesson-award{background:linear-gradient(135deg,#17191c,#201c12);border-color:#806b35;color:#f5f6f4}
+html[data-theme="dark"] #view .lesson-award .eyebrow{color:#e8c84a}
+html[data-theme="dark"] #view .lesson-award h3{color:#f5f6f4}
+html[data-theme="dark"] #view .lesson-award p{color:#c6cbca}
+html[data-theme="dark"] #view .certificate-card{background:linear-gradient(145deg,#17191c,#201c12);border-color:#806b35;color:#f5f6f4}
+html[data-theme="dark"] #view .certificate-card :is(h2,h3,strong){color:#f5f6f4}
+html[data-theme="dark"] #view .certificate-card small{color:#c6cbca}
+html[data-theme="dark"] #view .certificate-card .award{color:#e8c84a}
+html[data-theme="dark"] #view .message{background:#1b1d20;border-color:#454b4f;color:#f5f6f4}
+html[data-theme="dark"] #view .message.own{background:#24211a;border-color:#806b35;color:#f5f6f4}
+html[data-theme="dark"] #view .message :is(p,.reply-context){color:#d8ddda}
+html[data-theme="dark"] #view .message .meta time{color:#aeb7b2}
+html[data-theme="dark"] #view .message .pill.grey{background:#2b2d2c;border-color:#55504a;color:#e8d38a}
+html[data-theme="dark"] .student-id{background:radial-gradient(ellipse at 100% 0%,#3b3018 0%,transparent 48%),linear-gradient(135deg,#080909 0%,#141516 64%,#1a1710 100%);border-color:#c9a84c;color:#f5f6f4;box-shadow:0 16px 42px #0008}
+html[data-theme="dark"] .student-id:after{background:linear-gradient(90deg,#8a6a1e,#f0d46d,#8a6a1e);height:3px}
+html[data-theme="dark"] .student-id .id-watermark{color:#c9a84c18}
+html[data-theme="dark"] .student-id .id-data small{color:#d0c38f}
+html[data-theme="dark"] .student-id .id-data strong,html[data-theme="dark"] .student-id .id-data b{color:#f5f6f4}
+html[data-theme="dark"] .student-id .id-photo{background:#101113;border:1px solid #806b35;color:#e8c84a}
+html[data-theme="dark"] .student-id .id-photo>img{object-fit:cover;object-position:center 25%}
+html[data-theme="dark"] .student-id .id-footer small,html[data-theme="dark"] .student-id.back>small{color:#bfc4c1}
+html[data-theme="dark"] .student-id .id-footer b{background:#c9a84c;color:#101113}
+html[data-theme="dark"] .student-id.back h2 em,html[data-theme="dark"] .student-id .id-back-person b{color:#f0d46d}
+html[data-theme="dark"] .student-id.back p{color:#c6cbca}
+html[data-theme="dark"] .student-id.front .id-head>img{margin-top:0;margin-left:0}
+html[data-theme="dark"] .student-id.back .id-back-logo{margin-top:0;margin-left:0}
