@@ -1,0 +1,186 @@
+/* Homepage visual system refined in the BBS Academy Figma concept. */
+.home-page {
+  --home-black: #101113;
+  --home-black-raised: #191b1e;
+  --home-gold: #c9a84c;
+  --home-gold-bright: #e8c84a;
+  --home-white: #f2f3f2;
+  --home-muted: #b7b9b8;
+  background: var(--home-black);
+  color: var(--home-white);
+}
+
+.home-page .top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 78px;
+  padding-inline: clamp(20px, 5.2vw, 76px);
+  background: rgb(16 17 19 / 88%);
+  border-bottom-color: rgb(201 168 76 / 24%);
+  box-shadow: 0 10px 32px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.home-page .top .brand { width: clamp(158px, 15vw, 205px); }
+.home-page .top nav { gap: 5px; }
+.home-page .top nav a,
+.home-page .top nav button.support-link {
+  min-height: 42px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #c5c9c6;
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.home-page .top nav a:hover,
+.home-page .top nav a.active {
+  color: #f1d775;
+  background: rgb(201 168 76 / 12%);
+}
+.home-page .top nav a.active { box-shadow: inset 0 -1px 0 var(--home-gold); }
+.home-page .top nav button.support-link {
+  border-color: rgb(201 168 76 / 64%);
+  color: #e8d28a;
+}
+.home-page .top nav button.support-link:hover { background: rgb(201 168 76 / 12%); }
+
+.home-page .hero-journey { background: var(--home-black); }
+.home-page .hero-scene { background-color: var(--home-black); }
+.home-page .hero-copy { width: min(100%, 700px); }
+.home-page .hero-copy .eyebrow {
+  color: #e1c56b;
+  letter-spacing: .19em;
+}
+.home-page .hero-copy h1 {
+  max-width: 14ch;
+  margin-block: 22px 18px;
+  color: #fff;
+  font-size: clamp(46px, 6.15vw, 82px);
+  font-weight: 650;
+  line-height: 1.015;
+  letter-spacing: -.057em;
+  text-wrap: balance;
+}
+.home-page .hero-copy h1 em { color: var(--home-gold-bright); }
+.home-page .hero-copy > p {
+  max-width: 48ch;
+  color: #e0e2dd;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+.home-page .hero .actions { gap: 16px; margin-top: 27px; }
+.home-page .hero .button {
+  min-height: 50px;
+  padding: 13px 19px;
+  border: 1px solid var(--home-gold);
+  border-radius: 8px;
+  background: var(--home-gold) !important;
+  color: #111 !important;
+  box-shadow: 0 8px 26px rgb(201 168 76 / 15%);
+}
+.home-page .hero .button:hover {
+  border-color: var(--home-gold-bright);
+  background: var(--home-gold-bright) !important;
+  box-shadow: 0 10px 30px rgb(201 168 76 / 24%);
+}
+.home-page .hero .textlink {
+  min-height: 42px;
+  color: #f2f3f2;
+  border-bottom-color: rgb(201 168 76 / 55%);
+  font-size: 13px;
+}
+.home-page .hero .textlink:hover { color: var(--home-gold-bright); }
+.home-page .hero-notes {
+  width: fit-content;
+  margin-top: 23px;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 6px;
+  background: rgb(16 17 19 / 35%);
+  color: #d1d4d0;
+}
+.home-page .hero-notes span:before { color: var(--home-gold-bright); }
+.home-page .home-video-shade {
+  background:
+    linear-gradient(90deg, rgb(5 6 6 / 93%) 0%, rgb(5 6 6 / 82%) 31%, rgb(5 6 6 / 52%) 55%, rgb(5 6 6 / 18%) 82%),
+    linear-gradient(180deg, rgb(5 6 6 / 40%) 0%, transparent 27%, transparent 66%, rgb(5 6 6 / 82%) 100%);
+}
+.home-page .topic-strip {
+  position: relative;
+  z-index: 1;
+  gap: clamp(16px, 3.2vw, 46px);
+  min-height: 66px;
+  border-color: rgb(201 168 76 / 22%);
+  background: #151719;
+  color: #d1d3cf;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+.home-page .topic-strip b { color: var(--home-gold); }
+.home-page .intro {
+  padding-top: clamp(68px, 7vw, 98px);
+  padding-bottom: clamp(56px, 6vw, 80px);
+  border-bottom: 1px solid rgb(201 168 76 / 15%);
+}
+.home-page .intro > .eyebrow { color: #d9bf66; }
+.home-page .intro h2 span { color: var(--home-gold-bright); }
+.home-page .intro p { max-width: 58ch; color: #c1c6c2; }
+.home-page .course-feature { border-radius: 14px; }
+.home-page .faq details { transition: border-color .2s ease, background .2s ease; }
+.home-page .faq details[open] { border-color: rgb(201 168 76 / 50%); }
+.home-page .academy-footer { background: #0c0d0e; }
+
+@media (max-width: 850px) {
+  .home-page .top { height: auto; min-height: 72px; flex-wrap: wrap; gap: 8px 16px; padding: 10px 22px; }
+  .home-page .top .brand { width: 164px; }
+  .home-page .top nav { flex: 1 1 420px; justify-content: flex-end; gap: 3px; }
+  .home-page .top nav a,
+  .home-page .top nav button.support-link { padding-inline: 9px; font-size: 11px; }
+  .home-page .hero-copy h1 { max-width: 14ch; font-size: clamp(42px, 7.2vw, 62px); }
+}
+
+@media (max-width: 600px) {
+  .home-page .top {
+    height: 66px;
+    min-height: 66px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 8px 15px;
+  }
+  .home-page .top .brand { width: clamp(112px, 34vw, 136px); }
+  .home-page .top nav { width: auto; flex: 0 1 auto; justify-content: flex-end; flex-wrap: nowrap; gap: 2px; }
+  .home-page .top nav a,
+  .home-page .top nav button.support-link {
+    min-width: 34px;
+    min-height: 36px;
+    padding: 7px;
+    justify-content: center;
+  }
+  .home-page .top nav a span,
+  .home-page .top nav button.support-link span { display: none; }
+  .home-page .top nav a svg,
+  .home-page .top nav button.support-link svg { width: 17px; height: 17px; }
+  .home-page .hero-fullbleed { align-items: flex-end; padding: 110px 23px 102px; }
+  .home-page .hero-copy h1 { max-width: 12ch; font-size: clamp(39px, 10.3vw, 53px); }
+  .home-page .hero-copy > p { max-width: 37ch; font-size: 15px; line-height: 1.58; }
+  .home-page .hero .actions { align-items: flex-start; gap: 10px 17px; margin-top: 20px; }
+  .home-page .hero .button { min-height: 46px; padding: 11px 15px; }
+  .home-page .hero .textlink { align-self: center; font-size: 12px; }
+  .home-page .hero-notes { margin-top: 15px; padding: 7px 9px; font-size: 10px; }
+  .home-page .home-video-shade {
+    background:
+      linear-gradient(180deg, rgb(5 6 6 / 46%) 0%, rgb(5 6 6 / 18%) 19%, rgb(5 6 6 / 49%) 39%, rgb(5 6 6 / 92%) 73%, #050606 100%),
+      linear-gradient(90deg, rgb(5 6 6 / 35%), transparent 75%);
+  }
+  .home-page .topic-strip { justify-content: flex-start; gap: 12px; min-height: 56px; padding: 14px 18px; overflow: hidden; font-size: 8px; letter-spacing: .1em; white-space: nowrap; }
+  .home-page .intro { gap: 14px; padding-top: 52px; padding-bottom: 46px; }
+  .home-page .intro h2 { font-size: clamp(30px, 8vw, 38px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .top nav a,
+  .home-page .top nav button.support-link,
+  .home-page .faq details { transition: none; }
+}
