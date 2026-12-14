@@ -615,3 +615,78 @@ html[data-theme="dark"] .student-id.back h2 em,html[data-theme="dark"] .student-
 html[data-theme="dark"] .student-id.back p{color:#c6cbca}
 html[data-theme="dark"] .student-id.front .id-head>img{margin-top:0;margin-left:0}
 html[data-theme="dark"] .student-id.back .id-back-logo{margin-top:0;margin-left:0}
+
+
+/* Readable, consistent dark surfaces across student and staff views. */
+html[data-theme="dark"] #view .empty,
+html[data-theme="dark"] #view .empty-state {
+  background:linear-gradient(145deg,#1b1d20,#202225)!important;
+  border:1px solid #454b4f!important;
+  color:#c6cbca!important;
+  box-shadow:inset 3px 0 0 #c9a84c;
+}
+html[data-theme="dark"] #view .empty strong,
+html[data-theme="dark"] #view .empty-state strong { color:#f5f6f4!important; }
+html[data-theme="dark"] #view .empty p,
+html[data-theme="dark"] #view .empty-state p { color:#c6cbca!important; }
+
+/* The achievement gallery is supplied by module-badges.css, whose default is light. */
+html[data-theme="dark"] #view .ac-badge-card {
+  background:linear-gradient(145deg,#17191c,#201c12)!important;
+  border:1px solid #806b35!important;
+  color:#f5f6f4!important;
+  box-shadow:0 12px 32px #0005;
+}
+html[data-theme="dark"] #view .ac-badge-card .ac-badge-details :is(small,h3),
+html[data-theme="dark"] #view .ac-badge-card .ac-badge-verified { color:#f0d46d!important; }
+html[data-theme="dark"] #view .ac-badge-card .ac-badge-curriculum {
+  background:#29251b!important;color:#e5d59c!important;border-radius:999px;
+}
+html[data-theme="dark"] #view .ac-badge-art { background:radial-gradient(circle,#20343a,#101214 75%); }
+
+/* Header controls keep a clear target and visible gold notification count. */
+html[data-theme="dark"] .portal-header { color:#c6cbca; }
+html[data-theme="dark"] .portal-header .head-actions :is(.quiet,.bell,.identity) {
+  color:#f5f6f4!important;border-radius:10px;min-height:40px;
+}
+html[data-theme="dark"] .portal-header .head-actions .bell:hover,
+html[data-theme="dark"] .portal-header .head-actions .identity:hover { background:#24272b; }
+html[data-theme="dark"] .portal-header .bell span {
+  background:#c9a84c!important;color:#101113!important;font-weight:800;
+}
+html[data-theme="dark"] .portal-header .identity .avatar {
+  background:#24272b;color:#f0d46d;border:1px solid #806b35;
+}
+
+/* Keep metric cards balanced when the sender address is long. */
+#view .email-stat-grid { grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch; }
+#view .email-stat-grid > .stat { min-width:0; }
+#view .email-stat-grid .email-sender-value {
+  font-size:clamp(15px,1.35vw,21px);line-height:1.35;overflow-wrap:anywhere;word-break:normal;
+}
+#view .email-stat-grid .stat :is(span,small) { overflow-wrap:anywhere; }
+@media(max-width:1000px){#view .email-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#view .email-stat-grid{grid-template-columns:1fr}#view .email-stat-grid .email-sender-value{font-size:16px}}
+
+/* Editorial controls use the BBS dark surface and gold action hierarchy. */
+html[data-theme="dark"] dialog#editorDialog {
+  background:#17191c!important;color:#f5f6f4!important;border-color:#806b35!important;
+}
+html[data-theme="dark"] dialog#editorDialog :is(h2,h3,strong,label) { color:#f5f6f4; }
+html[data-theme="dark"] dialog#editorDialog :is(p,.small,.muted) { color:#c6cbca; }
+html[data-theme="dark"] dialog#editorDialog :is(.card,.notice) {
+  background:#1f2225!important;border-color:#454b4f!important;color:#e3e6e4!important;
+}
+html[data-theme="dark"] dialog#editorDialog .btn.secondary {
+  background:#24272b!important;border:1px solid #555b5f!important;color:#f5f6f4!important;
+}
+html[data-theme="dark"] dialog#editorDialog .btn.secondary:hover { background:#303438!important;border-color:#c9a84c!important; }
+html[data-theme="dark"] dialog#editorDialog .btn:not(.secondary) {
+  background:#c9a84c!important;border:1px solid #e0c46e!important;color:#101113!important;
+}
+html[data-theme="dark"] dialog#editorDialog .dialog-close {
+  background:#24272b!important;border:1px solid #454b4f!important;color:#f5f6f4!important;
+}
+html[data-theme="dark"] dialog#editorDialog :is(input,select,textarea) {
+  background:#111315!important;color:#f5f6f4!important;border-color:#555b5f!important;
+}
