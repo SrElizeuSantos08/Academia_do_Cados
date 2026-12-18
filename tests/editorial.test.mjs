@@ -29,3 +29,11 @@ for(let i=0;i<125;i++){const created=new Date(Date.UTC(2025,0,1,0,0,i)).toISOStr
 let cursor='',seen=0,pages=0;do{const result=await invoke('GET',null,null,u,c,{...(cursor?{cursor}:{}),size:20});seen+=result.records.length;cursor=result.cursor||'';pages++;if(!result.hasMore)break}while(pages<30);assert.equal(seen,130);assert.equal(pages,7);
 const filtered=await invoke('GET',null,null,u,c,{kind:'course_update',actor:'admin',version:'new-124',size:20});assert.equal(filtered.records.length,1);assert.equal(filtered.records[0].toVersion,'new-124');
 console.log('PASS: staff permissions, independent drafts, stale revision protection, publish validation hook, immutable snapshots, restoration, presence, automatic history fingerprints, and complete filtered cursor pagination beyond 100 records.');
+
+// A malformed or migrated record must never cross the course boundary.
+const foreignKey='editorial:v1:course:foreign';
+settings.set(foreignKey,JSON.stringify({course:'other',kind:'draft',base:before.revision,content:{title:'Foreign',modules:[]}}));
+for(const action of ['prepare-publish','publish','restore']) await assert.rejects(invoke('POST',action,{id:foreignKey}),e=>e.status===404);
+await assert.rejects(invoke('GET','record',{id:foreignKey}),e=>e.status===404);
+settings.set('editorial:v1:course:presence:foreign',JSON.stringify({course:'other',kind:'presence',actor:{id:'foreign'},expires:Date.now()+60000}));
+assert(!(await invoke('POST','presence',{},u)).active.some(actor=>actor.id==='foreign'));
