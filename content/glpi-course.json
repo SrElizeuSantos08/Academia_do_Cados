@@ -1,0 +1,1573 @@
+{
+  "id": "glpi-practice",
+  "title": "GLPI na Prática: do Atendimento à Configuração",
+  "versionNote": "Fundamentos e rotinas aplicáveis a GLPI 10/11; telas, nomes, formulários e permissões dependem da versão e configuração instalada. Confirme a versão com a equipe responsável.",
+  "videoNote": "Vídeos com produção pausada nesta etapa. Estude os textos e portfólios e faça as atividades para concluir.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Primeiros passos e portal do cliente",
+      "badge": "Navegação consciente",
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Encontre seu caminho no GLPI",
+          "audience": "Clientes e funcionários",
+          "objective": "Reconhecer os menus, o perfil e a entidade antes de iniciar uma atividade.",
+          "concepts": [
+            [
+              "Uma central para organizar o trabalho",
+              "O GLPI reúne solicitações, informações sobre recursos e rotinas de atendimento. Pense em cada registro como uma ficha com contexto e histórico. Registrar bem permite que outra pessoa continue o trabalho sem depender de uma conversa particular."
+            ],
+            [
+              "O menu acompanha sua autorização",
+              "Assistência atende solicitações; Gerência organiza vínculos administrativos; Ferramentas apoia a rotina; Configuração ajusta o ambiente. Ativos e Administração podem aparecer para outros perfis. Não enxergar um menu pode ser correto para sua função."
+            ],
+            [
+              "Empresa e perfil certos",
+              "A entidade delimita o contexto organizacional e o perfil define permissões. Antes de procurar dados, observe onde você está trabalhando. O portal do cliente pode ser mais simples que a interface do técnico. Os nomes e caminhos variam conforme versão, idioma e configuração."
+            ]
+          ],
+          "steps": [
+            "Acesse apenas o endereço oficial informado pela organização e entre com sua conta individual.",
+            "Identifique seu nome, perfil e entidade; confira se o contexto corresponde ao exercício.",
+            "Localize Assistência, Gerência, Ferramentas e Configuração quando disponíveis, sem alterar dados.",
+            "Use Encontrar um menu para pesquisar uma função, respeitando o que seu perfil permite.",
+            "Se faltar acesso necessário, registre a necessidade e solicite revisão ao responsável."
+          ],
+          "scenario": "Uma nova funcionária vê menos opções que o instrutor e pensa em pedir a conta dele para acompanhar a aula.",
+          "decision": {
+            "prompt": "Como continuar o treinamento sem compartilhar acesso?",
+            "orientation": "Compare a função de cada perfil e use uma conta de laboratório autorizada. A equipe responsável deve conceder somente o acesso necessário. O curso explica funções, mas não concede permissões no GLPI."
+          },
+          "lab": "Monte um mapa com quatro menus, uma finalidade para cada um e o perfil que deveria utilizá-lo. Registre também a entidade de treinamento, sem incluir dados de clientes.",
+          "checks": [
+            "Conferi endereço, conta e contexto.",
+            "Entendi que menu oculto não significa erro.",
+            "Sei como solicitar uma permissão sem usar conta de outra pessoa."
+          ],
+          "questions": [
+            {
+              "question": "Um colega enxerga Configuração e você não. O que fazer?",
+              "options": [
+                "Pedir a senha dele.",
+                "Verificar seu perfil e solicitar revisão se a função exigir.",
+                "Tentar descobrir um link que contorne o menu."
+              ],
+              "answer": 1,
+              "explanation": "A visibilidade depende do perfil e do contexto. Uma necessidade de acesso deve ser analisada pelo responsável, mantendo contas individuais e rastreabilidade."
+            },
+            {
+              "question": "Para que serve a entidade neste treinamento?",
+              "options": [
+                "Para selecionar o contexto organizacional permitido.",
+                "Para trocar a senha de todos.",
+                "Para dar acesso administrativo automaticamente."
+              ],
+              "answer": 0,
+              "explanation": "A entidade ajuda a delimitar o contexto de trabalho. Ela deve ser conferida junto com as permissões, principalmente quando a organização atende mais de um cliente."
+            },
+            {
+              "question": "Qual menu está mais relacionado ao acompanhamento de chamados?",
+              "options": [
+                "Gerência.",
+                "Configuração.",
+                "Assistência."
+              ],
+              "answer": 2,
+              "explanation": "Assistência concentra a rotina de solicitações e atendimento. Gerência e Configuração possuem objetivos distintos e podem estar indisponíveis para o solicitante."
+            },
+            {
+              "question": "A busca Encontrar um menu substitui a autorização?",
+              "options": [
+                "Sim, o resultado libera a função.",
+                "Não; ela apenas ajuda a localizar recursos autorizados.",
+                "Sim, se o usuário conhecer o nome exato."
+              ],
+              "answer": 1,
+              "explanation": "Pesquisar uma função não altera as permissões da conta. Caso o recurso seja necessário e não esteja disponível, siga o processo de concessão de acesso."
+            },
+            {
+              "question": "Qual conta deve ser usada nos exercícios?",
+              "options": [
+                "Uma conta individual autorizada de laboratório.",
+                "A conta administrativa compartilhada por mensagem.",
+                "A conta de um cliente real que não esteja usando o sistema."
+              ],
+              "answer": 0,
+              "explanation": "A conta de laboratório permite praticar sem comprometer dados reais. Usar credenciais de colegas ou clientes compromete privacidade e autoria das ações."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/readme-1-1/navigation-modules",
+            "https://help.glpi-project.org/quick-start"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Abra e acompanhe uma solicitação clara",
+          "audience": "Clientes e funcionários",
+          "objective": "Registrar um pedido útil ao atendimento e acompanhar a resposta pelo canal correto.",
+          "concepts": [
+            [
+              "Conte o que aconteceu",
+              "Um bom título identifica o serviço e o sintoma. A descrição informa início, alcance, mensagem de erro e o que já foi tentado. Evite títulos como urgente ou não funciona sem contexto."
+            ],
+            [
+              "Anexe o necessário",
+              "Uma imagem pode ajudar, desde que não exponha senhas, tokens, dados pessoais ou informações de terceiros. Informe o equipamento ou local quando o formulário permitir. Use somente canais de abertura aprovados; e-mail cria chamado apenas quando houver coletor configurado."
+            ],
+            [
+              "Portal e e-mail: um só histórico",
+              "No portal, guarde o número e responda ao chamado existente. No e-mail autorizado, use assunto específico, descrição e anexos revisados; para continuar o caso, preserve a conversa e sua identificação conforme a orientação da organização. Um pedido diferente merece novo registro. O coletor precisa estar configurado: enviar uma mensagem não garante abertura de chamado."
+            ]
+          ],
+          "steps": [
+            "Entre no portal autorizado e escolha a opção disponível para nova solicitação.",
+            "Preencha título objetivo: Impressora do laboratório não conclui impressão.",
+            "Descreva quando começou, quem foi afetado e qual mensagem apareceu.",
+            "Revise anexos e confirme os campos obrigatórios antes de enviar.",
+            "Guarde o número e acompanhe o mesmo histórico; por e-mail, confira destinatário e assunto antes de responder."
+          ],
+          "scenario": "Um cliente envia apenas Preciso de ajuda e anexa uma captura com senha visível.",
+          "decision": {
+            "prompt": "O que precisa ser corrigido antes do envio?",
+            "orientation": "Remova ou oculte a credencial e descreva serviço, sintoma, início e impacto. Se uma credencial já tiver sido exposta, comunique pelo procedimento interno e providencie a proteção da conta."
+          },
+          "lab": "Prepare um chamado fictício sobre impressão e sua versão por e-mail: destinatário autorizado, assunto, sintoma, início e impacto. Acrescente uma resposta ao técnico mantendo o mesmo caso, sem enviar mensagens reais.",
+          "checks": [
+            "Título identifica o problema.",
+            "Descrição contém contexto suficiente.",
+            "Anexos não expõem segredos."
+          ],
+          "questions": [
+            {
+              "question": "Qual título ajuda mais o atendimento?",
+              "options": [
+                "Urgente!!!",
+                "Não funciona.",
+                "Impressora do laboratório apresenta erro ao imprimir PDF."
+              ],
+              "answer": 2,
+              "explanation": "O título específico permite identificar o serviço e o sintoma já na fila. Urgência deve ser explicada pelo impacto e pelo contexto, não apenas por pontuação."
+            },
+            {
+              "question": "Um print mostra uma senha. O que fazer antes de anexar?",
+              "options": [
+                "Enviar porque o técnico é confiável.",
+                "Ocultar a credencial e revisar o restante da imagem.",
+                "Mudar apenas o nome do arquivo."
+              ],
+              "answer": 1,
+              "explanation": "O anexo pode ser visto por pessoas autorizadas ao chamado e permanecer no histórico. A minimização dos dados deve ocorrer antes do envio."
+            },
+            {
+              "question": "O técnico pede um teste. Onde registrar o resultado?",
+              "options": [
+                "No histórico do chamado existente.",
+                "Somente em uma conversa particular.",
+                "Em vários chamados repetidos."
+              ],
+              "answer": 0,
+              "explanation": "Responder no mesmo histórico preserva a sequência do atendimento e permite que a equipe acompanhe o resultado sem reconstruir informações dispersas."
+            },
+            {
+              "question": "Enviar e-mail sempre cria um chamado?",
+              "options": [
+                "Sim, em qualquer instalação.",
+                "Sim, mesmo para endereço não divulgado.",
+                "Somente quando esse canal estiver configurado e autorizado."
+              ],
+              "answer": 2,
+              "explanation": "A abertura por e-mail depende do coletor e do fluxo adotado pela organização. Use os canais oficiais disponibilizados, sem presumir integrações."
+            },
+            {
+              "question": "Antes de aceitar a solução, o cliente deve:",
+              "options": [
+                "Apenas observar o status.",
+                "Testar o serviço e registrar o resultado.",
+                "Abrir outro chamado idêntico imediatamente."
+              ],
+              "answer": 1,
+              "explanation": "A validação confirma se a necessidade foi atendida. Registre o teste e, se o problema persistir, siga o fluxo de retorno ou reabertura permitido."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/assistance/tickets/ticketopening",
+            "https://help.glpi-project.org/documentation/modules/assistance/tickets/ticketlifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Assistência: rotina do atendimento",
+      "badge": "Atendimento organizado",
+      "lessons": [
+        {
+          "number": 3,
+          "title": "Faça a triagem sem perder o contexto",
+          "audience": "Técnicos e gestores; clientes como contexto",
+          "objective": "Classificar, atribuir e priorizar uma solicitação com critérios.",
+          "concepts": [
+            [
+              "Triagem e diagnóstico com método",
+              "Incidente é interrupção ou degradação; requisição é um pedido de serviço. Na triagem, confirme o sintoma, o início, o alcance e os testes já feitos. No diagnóstico, trabalhe uma hipótese por vez: teste autorizado, resultado observado e próxima ação. Não transforme hipótese em causa confirmada."
+            ],
+            [
+              "Pessoas e responsabilidade",
+              "Solicitante é quem apresenta a necessidade; observadores acompanham conforme autorização; grupo ou técnico atribuído trata o trabalho. Confirme quem foi afetado e quem pode receber informações."
+            ],
+            [
+              "Impacto e urgência",
+              "Impacto expressa o alcance; urgência indica a sensibilidade ao tempo. A prioridade segue a matriz configurada e o procedimento interno. Pedir prioridade máxima não substitui uma avaliação documentada."
+            ]
+          ],
+          "steps": [
+            "Leia o histórico e identifique sintoma, início, alcance e resultado dos testes anteriores.",
+            "Confirme solicitante, entidade, tipo e categoria adequada.",
+            "Identifique serviço afetado, quantidade de pessoas e existência de alternativa.",
+            "Atribua ao grupo ou técnico autorizado e registre o motivo.",
+            "Defina uma hipótese e um teste autorizado; registre o resultado e o próximo passo, sem prometer prazo fora do acordo."
+          ],
+          "scenario": "Dois chamados chegam juntos: uma pessoa não imprime e uma unidade inteira perdeu o serviço principal. Ambos foram descritos como urgentes.",
+          "decision": {
+            "prompt": "Como ordenar o atendimento?",
+            "orientation": "Compare alcance, sensibilidade ao tempo e matriz de prioridade vigente. Documente a classificação e acione a equipe responsável pelo serviço, sem diminuir artificialmente a gravidade para melhorar indicadores."
+          },
+          "lab": "Compare três chamados fictícios e justifique a prioridade e a equipe responsável. Para um deles, escreva uma hipótese, um teste autorizado e o resultado que confirmaria ou descartaria a hipótese.",
+          "checks": [
+            "Li o histórico.",
+            "A prioridade tem justificativa.",
+            "A equipe atribuída é responsável pelo serviço."
+          ],
+          "questions": [
+            {
+              "question": "A prioridade deve ser definida principalmente por:",
+              "options": [
+                "Quantidade de pontos de exclamação.",
+                "Impacto, urgência e regras organizacionais.",
+                "Ordem alfabética dos solicitantes."
+              ],
+              "answer": 1,
+              "explanation": "O objetivo é atender de acordo com o efeito sobre o serviço e o tempo disponível. A prioridade precisa seguir uma matriz conhecida e ser justificável."
+            },
+            {
+              "question": "Qual exemplo se aproxima de um incidente?",
+              "options": [
+                "Serviço que funcionava deixou de responder.",
+                "Solicitação planejada de um novo acesso.",
+                "Pedido de uma nova cadeira."
+              ],
+              "answer": 0,
+              "explanation": "A interrupção ou degradação de um serviço existente caracteriza o contexto de incidente. Categorias e tipos devem seguir os exemplos definidos pela organização."
+            },
+            {
+              "question": "Quem é o solicitante?",
+              "options": [
+                "Sempre o administrador.",
+                "Sempre quem executa a tarefa.",
+                "Quem apresenta a necessidade no chamado."
+              ],
+              "answer": 2,
+              "explanation": "Solicitante e responsável pelo atendimento são papéis distintos. Conferir os envolvidos evita tratar o pedido em nome de pessoa errada ou divulgar dados indevidamente."
+            },
+            {
+              "question": "Antes de atribuir um chamado, é importante:",
+              "options": [
+                "Apagar o histórico.",
+                "Verificar contexto e grupo responsável.",
+                "Selecionar qualquer técnico livre."
+              ],
+              "answer": 1,
+              "explanation": "A distribuição deve considerar responsabilidade e conhecimento do serviço. Registrar a atribuição correta reduz repasses desnecessários e perda de contexto."
+            },
+            {
+              "question": "Um usuário pede prioridade máxima sem explicar o impacto. O técnico deve:",
+              "options": [
+                "Coletar informações e aplicar o critério previsto.",
+                "Aceitar automaticamente.",
+                "Encerrar por falta de educação."
+              ],
+              "answer": 0,
+              "explanation": "A triagem completa as informações necessárias para uma decisão consistente. O pedido do usuário merece acolhimento, mas não substitui os critérios de atendimento."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/assistance/tickets/ticketlifecycle",
+            "https://help.glpi-project.org/documentation/modules/assistance"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Registre acompanhamento, tarefas e solução",
+          "audience": "Técnicos; clientes para acompanhamento",
+          "objective": "Construir um histórico que permita continuar e validar o atendimento.",
+          "concepts": [
+            [
+              "Acompanhamento é comunicação",
+              "Use registros objetivos: o que foi observado, o que foi solicitado e qual será o próximo passo. Antes de publicar, confira se o registro é público para o solicitante ou reservado à equipe e se os destinatários estão corretos."
+            ],
+            [
+              "Tarefa e apontamento úteis",
+              "Separe o trabalho técnico da mensagem ao cliente. Registre o que foi feito, por quem e quando; use os campos de planejamento e duração conforme a rotina. Um modelo curto ajuda: Sintoma → teste realizado → resultado → próxima ação. O tempo deve representar trabalho efetivo, nunca um valor inventado para completar a jornada."
+            ],
+            [
+              "Solução não é silêncio",
+              "Descreva a causa conhecida ou o diagnóstico disponível, a ação realizada e o teste de validação. Solucionado e fechado são etapas diferentes no ciclo configurado; encerramento e reabertura dependem das permissões e regras do ambiente."
+            ]
+          ],
+          "steps": [
+            "Registre uma atualização compreensível e revise a visibilidade.",
+            "Crie uma tarefa de laboratório com objetivo, responsável e previsão coerente.",
+            "Atualize o estado conforme o trabalho real; documente dependências.",
+            "Escreva a solução com ação e evidência de teste, sem credenciais.",
+            "Solicite validação e siga a regra de fechamento da organização."
+          ],
+          "scenario": "Um técnico resolve o problema, escreve feito e fecha o registro sem informar o que mudou.",
+          "decision": {
+            "prompt": "Como tornar a solução útil para o cliente e a equipe?",
+            "orientation": "Registre serviço afetado, ação executada e resultado do teste. Comunique de maneira simples e respeite a etapa de validação prevista, sem encerrar apenas para limpar a fila."
+          },
+          "lab": "Escreva três registros fictícios: acompanhamento ao cliente, tarefa no modelo Sintoma / Teste / Resultado / Próxima ação e solução com validação. Defina visibilidade, responsável e tempo coerente de execução.",
+          "checks": [
+            "Visibilidade conferida antes de salvar.",
+            "Tempo e estado refletem o trabalho.",
+            "Solução permite entender e validar a ação."
+          ],
+          "questions": [
+            {
+              "question": "Qual solução é mais útil?",
+              "options": [
+                "Feito.",
+                "Ajustada a fila de impressão; página de teste impressa com o solicitante.",
+                "Problema do usuário."
+              ],
+              "answer": 1,
+              "explanation": "A solução útil informa ação e teste sem acusar o solicitante. Isso apoia validação, continuidade e futuras consultas da equipe."
+            },
+            {
+              "question": "Uma nota contém detalhe técnico restrito. Antes de salvar:",
+              "options": [
+                "Confira visibilidade e destinatários.",
+                "Publique em qualquer lugar.",
+                "Envie a todos os clientes."
+              ],
+              "answer": 0,
+              "explanation": "A escolha de visibilidade é parte do atendimento. Evite expor informações internas ou de terceiros em um acompanhamento destinado ao solicitante."
+            },
+            {
+              "question": "O tempo registrado em uma tarefa deve:",
+              "options": [
+                "Ser sempre oito horas.",
+                "Melhorar artificialmente o indicador.",
+                "Corresponder ao trabalho conforme o procedimento."
+              ],
+              "answer": 2,
+              "explanation": "Registros de tempo sustentam planejamento e análise. Valores inventados prejudicam a leitura da operação e decisões de capacidade."
+            },
+            {
+              "question": "Solucionado e fechado:",
+              "options": [
+                "São sempre a mesma ação.",
+                "Podem representar etapas distintas do ciclo configurado.",
+                "Eliminam todo o histórico."
+              ],
+              "answer": 1,
+              "explanation": "O ciclo de vida pode prever proposta de solução, validação e fechamento. Verifique a matriz de estados e as permissões em vez de presumir equivalência."
+            },
+            {
+              "question": "Uma dependência interrompe o atendimento. Qual conduta é adequada?",
+              "options": [
+                "Registrar motivo, responsável e próximo acompanhamento.",
+                "Abandonar o chamado silenciosamente.",
+                "Apagar o prazo."
+              ],
+              "answer": 0,
+              "explanation": "A dependência precisa ser visível e acompanhada. O estado escolhido deve representar a situação real, respeitando os acordos e regras de prazo."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/assistance/tickets/ticketlifecycle",
+            "https://help.glpi-project.org/documentation/modules/assistance"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Assistência: prazos e melhoria do serviço",
+      "badge": "Serviço acompanhado",
+      "lessons": [
+        {
+          "number": 5,
+          "title": "Entenda prioridade, SLA, OLA e calendário",
+          "audience": "Técnicos e gestores; clientes para contexto",
+          "objective": "Interpretar compromissos de atendimento sem confundir prioridade e prazo.",
+          "concepts": [
+            [
+              "Acordos precisam de contexto",
+              "SLA expressa compromisso de serviço com o cliente; OLA organiza compromissos internos de apoio. A organização define métricas, calendários, condições e responsabilidades. Um prazo de resposta não equivale necessariamente ao prazo de solução."
+            ],
+            [
+              "O relógio usa regras",
+              "Calendários e condições do acordo influenciam a contagem. Não suponha que todo prazo seja em horas corridas ou que qualquer espera pause um contador. Confirme o nível aplicado e o comportamento configurado no ambiente."
+            ],
+            [
+              "Escalonamento e continuidade",
+              "Ao passar de N1 para N2, ou para outra equipe, registre número, impacto, testes e resultados, bloqueio, responsável e próxima ação. Siga a aprovação do gestor quando a política exigir e confirme o encaminhamento. Não apenas troque a atribuição. Acompanhe a pendência; mudar estado ou prioridade para esconder atraso distorce o serviço."
+            ]
+          ],
+          "steps": [
+            "Identifique acordo, prazo de resposta e prazo de solução aplicados ao exemplo.",
+            "Confira calendário e horário de operação previstos.",
+            "Revise impacto e urgência sem alterar o acordo para melhorar números.",
+            "Registre bloqueios e acione o apoio conforme o fluxo.",
+            "Comunique uma previsão validada, indicando o que ainda depende de confirmação."
+          ],
+          "scenario": "Um chamado aberto na sexta-feira apresenta prazo que entra na semana seguinte. Um colega conclui que o cálculo está errado.",
+          "decision": {
+            "prompt": "O que conferir antes de alterar o SLA?",
+            "orientation": "Verifique calendário, duração prevista, tipo de compromisso e regras aplicadas. Compare com o acordo de serviço em vez de mudar o cadastro por uma suposição."
+          },
+          "lab": "Em um caso fictício próximo do prazo, prepare a passagem para outra equipe: resumo, impacto, testes/resultados, bloqueio, apoio solicitado e próxima atualização. Confira calendário e necessidade de aprovação conforme a política.",
+          "checks": [
+            "Diferenciei resposta de solução.",
+            "Conferi o calendário.",
+            "A escalada descreve o bloqueio e a ação esperada."
+          ],
+          "questions": [
+            {
+              "question": "O que diferencia SLA e OLA neste contexto?",
+              "options": [
+                "São nomes de senhas.",
+                "SLA trata o compromisso de serviço; OLA organiza apoio interno.",
+                "OLA elimina a necessidade de responsável."
+              ],
+              "answer": 1,
+              "explanation": "Os acordos possuem públicos e responsabilidades diferentes. Sua aplicação depende da organização, das métricas e das condições cadastradas."
+            },
+            {
+              "question": "Um prazo ultrapassa o fim de semana. Qual a primeira verificação?",
+              "options": [
+                "Calendário e regras do acordo aplicado.",
+                "Apagar o SLA.",
+                "Mudar o chamado para fechado."
+              ],
+              "answer": 0,
+              "explanation": "A contagem pode seguir um calendário de atendimento. É necessário verificar a configuração e o acordo antes de tratar a data como erro."
+            },
+            {
+              "question": "Prazo de primeira resposta e prazo de solução:",
+              "options": [
+                "São sempre iguais.",
+                "Não precisam ser acompanhados.",
+                "Podem medir compromissos diferentes."
+              ],
+              "answer": 2,
+              "explanation": "Uma resposta inicial pode ocorrer antes da restauração completa. Os dois compromissos devem ser entendidos e acompanhados conforme o serviço."
+            },
+            {
+              "question": "Ao perceber risco de atraso, o melhor é:",
+              "options": [
+                "Reduzir a prioridade sem motivo.",
+                "Registrar o bloqueio e escalar conforme o fluxo.",
+                "Esperar o cliente reclamar."
+              ],
+              "answer": 1,
+              "explanation": "Uma escalada útil permite mobilizar apoio antes do vencimento. Registre o contexto e não altere os dados apenas para ocultar o risco."
+            },
+            {
+              "question": "Qual informação ajuda numa escalada?",
+              "options": [
+                "Impacto, ações já feitas e apoio necessário.",
+                "Somente a palavra urgente.",
+                "Senha do cliente."
+              ],
+              "answer": 0,
+              "explanation": "A equipe precisa de contexto para agir. Credenciais não devem compor a mensagem; o número, o impacto e o impedimento são informações operacionais úteis."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/faq/glpi/service_levels",
+            "https://help.glpi-project.org/documentation/modules/configuration"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Planeje problemas, mudanças e melhoria contínua",
+          "audience": "Técnicos e gestores",
+          "objective": "Relacionar ocorrências recorrentes a investigação e mudança controlada.",
+          "concepts": [
+            [
+              "Resolver a ocorrência e investigar a repetição",
+              "Um chamado trata uma necessidade concreta. Problemas ajudam a organizar a investigação de causas e recorrências; não é necessário afirmar uma causa sem evidência. Relacione os registros para manter o contexto."
+            ],
+            [
+              "Mudança exige preparo",
+              "Uma alteração no serviço precisa de escopo, risco, impacto, aprovação quando prevista, janela de execução, teste e reversão. O formulário não substitui o procedimento interno nem autoriza intervenção em produção."
+            ],
+            [
+              "Planejamento e indicadores",
+              "Planeje responsáveis e atividades. Observe fila, idade dos registros e recorrência em conjunto com qualidade e retorno dos usuários. Estatísticas devem apoiar a melhoria, sem esconder solicitações ou acelerar fechamentos indevidos."
+            ]
+          ],
+          "steps": [
+            "Agrupe ocorrências semelhantes sem apagar chamados de usuários distintos.",
+            "Descreva a hipótese e as evidências para investigação de problema.",
+            "Prepare uma mudança fictícia com impacto, aprovação e janela.",
+            "Inclua teste e plano de retorno antes de executar no laboratório.",
+            "Compare os resultados e registre o que será acompanhado depois."
+          ],
+          "scenario": "A mesma falha volta toda semana. A equipe reinicia o serviço e fecha os chamados, sem investigar.",
+          "decision": {
+            "prompt": "Como melhorar além da correção imediata?",
+            "orientation": "Mantenha a assistência aos afetados e organize a investigação de recorrência. Se uma alteração for necessária, planeje a mudança, as aprovações, os testes e o retorno."
+          },
+          "lab": "Monte um quadro fictício com incidente, investigação de problema e proposta de mudança. Registre relações, responsáveis e critérios de sucesso.",
+          "checks": [
+            "Hipóteses estão separadas de fatos.",
+            "A mudança tem teste e retorno.",
+            "O indicador será analisado junto com a qualidade."
+          ],
+          "questions": [
+            {
+              "question": "Falhas semelhantes se repetem. Qual ação complementa o atendimento?",
+              "options": [
+                "Organizar investigação de causa e relacionar ocorrências.",
+                "Apagar os chamados antigos.",
+                "Criar solução sem diagnóstico e sem teste."
+              ],
+              "answer": 0,
+              "explanation": "Investigar a recorrência ajuda a reduzir novas ocorrências. Os chamados existentes preservam o efeito sobre cada usuário e não devem ser apagados para melhorar números."
+            },
+            {
+              "question": "Uma mudança planejada deve incluir:",
+              "options": [
+                "Apenas uma data.",
+                "Risco, autorização prevista, teste e retorno.",
+                "Somente o nome do técnico."
+              ],
+              "answer": 1,
+              "explanation": "A preparação permite avaliar o efeito da alteração e agir se o resultado não for o esperado. O cadastro deve refletir o processo aprovado pela organização."
+            },
+            {
+              "question": "Uma hipótese de causa deve ser registrada como:",
+              "options": [
+                "Fato confirmado mesmo sem teste.",
+                "Culpa do solicitante.",
+                "Hipótese a validar com evidências."
+              ],
+              "answer": 2,
+              "explanation": "Distinguir hipótese de conclusão evita decisões precipitadas. Registre observações e testes que apoiem ou refutem a explicação."
+            },
+            {
+              "question": "Qual uso de indicadores é adequado?",
+              "options": [
+                "Fechar chamados sem validação para reduzir a fila.",
+                "Combinar prazo, recorrência e qualidade para melhorar o serviço.",
+                "Excluir registros atrasados."
+              ],
+              "answer": 1,
+              "explanation": "Indicadores ajudam a identificar gargalos quando representam o trabalho real. Alterações artificiais produzem uma aparência de melhora sem resolver o atendimento."
+            },
+            {
+              "question": "Ter um registro de mudança autoriza qualquer intervenção?",
+              "options": [
+                "Não; são necessárias as permissões e aprovações previstas.",
+                "Sim, basta preencher o título.",
+                "Sim, se for fora do expediente."
+              ],
+              "answer": 0,
+              "explanation": "A ferramenta registra e apoia o processo. Autoridade para executar depende do papel, da aprovação e do procedimento, inclusive fora do horário comercial."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/assistance",
+            "https://help.glpi-project.org/documentation/modules/assistance/tickets/ticketlifecycle"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Ativos e contexto técnico",
+      "badge": "Contexto rastreável",
+      "lessons": [
+        {
+          "number": 7,
+          "title": "Relacione ativos, usuários e atendimento",
+          "audience": "Técnicos e gestores; clientes para identificação",
+          "objective": "Usar o cadastro do equipamento para melhorar a qualidade do atendimento.",
+          "concepts": [
+            [
+              "O equipamento tem história",
+              "Identificação patrimonial, número de série, localização, responsável e estado ajudam a reconhecer o recurso correto. Um nome parecido não basta para confirmar o equipamento de um cliente. O menu Ativos depende do perfil disponibilizado."
+            ],
+            [
+              "Vínculos explicam o contexto",
+              "Relacionar o ativo ao chamado permite consultar ocorrências e intervenções. Confirme que o recurso pertence ao contexto permitido e evite associar equipamento de outra entidade por semelhança de nome."
+            ],
+            [
+              "Inventário não dispensa conferência",
+              "Dados coletados automaticamente podem exigir validação e correção conforme a política de inventário. A instalação de agentes ou a coleta de rede exige autorização; não pratique varredura em redes de clientes."
+            ]
+          ],
+          "steps": [
+            "Localize o equipamento fictício usando mais de um identificador.",
+            "Confira entidade, localização e responsável conforme o acesso.",
+            "Consulte histórico e relações úteis ao diagnóstico.",
+            "Associe o ativo correto ao chamado de treinamento.",
+            "Registre inconsistências para revisão sem apagar dados de inventário por impulso."
+          ],
+          "scenario": "Dois clientes usam um computador chamado RECEPCAO. O técnico seleciona o primeiro resultado.",
+          "decision": {
+            "prompt": "Que conferência evita associar o equipamento errado?",
+            "orientation": "Compare entidade, identificação patrimonial ou série e localização. Em caso de dúvida, peça confirmação ao responsável antes de alterar o vínculo."
+          },
+          "lab": "Crie uma ficha fictícia de ativo e um chamado relacionado. Mostre dois identificadores e descreva como evitar confusão com um equipamento de outro cliente.",
+          "checks": [
+            "Usei mais de um identificador.",
+            "Conferi a entidade.",
+            "Não instalei nem executei coleta sem autorização."
+          ],
+          "questions": [
+            {
+              "question": "Dois ativos têm o mesmo nome. Como escolher?",
+              "options": [
+                "Selecionar o primeiro.",
+                "Comparar entidade e identificadores adicionais.",
+                "Apagar um deles."
+              ],
+              "answer": 1,
+              "explanation": "Nomes podem se repetir. Entidade, série, patrimônio e contexto ajudam a confirmar o recurso correto antes de associá-lo ao atendimento."
+            },
+            {
+              "question": "Qual vantagem do vínculo entre chamado e ativo?",
+              "options": [
+                "Preservar contexto e histórico técnico.",
+                "Liberar todas as permissões.",
+                "Eliminar a descrição do problema."
+              ],
+              "answer": 0,
+              "explanation": "A associação ajuda a compreender o histórico do recurso. Ela complementa uma descrição clara e não altera a autorização do usuário."
+            },
+            {
+              "question": "A instalação de um agente de inventário em cliente deve:",
+              "options": [
+                "Acontecer sem aviso.",
+                "Ser feita com credencial emprestada.",
+                "Seguir autorização e planejamento da organização."
+              ],
+              "answer": 2,
+              "explanation": "Inventário envolve acesso ao equipamento e coleta de informações. Deve seguir o processo autorizado e nunca ser usado como exercício informal em ambientes reais."
+            },
+            {
+              "question": "Um dado automático parece incorreto. O técnico deve:",
+              "options": [
+                "Apagar o equipamento imediatamente.",
+                "Validar e encaminhar a correção pelo processo.",
+                "Ignorar para sempre."
+              ],
+              "answer": 1,
+              "explanation": "A divergência pode ter várias causas. Conferir antes de modificar evita perda de vínculos e mantém a confiabilidade do inventário."
+            },
+            {
+              "question": "O cliente precisa identificar o computador. Qual dado é útil?",
+              "options": [
+                "Etiqueta patrimonial, quando existente e autorizada.",
+                "Senha pessoal.",
+                "Token de acesso."
+              ],
+              "answer": 0,
+              "explanation": "A identificação do equipamento ajuda a localizar o recurso sem compartilhar segredos. Use os identificadores aprovados pela organização."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/quick-start",
+            "https://help.glpi-project.org/documentation/readme-1-1/navigation-modules"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Acompanhe o ciclo de vida do recurso",
+          "audience": "Técnicos e gestores",
+          "objective": "Registrar movimentação, manutenção e desligamento de recursos com rastreabilidade.",
+          "concepts": [
+            [
+              "Cadastro acompanha a vida real",
+              "Recebimento, uso, manutenção, transferência e descarte precisam refletir a situação do recurso. Localização, responsável e estado devem ser atualizados conforme a movimentação autorizada."
+            ],
+            [
+              "Relacionamentos importam",
+              "Equipamento, software, licença, contrato e documento podem se complementar. Registrar um programa no inventário não comprova direito de uso; a regularidade depende do acordo de licenciamento e das evidências disponíveis."
+            ],
+            [
+              "Saída também é processo",
+              "Antes de devolver ou descartar um equipamento, siga o procedimento de proteção dos dados, baixa patrimonial e atualização de vínculos. Preservar histórico é diferente de manter informação desnecessária sem prazo ou finalidade."
+            ]
+          ],
+          "steps": [
+            "Confira a ficha e os vínculos existentes do recurso fictício.",
+            "Simule uma transferência aprovada e registre os dados alterados.",
+            "Associe evidência de manutenção ou contrato quando houver necessidade.",
+            "Verifique pendências de software, licença e responsabilidade.",
+            "Planeje uma baixa fictícia com validação de dados e retenção de histórico."
+          ],
+          "scenario": "Um notebook muda de funcionário, mas o cadastro permanece no nome anterior.",
+          "decision": {
+            "prompt": "O que registrar para manter o contexto correto?",
+            "orientation": "Atualize os campos e vínculos previstos após a transferência aprovada. Registre a origem da mudança e confirme os procedimentos de entrega e proteção dos dados."
+          },
+          "lab": "Desenhe o ciclo de vida de um notebook fictício com cinco etapas. Para cada etapa, indique responsável, evidência e cadastro que precisa de revisão.",
+          "checks": [
+            "Movimentação possui autorização.",
+            "Vínculos foram revisados.",
+            "Baixa inclui proteção dos dados e histórico."
+          ],
+          "questions": [
+            {
+              "question": "A troca de responsável por um equipamento deve:",
+              "options": [
+                "Ser refletida no cadastro conforme processo autorizado.",
+                "Ficar somente na memória da equipe.",
+                "Apagar o histórico do recurso."
+              ],
+              "answer": 0,
+              "explanation": "O cadastro deve acompanhar a situação real e permitir rastrear a mudança. Manter o responsável anterior pode prejudicar atendimento e gestão patrimonial."
+            },
+            {
+              "question": "Software encontrado no inventário comprova licença válida?",
+              "options": [
+                "Sim, automaticamente.",
+                "Não; é necessário verificar direitos e evidências.",
+                "Sim, quando instalado há muito tempo."
+              ],
+              "answer": 1,
+              "explanation": "Inventário indica presença do software, enquanto o licenciamento depende das condições de uso e dos documentos correspondentes."
+            },
+            {
+              "question": "Antes do descarte, deve-se considerar:",
+              "options": [
+                "Somente a aparência do equipamento.",
+                "A exclusão imediata de qualquer registro.",
+                "Proteção dos dados, autorização e atualização dos vínculos."
+              ],
+              "answer": 2,
+              "explanation": "A saída do recurso possui consequências técnicas e administrativas. Siga o processo para dados, patrimônio e retenção do histórico."
+            },
+            {
+              "question": "Um contrato de manutenção é relevante porque:",
+              "options": [
+                "Substitui qualquer diagnóstico.",
+                "Ajuda a identificar cobertura e condições de atendimento.",
+                "Permite executar qualquer intervenção."
+              ],
+              "answer": 1,
+              "explanation": "As condições contratuais ajudam a direcionar o apoio. Elas não substituem autorização, diagnóstico ou regras de acesso."
+            },
+            {
+              "question": "Qual evidência ajuda numa movimentação?",
+              "options": [
+                "Registro aprovado com identificação do recurso e responsáveis.",
+                "Uma senha anotada no chamado.",
+                "Uma mensagem sem data nem equipamento."
+              ],
+              "answer": 0,
+              "explanation": "A evidência precisa permitir reconhecer a operação e os envolvidos. Credenciais não fazem parte do registro de movimentação."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/quick-start",
+            "https://help.glpi-project.org/documentation/modules/management"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Gerência: contratos e recursos",
+      "badge": "Gestão com evidências",
+      "lessons": [
+        {
+          "number": 9,
+          "title": "Organize fornecedores, contatos e contratos",
+          "audience": "Gestores e técnicos autorizados",
+          "objective": "Relacionar os cadastros administrativos necessários ao suporte.",
+          "concepts": [
+            [
+              "Cada cadastro tem uma finalidade",
+              "Fornecedor representa uma organização de apoio; contato identifica uma pessoa ou canal; contrato descreve condições de uma relação. Evite criar duplicações sem pesquisar registros existentes e conferir a entidade."
+            ],
+            [
+              "Condições antes da promessa",
+              "Vigência, cobertura, serviço, responsável e documentos orientam o encaminhamento. Uma data cadastrada precisa ser validada contra a evidência contratual e a regra de renovação aprovada."
+            ],
+            [
+              "Compartilhe somente o necessário",
+              "Documentos podem conter preços e dados pessoais. Conferir acesso e contexto antes de anexar ou vincular ajuda a evitar divulgação a pessoas fora do escopo. O registro no GLPI não substitui aprovação financeira ou jurídica."
+            ]
+          ],
+          "steps": [
+            "Pesquise se fornecedor e contato já estão cadastrados no contexto correto.",
+            "Confira os canais oficiais de atendimento.",
+            "Cadastre um contrato fictício com vigência e responsável definidos.",
+            "Relacione documento e recurso de laboratório quando aplicável.",
+            "Revise acesso, cobertura e pendências antes de encaminhar a demanda."
+          ],
+          "scenario": "O técnico promete atendimento gratuito do fornecedor sem conferir se a cobertura está vigente.",
+          "decision": {
+            "prompt": "Que dados devem ser verificados?",
+            "orientation": "Compare contrato, vigência, escopo, ativo e canal oficial. Quando houver dúvida sobre cobertura ou renovação, peça validação ao gestor antes de prometer condições ao cliente."
+          },
+          "lab": "Prepare uma ficha fictícia de fornecedor, um contato de suporte e um contrato de manutenção. Indique cobertura, vigência e responsável pela revisão.",
+          "checks": [
+            "Pesquisei duplicações.",
+            "Cobertura e vigência têm evidência.",
+            "Acesso aos documentos foi revisado."
+          ],
+          "questions": [
+            {
+              "question": "Fornecedor, contato e contrato são:",
+              "options": [
+                "Sempre o mesmo registro.",
+                "Cadastros complementares com finalidades distintas.",
+                "Campos sem utilidade no atendimento."
+              ],
+              "answer": 1,
+              "explanation": "Separar organização, canal de contato e condições contratuais facilita consulta e manutenção. Os vínculos devem refletir a relação real."
+            },
+            {
+              "question": "Antes de prometer cobertura de manutenção, confira:",
+              "options": [
+                "Vigência, escopo e condições aplicáveis.",
+                "Apenas o logotipo do fornecedor.",
+                "Somente a data do chamado."
+              ],
+              "answer": 0,
+              "explanation": "Uma cobertura depende das condições documentadas e do recurso atendido. Confirmar o escopo evita compromissos que a organização não pode cumprir."
+            },
+            {
+              "question": "Um documento contém preços e dados de contato. Deve-se:",
+              "options": [
+                "Torná-lo público para facilitar.",
+                "Copiar em todos os chamados.",
+                "Revisar necessidade, acesso e entidade antes de vinculá-lo."
+              ],
+              "answer": 2,
+              "explanation": "O vínculo documental pode ampliar a exposição da informação. O cadastro precisa respeitar finalidade e permissões do contexto."
+            },
+            {
+              "question": "Cadastrar um contrato no GLPI aprova uma compra?",
+              "options": [
+                "Sim, automaticamente.",
+                "Não; a aprovação segue o processo da organização.",
+                "Sim, quando o técnico preenche todos os campos."
+              ],
+              "answer": 1,
+              "explanation": "O sistema apoia o registro e o acompanhamento. Autorizações financeiras e jurídicas continuam dependendo do procedimento e das pessoas responsáveis."
+            },
+            {
+              "question": "Antes de criar outro fornecedor, é adequado:",
+              "options": [
+                "Pesquisar o cadastro e confirmar o contexto.",
+                "Cadastrar uma variação do nome sem verificar.",
+                "Excluir os contatos existentes."
+              ],
+              "answer": 0,
+              "explanation": "A pesquisa reduz duplicações e preserva relações já usadas no atendimento. Registros com nomes parecidos devem ser validados antes de qualquer mudança."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/management",
+            "https://help.glpi-project.org/documentation/modules/management/contract"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Acompanhe orçamento, licenças e documentos",
+          "audience": "Gestores e responsáveis autorizados",
+          "objective": "Organizar evidências financeiras e administrativas sem confundir cadastro com conformidade.",
+          "concepts": [
+            [
+              "Orçamento como referência de gestão",
+              "Valores previstos e vínculos com recursos ajudam a discutir capacidade e despesas. Datas, unidade monetária e responsáveis precisam ser consistentes. Relatórios dependem da qualidade do cadastro e das permissões."
+            ],
+            [
+              "Licenças e evidências",
+              "Cadastre contratos, quantidades e documentos conforme o modelo adotado. A contagem de instalações não resolve, sozinha, regras de licenciamento, assinaturas ou direitos contratuais; encaminhe divergências ao responsável."
+            ],
+            [
+              "Mais recursos do menu",
+              "Conforme versão e perfil, Gerência pode reunir linhas telefônicas, certificados, domínios e outros objetos. Comece pela necessidade de negócio: responsável, prazo, recurso relacionado e evidência. Um registro de certificado não guarda nem substitui a proteção de sua chave privada."
+            ]
+          ],
+          "steps": [
+            "Defina um orçamento fictício e os responsáveis pela revisão.",
+            "Relacione um recurso e seu documento de compra de treinamento.",
+            "Compare instalação e direito de uso em um exemplo de licença.",
+            "Registre uma divergência sem ajustar números para forçar concordância.",
+            "Monte um calendário de revisão de vencimentos e evidências."
+          ],
+          "scenario": "O relatório mostra mais instalações que licenças registradas e o gestor quer reduzir o número no cadastro para a diferença desaparecer.",
+          "decision": {
+            "prompt": "Como tratar a divergência?",
+            "orientation": "Conferir coleta, duplicações, contratos e regras de licenciamento. Registrar a análise e acionar o responsável. Alterar valores sem evidência prejudica a gestão e não resolve a situação."
+          },
+          "lab": "Monte uma planilha fictícia com orçamento, recurso, licença, documento e responsável. Inclua uma pendência e a próxima ação de revisão.",
+          "checks": [
+            "Valores e datas são consistentes.",
+            "Diferenças foram investigadas.",
+            "Segredos não foram anexados aos documentos."
+          ],
+          "questions": [
+            {
+              "question": "Uma diferença entre instalações e licenças pede:",
+              "options": [
+                "Investigação dos dados e direitos de uso.",
+                "Ajuste dos números sem evidência.",
+                "Exclusão de todos os registros."
+              ],
+              "answer": 0,
+              "explanation": "A diferença pode indicar problemas de coleta ou de gestão. A análise precisa considerar documentos e regras aplicáveis antes de qualquer correção."
+            },
+            {
+              "question": "Qual dado torna um orçamento mais útil?",
+              "options": [
+                "Somente uma descrição vaga.",
+                "Responsável, período e vínculos consistentes.",
+                "Senha de acesso ao fornecedor."
+              ],
+              "answer": 1,
+              "explanation": "Um orçamento precisa de contexto e responsáveis para apoiar decisões. Credenciais não pertencem ao cadastro financeiro ou documental."
+            },
+            {
+              "question": "Uma chave privada de certificado deve ser:",
+              "options": [
+                "Anexada ao chamado público.",
+                "Enviada em um comentário.",
+                "Protegida no mecanismo corporativo apropriado."
+              ],
+              "answer": 2,
+              "explanation": "A chave privada é um segredo operacional. O registro de gestão pode referenciar responsáveis e validade, mas não justifica exposição do segredo."
+            },
+            {
+              "question": "Um item não aparece em Gerência. Isso pode depender de:",
+              "options": [
+                "Apenas o navegador.",
+                "Versão, configuração e permissão do perfil.",
+                "Quantidade de chamados."
+              ],
+              "answer": 1,
+              "explanation": "Os menus variam por ambiente. Confira a documentação da versão instalada e a autorização do usuário antes de concluir que houve falha."
+            },
+            {
+              "question": "Como tratar vencimentos relevantes?",
+              "options": [
+                "Definir responsáveis e uma rotina de revisão.",
+                "Depender apenas da memória.",
+                "Ignorar porque o dado já foi cadastrado."
+              ],
+              "answer": 0,
+              "explanation": "O cadastro precisa ser acompanhado para apoiar a operação. Definir quem revisa e qual ação é esperada evita que prazos sejam apenas informações esquecidas."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/management",
+            "https://help.glpi-project.org/documentation/modules/management/licenses",
+            "https://help.glpi-project.org/documentation/modules/management/budgets"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Ferramentas para compartilhar conhecimento",
+      "badge": "Conhecimento útil",
+      "lessons": [
+        {
+          "number": 11,
+          "title": "Construa uma base de conhecimento útil",
+          "audience": "Clientes, técnicos e gestores",
+          "objective": "Produzir orientações reutilizáveis com público e revisão definidos.",
+          "concepts": [
+            [
+              "Artigo curto, útil e verificável",
+              "Use um modelo simples: Sintoma / Contexto / Procedimento / Resultado esperado / Quando escalar. Indique pré-requisitos, responsável e revisão. Escreva para o público definido, com dados fictícios e sem reproduzir o histórico inteiro do chamado. O leitor deve conseguir reconhecer se a orientação se aplica ao seu caso."
+            ],
+            [
+              "Público é uma decisão",
+              "A base pode atender técnicos e oferecer FAQ aos usuários. Visibilidade, alvos e permissões precisam ser conferidos conforme a versão e a interface. Publicar para público amplo exige revisar os dados e validar a orientação."
+            ],
+            [
+              "Conhecimento precisa de manutenção",
+              "Atribua responsável e data de revisão. Quando o serviço muda, confira os artigos relacionados. Orientações antigas devem ser revisadas segundo o procedimento, preservando o que for necessário para rastreabilidade."
+            ]
+          ],
+          "steps": [
+            "Escolha um problema frequente que possa ter orientação segura.",
+            "Escreva passos curtos com resultado esperado.",
+            "Remova dados de clientes, credenciais e detalhes internos indevidos.",
+            "Defina público e peça revisão antes da publicação.",
+            "Teste a leitura com uma conta do público previsto."
+          ],
+          "scenario": "Um artigo ensina um procedimento técnico interno e foi marcado como FAQ para facilitar o acesso.",
+          "decision": {
+            "prompt": "Que revisão precisa ocorrer antes de disponibilizar?",
+            "orientation": "Confirme se o procedimento pode ser usado por clientes, elimine informação restrita, defina o público correto e teste com o perfil de destino. Uma orientação interna não deve se tornar pública apenas por conveniência."
+          },
+          "lab": "Escreva um artigo de uma página sobre um teste de impressão: sintoma, contexto, procedimento, resultado esperado e quando escalar. Defina público, responsável e data de revisão. Teste a leitura com o perfil previsto.",
+          "checks": [
+            "Público e permissões conferidos.",
+            "Passos foram testados.",
+            "Responsável e revisão definidos."
+          ],
+          "questions": [
+            {
+              "question": "Um bom artigo deve ter:",
+              "options": [
+                "Objetivo, passos claros e resultado esperado.",
+                "Somente um título.",
+                "Credenciais para facilitar o teste."
+              ],
+              "answer": 0,
+              "explanation": "A estrutura ajuda o leitor a executar a orientação e identificar quando ela não se aplica. Segredos não devem ser incluídos como atalhos."
+            },
+            {
+              "question": "Antes de transformar uma orientação interna em FAQ, é necessário:",
+              "options": [
+                "Publicar sem testar.",
+                "Revisar público, conteúdo e permissões.",
+                "Copiar todos os chamados relacionados."
+              ],
+              "answer": 1,
+              "explanation": "A publicação pode ampliar o acesso a informações e procedimentos. É necessário adequar o conteúdo ao público e conferir sua visibilidade real."
+            },
+            {
+              "question": "Um artigo mudou de procedimento. O responsável deve:",
+              "options": [
+                "Ignorar a versão anterior para sempre.",
+                "Deixar instruções contraditórias.",
+                "Revisar e atualizar conforme a rotina definida."
+              ],
+              "answer": 2,
+              "explanation": "Conhecimento útil depende de manutenção. A revisão deve corrigir orientações superadas e preservar o histórico necessário ao processo."
+            },
+            {
+              "question": "Como conferir se o cliente consegue ler o artigo correto?",
+              "options": [
+                "Usar apenas a conta de administrador.",
+                "Testar com uma conta do público previsto.",
+                "Compartilhar a conta de técnico."
+              ],
+              "answer": 1,
+              "explanation": "O administrador pode enxergar conteúdo que o cliente não vê. Testar o perfil de destino confirma a experiência sem ampliar permissões indevidamente."
+            },
+            {
+              "question": "O artigo não resolve a necessidade. Ele deve indicar:",
+              "options": [
+                "Quando e como procurar o suporte.",
+                "Que o usuário tente qualquer alteração.",
+                "Uma senha compartilhada."
+              ],
+              "answer": 0,
+              "explanation": "Definir o limite da orientação ajuda a evitar tentativas arriscadas. O leitor precisa de um caminho claro para atendimento quando o teste não funcionar."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/tools/knowledgebase",
+            "https://help.glpi-project.org/documentation/modules/tools"
+          ]
+        },
+        {
+          "number": 12,
+          "title": "Use projetos, reservas e relatórios no dia a dia",
+          "audience": "Funcionários e gestores; clientes conforme permissão",
+          "objective": "Escolher a ferramenta adequada para organizar ações e recursos.",
+          "concepts": [
+            [
+              "Projeto não é chamado gigante",
+              "Um projeto organiza objetivo, etapas, responsáveis e entregas. Chamados podem continuar registrando demandas individuais. Relacionar os registros ajuda a acompanhar trabalho sem misturar todos os assuntos em uma única conversa."
+            ],
+            [
+              "Reserva, lembrete e informação",
+              "Reservas apoiam a organização de recursos disponibilizados para esse uso. Lembretes ajudam na rotina e devem respeitar a visibilidade configurada. Recursos como RSS podem depender de uso e configuração locais."
+            ],
+            [
+              "Filtros antes da exportação",
+              "Comece pela pergunta da consulta. Monte um filtro com campo, condição e valor; depois confira período, entidade, grupo e estado. Ao combinar critérios, verifique se deseja atender a todos ou a qualquer um deles. Confirme a contagem e uma amostra. Só então exporte o necessário para destinatários autorizados. Os controles variam por versão e perfil."
+            ]
+          ],
+          "steps": [
+            "Escolha uma pequena ação de melhoria e descreva a entrega esperada.",
+            "Organize tarefas e responsáveis em um projeto fictício.",
+            "Simule reserva de um recurso de treinamento e confira o período.",
+            "Crie um lembrete sem informação restrita desnecessária.",
+            "Prepare uma consulta de chamados abertos no período para um grupo; confira escopo e resultados antes de exportar."
+          ],
+          "scenario": "Uma equipe quer enviar uma exportação completa de todos os clientes para discutir apenas o volume de chamados de um mês.",
+          "decision": {
+            "prompt": "Como reduzir a exposição e melhorar a análise?",
+            "orientation": "Use o recorte necessário, confira o período e remova dados individuais que não sejam relevantes. Compartilhe a informação somente com quem tem autorização e explique o que o indicador mede."
+          },
+          "lab": "Planeje a integração de um funcionário com três tarefas e uma reserva. Para acompanhar a fila, descreva um filtro Campo / Condição / Valor, o período, a entidade e uma conferência por amostra, sem exportar dados reais.",
+          "checks": [
+            "A ferramenta corresponde ao objetivo.",
+            "Datas e responsáveis estão claros.",
+            "Exportação tem escopo e destinatário autorizados."
+          ],
+          "questions": [
+            {
+              "question": "Um projeto deve ajudar a organizar:",
+              "options": [
+                "Somente senhas de equipe.",
+                "Objetivo, etapas, responsáveis e entregas.",
+                "Todos os assuntos em uma única mensagem."
+              ],
+              "answer": 1,
+              "explanation": "A organização por entregas e responsabilidades facilita o acompanhamento. Demandas individuais podem continuar em chamados relacionados."
+            },
+            {
+              "question": "Antes de reservar um recurso, confira:",
+              "options": [
+                "Disponibilidade e período.",
+                "A senha do último usuário.",
+                "Somente o nome do equipamento."
+              ],
+              "answer": 0,
+              "explanation": "A reserva precisa respeitar o recurso e o intervalo necessário. Isso reduz conflitos e permite planejar o uso de forma transparente."
+            },
+            {
+              "question": "Uma exportação deve conter:",
+              "options": [
+                "Tudo, porque veio do sistema.",
+                "Credenciais para comprovar o acesso.",
+                "Apenas dados necessários ao objetivo e ao destinatário autorizado."
+              ],
+              "answer": 2,
+              "explanation": "O direito de consultar dados não significa autorização para distribuí-los sem limite. Recorte e finalidade devem orientar o compartilhamento."
+            },
+            {
+              "question": "Para comparar relatórios, é importante:",
+              "options": [
+                "Ignorar o período.",
+                "Conferir período, escopo e qualidade dos dados.",
+                "Alterar os dados até os números coincidirem."
+              ],
+              "answer": 1,
+              "explanation": "Comparações só são úteis quando seus critérios são compreendidos. Diferenças podem refletir filtros, população ou qualidade de cadastro."
+            },
+            {
+              "question": "Um lembrete com informação interna deve:",
+              "options": [
+                "Ter visibilidade revisada.",
+                "Ser publicado para todos automaticamente.",
+                "Conter senha para agilizar."
+              ],
+              "answer": 0,
+              "explanation": "Ferramentas auxiliares também precisam respeitar confidencialidade. Revise a audiência e evite incluir informação que não seja necessária."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/tools",
+            "https://help.glpi-project.org/documentation/modules/tools/projects",
+            "https://help.glpi-project.org/documentation/modules/tools/reports"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Configuração e administração funcional",
+      "badge": "Configuração responsável",
+      "lessons": [
+        {
+          "number": 13,
+          "title": "Organize entidades, usuários, grupos e perfis",
+          "audience": "Administradores e gestores autorizados; leitura conceitual para clientes",
+          "objective": "Compreender a estrutura de acesso sem ampliar privilégios por conveniência.",
+          "concepts": [
+            [
+              "Estrutura não é só desenho",
+              "Entidades representam contextos organizacionais; grupos organizam pessoas; perfis descrevem direitos. Uma pessoa pode precisar de autorizações diferentes em contextos diferentes. Administração pode estar em um menu separado do print."
+            ],
+            [
+              "Menor acesso necessário",
+              "Crie o acesso de acordo com a tarefa e a responsabilidade. Uma concessão ampla pode expor outros clientes e funções administrativas. Propagação ou recursividade de autorizações exige atenção à hierarquia configurada."
+            ],
+            [
+              "Teste positivo e negativo",
+              "Não basta confirmar que um técnico consegue atender. Verifique que um cliente não vê dados de outro contexto e que o perfil sem direito não altera configurações. Essas provas devem usar contas fictícias e ambientes autorizados."
+            ]
+          ],
+          "steps": [
+            "Desenhe duas entidades fictícias e os grupos responsáveis.",
+            "Defina o que cada perfil pode consultar e modificar.",
+            "Solicite aprovação e aplique a configuração somente no laboratório autorizado.",
+            "Teste uma ação permitida e outra que deve ser negada para cada perfil.",
+            "Registre resultado e processo de revisão periódica de acessos."
+          ],
+          "scenario": "Para resolver rapidamente um acesso, o responsável pretende conceder perfil administrativo recursivo para toda a equipe.",
+          "decision": {
+            "prompt": "Qual caminho é mais adequado?",
+            "orientation": "Identifique a tarefa e a entidade necessárias, ajuste o perfil de forma limitada e teste o resultado. Privilégios amplos exigem justificativa e aprovação, não devem ser um atalho para treinamento."
+          },
+          "lab": "Monte uma matriz fictícia com cliente, técnico e gestor em duas entidades. Liste leitura, criação, alteração e uma operação proibida para cada perfil.",
+          "checks": [
+            "Permissão tem finalidade e aprovação.",
+            "Escopo e recursividade foram revisados.",
+            "Testes de acesso permitido e negado foram registrados."
+          ],
+          "questions": [
+            {
+              "question": "O perfil deve ser concedido segundo:",
+              "options": [
+                "A tarefa e o menor acesso necessário.",
+                "A conveniência de evitar solicitações futuras.",
+                "O acesso mais amplo disponível."
+              ],
+              "answer": 0,
+              "explanation": "Uma concessão deve corresponder à responsabilidade real e ao contexto autorizado. Acesso excessivo aumenta a exposição e dificulta a governança."
+            },
+            {
+              "question": "O que um teste negativo verifica?",
+              "options": [
+                "Se o usuário sabe a senha do administrador.",
+                "Se uma operação não autorizada é bloqueada.",
+                "Se qualquer pessoa consegue mudar configurações."
+              ],
+              "answer": 1,
+              "explanation": "Verificar a negação é necessário para confirmar o limite do perfil. Um teste apenas de sucesso não demonstra que dados e funções indevidas estão protegidos."
+            },
+            {
+              "question": "Recursividade de uma autorização exige:",
+              "options": [
+                "Ativação automática em todas as contas.",
+                "Somente mudar o nome do grupo.",
+                "Revisão da hierarquia e do alcance concedido."
+              ],
+              "answer": 2,
+              "explanation": "A propagação de permissões pode alcançar entidades subordinadas. O responsável precisa compreender e validar o efeito antes de conceder esse alcance."
+            },
+            {
+              "question": "Um cliente deve ver dados de outro cliente para facilitar o suporte?",
+              "options": [
+                "Sim, sem qualquer análise.",
+                "Somente com necessidade e autorização apropriadas; por padrão, respeitar o isolamento.",
+                "Sim, se usar o mesmo navegador."
+              ],
+              "answer": 1,
+              "explanation": "A visibilidade deve respeitar o contexto e o procedimento da organização. A conveniência operacional não autoriza acesso indiscriminado a terceiros."
+            },
+            {
+              "question": "Para praticar administração, use:",
+              "options": [
+                "Ambiente e contas de treinamento autorizados.",
+                "Uma conta de cliente real sem avisar.",
+                "Qualquer instância encontrada na internet."
+              ],
+              "answer": 0,
+              "explanation": "Os exercícios não devem modificar ambientes de clientes. Um laboratório autorizado permite validar o comportamento e registrar os resultados com segurança."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/administration/profiles",
+            "https://help.glpi-project.org/documentation/readme-1-1/navigation-modules"
+          ]
+        },
+        {
+          "number": 14,
+          "title": "Configure categorias, notificações e automações",
+          "audience": "Administradores e responsáveis autorizados",
+          "objective": "Planejar configurações de atendimento e testar seus efeitos.",
+          "concepts": [
+            [
+              "Campos e categorias orientam a entrada",
+              "Listas, categorias e modelos podem padronizar informações e reduzir triagem incompleta. Evite uma árvore de categorias tão extensa que o usuário não consiga escolher. No GLPI 11 há formulários nativos; em ambientes 10, soluções de formulários podem depender de versão e extensão."
+            ],
+            [
+              "E-mail é uma cadeia de componentes",
+              "Notificações dependem de eventos, modelos, destinatários e configuração de envio. Coletores tratam mensagens de entrada quando habilitados. Rotinas automáticas precisam executar conforme o método e a frequência configurados. Cada parte deve ser testada separadamente."
+            ],
+            [
+              "Configuração em uma ficha de teste",
+              "Antes de automatizar, registre objetivo, condição, ação, destinatário e resultado esperado. Teste um caso que deve acionar a regra e outro que não deve. Compare as evidências, registre o estado anterior e o retorno. Use caixas de laboratório; uma alteração de configuração não deve virar um teste de envio para clientes reais."
+            ]
+          ],
+          "steps": [
+            "Descreva os campos mínimos e categorias de um formulário de treinamento.",
+            "Mapeie evento, destinatário e mensagem de uma notificação fictícia.",
+            "Teste recebimento e envio usando apenas caixas autorizadas para testes.",
+            "Valide uma regra com dois casos que combinam e um que não combina.",
+            "Registre estado anterior, responsável, resultado e procedimento de retorno."
+          ],
+          "scenario": "Uma regra nova atribui qualquer e-mail recebido à mesma equipe e dispara notificações para clientes reais durante o teste.",
+          "decision": {
+            "prompt": "Como o teste deveria ter sido preparado?",
+            "orientation": "Delimite condições e destinatários, use caixas e dados de laboratório e valide exceções. Avalie o processamento automático e tenha um caminho de retorno antes de ativar a regra no ambiente real."
+          },
+          "lab": "Preencha uma ficha fictícia: objetivo, categoria, condição, ação, evento, destinatário, resultado esperado e retorno. Inclua dois casos que devem combinar e um que não deve, sem configurar SMTP de produção.",
+          "checks": [
+            "Condições e exceções foram testadas.",
+            "Mensagens de teste não atingem destinatários reais.",
+            "Rotinas e caminho de retorno estão documentados."
+          ],
+          "questions": [
+            {
+              "question": "Uma regra automática precisa de:",
+              "options": [
+                "Somente um nome.",
+                "Condições claras e testes de casos e exceções.",
+                "Permissão para alterar qualquer chamado."
+              ],
+              "answer": 1,
+              "explanation": "Uma automação amplia o efeito de uma configuração. Testar correspondências e exceções reduz atribuições indevidas e efeitos inesperados."
+            },
+            {
+              "question": "O que diferencia notificação e coletor?",
+              "options": [
+                "Notificação comunica eventos; coletor trata entrada de e-mail quando configurado.",
+                "São sempre a mesma função.",
+                "Coletor troca todas as senhas."
+              ],
+              "answer": 0,
+              "explanation": "Envio e entrada de mensagens são partes distintas do fluxo. Cada componente precisa de configuração e validação próprias."
+            },
+            {
+              "question": "O teste de envio deve usar:",
+              "options": [
+                "Toda a base real de clientes.",
+                "Credenciais copiadas no PDF.",
+                "Destinatários e caixas autorizados para laboratório."
+              ],
+              "answer": 2,
+              "explanation": "O laboratório deve evitar mensagens inesperadas a pessoas reais. Configuração e credenciais precisam ficar nos mecanismos protegidos apropriados."
+            },
+            {
+              "question": "Os formulários são idênticos em toda instalação GLPI 10 e 11?",
+              "options": [
+                "Sim, sem diferenças.",
+                "Não; versão, extensões e configuração podem mudar os recursos.",
+                "Sim, basta abrir qualquer link."
+              ],
+              "answer": 1,
+              "explanation": "Os recursos evoluem entre versões. Confirme a documentação e os componentes instalados em vez de assumir a mesma tela e o mesmo procedimento."
+            },
+            {
+              "question": "Antes de ativar uma alteração, registre:",
+              "options": [
+                "Estado anterior, testes, responsável e retorno.",
+                "Somente que a mudança parece boa.",
+                "A senha em uma anotação pública."
+              ],
+              "answer": 0,
+              "explanation": "A rastreabilidade e o retorno permitem avaliar e desfazer a configuração pelo processo autorizado. Segredos não devem acompanhar o registro de mudança."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/configuration",
+            "https://help.glpi-project.org/documentation/modules/configuration/notifications",
+            "https://help.glpi-project.org/documentation/modules/administration/forms"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Operação segura e prática integrada",
+      "badge": "Operação preparada",
+      "lessons": [
+        {
+          "number": 15,
+          "title": "Prepare manutenção, autenticação e continuidade",
+          "audience": "Administradores e equipe responsável; visão geral para gestores",
+          "objective": "Reconhecer as verificações necessárias antes de instalar, integrar ou atualizar o GLPI.",
+          "concepts": [
+            [
+              "Implantação tem pré-requisitos",
+              "A versão escolhida determina requisitos de aplicação, banco e extensões. Use o guia oficial e valide compatibilidade com plugins e agentes. Este curso ensina o planejamento operacional; não fornece acesso nem comandos de implantação em servidores reais."
+            ],
+            [
+              "Autenticação e integrações",
+              "Contas locais e integrações de diretório ou serviços devem seguir a configuração autorizada. Teste com conta limitada e preserve um processo de recuperação administrativa. Não exponha tokens de API, chaves ou segredos de conexão em chamados, artigos ou capturas."
+            ],
+            [
+              "Backup só conta quando pode voltar",
+              "Defina o escopo da cópia, retenção, responsável e local protegido. Teste restauração em ambiente separado e planeje uma atualização com validação e retorno. Atualizar um plugin sem verificar a versão pode afetar a operação."
+            ]
+          ],
+          "steps": [
+            "Registre a versão instalada e os componentes usados.",
+            "Confira requisitos e compatibilidades no guia oficial da versão.",
+            "Documente cópia, recuperação e janela aprovada.",
+            "Execute os testes somente em homologação com acesso autorizado.",
+            "Valide login, abertura de chamado, e-mail e anexos antes de propor liberação."
+          ],
+          "scenario": "Há uma atualização disponível e um colega quer instalá-la diretamente no ambiente de clientes, sem cópia recente.",
+          "decision": {
+            "prompt": "Qual preparação é necessária?",
+            "orientation": "Verifique requisitos, compatibilidade, backup e restauração; teste em homologação e planeje a janela e o retorno. A disponibilidade da atualização não significa autorização para aplicá-la imediatamente."
+          },
+          "lab": "Preencha um plano fictício de manutenção com versão, dependências, cópia, teste de restauração, validações e responsáveis pela decisão de liberar ou retornar.",
+          "checks": [
+            "Compatibilidade revisada.",
+            "Restauração foi planejada e testada em ambiente separado.",
+            "Segredos e contas administrativas estão protegidos."
+          ],
+          "questions": [
+            {
+              "question": "Antes de atualizar, é necessário:",
+              "options": [
+                "Verificar requisitos, compatibilidade, backup e homologação.",
+                "Instalar imediatamente porque é novo.",
+                "Apagar a instalação anterior."
+              ],
+              "answer": 0,
+              "explanation": "A atualização afeta serviços e integrações. O planejamento permite avaliar o resultado e recuperar o ambiente se houver incompatibilidade."
+            },
+            {
+              "question": "Um backup sem teste de restauração:",
+              "options": [
+                "Garante recuperação completa.",
+                "Ainda não demonstra que a recuperação funcionará.",
+                "Dispensa retenção e responsável."
+              ],
+              "answer": 1,
+              "explanation": "A recuperação depende de escopo, integridade e procedimento. O teste em ambiente separado confirma se a cópia atende ao objetivo."
+            },
+            {
+              "question": "Onde colocar um token de API usado em integração?",
+              "options": [
+                "Em artigo público.",
+                "No título do chamado.",
+                "No mecanismo protegido definido pela organização."
+              ],
+              "answer": 2,
+              "explanation": "Tokens e credenciais precisam de armazenamento e acesso controlados. Registros operacionais podem referenciar o responsável e a finalidade sem expor o valor."
+            },
+            {
+              "question": "Um plugin deve ser atualizado considerando:",
+              "options": [
+                "Somente a aparência.",
+                "Compatibilidade, testes e possibilidade de retorno.",
+                "A quantidade de imagens do site."
+              ],
+              "answer": 1,
+              "explanation": "Extensões dependem de versões e componentes. Testar antes de liberar reduz o risco de interromper fluxos existentes."
+            },
+            {
+              "question": "Este curso autoriza modificar o servidor da organização?",
+              "options": [
+                "Não; a execução depende do papel e da autorização operacional.",
+                "Sim, após ler o PDF.",
+                "Sim, se o aluno obtiver nota máxima."
+              ],
+              "answer": 0,
+              "explanation": "Concluir treinamento comprova uma atividade educacional interna, não concede privilégio técnico. Intervenções seguem o processo e as responsabilidades da organização."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/quick-start",
+            "https://glpi-install.readthedocs.io/en/latest/"
+          ]
+        },
+        {
+          "number": 16,
+          "title": "Conclua um atendimento do início ao fim",
+          "audience": "Clientes, técnicos e gestores",
+          "objective": "Integrar abertura, tratamento, gestão e aprendizado em um caso completo.",
+          "concepts": [
+            [
+              "O mesmo caso, três responsabilidades",
+              "O cliente informa e valida; o técnico investiga e registra; o gestor acompanha capacidade, acordo e qualidade. Todos usam o histórico, mas não precisam das mesmas permissões."
+            ],
+            [
+              "Um caso, do relato à validação",
+              "Use uma falha fictícia de impressão como fio condutor: cliente relata; técnico lê o histórico, classifica e testa; se houver bloqueio, passa o contexto à equipe responsável. Depois valida o serviço com o cliente e propõe um artigo revisado. O mesmo registro deve permitir entender o que foi feito e qual é o próximo passo."
+            ],
+            [
+              "Encerrar com evidências",
+              "Antes do fechamento, confira dados, visibilidade, validação e pendências. O relatório final deve explicar o resultado e o que ainda precisa de acompanhamento. A avaliação do curso não substitui a homologação do ambiente ou uma certificação oficial do fabricante."
+            ]
+          ],
+          "steps": [
+            "Cliente: abra um chamado fictício com contexto e anexo revisado.",
+            "Técnico: classifique, atribua e relacione o recurso correto.",
+            "Equipe: registre tarefa, dependência e escalada quando necessárias.",
+            "Cliente e técnico: teste a solução e registre o resultado.",
+            "Gestor: revise qualidade e proponha uma melhoria ou artigo sem dados pessoais."
+          ],
+          "scenario": "Um cliente novo não consegue imprimir. O ativo tem contrato de manutenção, o suporte precisa de um teste e o prazo está próximo do limite.",
+          "decision": {
+            "prompt": "Qual sequência mantém o atendimento claro e controlado?",
+            "orientation": "Colete contexto, confira entidade e ativo, classifique e atribua, consulte cobertura e prazo, registre ações e escale o bloqueio. Depois teste com o cliente, documente a solução e siga o fluxo de fechamento. A melhoria deve preservar a privacidade."
+          },
+          "lab": "Reúna um caso fictício de uma página: pedido do cliente, triagem, teste e resultado, passagem de equipe se necessária, solução validada e artigo proposto. Use os modelos das aulas anteriores, sem repetir textos nem incluir dados reais.",
+          "checks": [
+            "Cada papel atuou dentro do seu escopo.",
+            "O caso possui histórico e teste de solução.",
+            "O dossiê não contém dados ou segredos reais."
+          ],
+          "questions": [
+            {
+              "question": "Qual sequência representa melhor um atendimento completo?",
+              "options": [
+                "Fechar, perguntar e depois classificar.",
+                "Contextualizar, tratar, testar, registrar e seguir o fechamento.",
+                "Resolver fora do sistema e apagar a solicitação."
+              ],
+              "answer": 1,
+              "explanation": "A sequência preserva contexto e valida o resultado. O fechamento deve refletir o serviço prestado e não apenas remover itens da fila."
+            },
+            {
+              "question": "O cliente, o técnico e o gestor precisam do mesmo perfil?",
+              "options": [
+                "Não; cada papel deve ter permissões adequadas à responsabilidade.",
+                "Sim, todos devem ser administradores.",
+                "Sim, basta compartilhar uma conta."
+              ],
+              "answer": 0,
+              "explanation": "Os participantes colaboram com responsabilidades diferentes. Perfis individuais e escopo correto permitem rastrear ações e proteger dados."
+            },
+            {
+              "question": "Um artigo proposto a partir do caso deve:",
+              "options": [
+                "Reproduzir todos os dados do cliente.",
+                "Incluir a credencial usada no teste.",
+                "Generalizar a orientação e passar por revisão de público e conteúdo."
+              ],
+              "answer": 2,
+              "explanation": "O conhecimento reutilizável deve preservar a privacidade e servir ao público pretendido. Os dados do caso não precisam ser expostos para ensinar a solução."
+            },
+            {
+              "question": "Qual evidência sustenta a conclusão do atendimento?",
+              "options": [
+                "Somente o contador de chamados.",
+                "Registro da ação e do teste de resultado.",
+                "A prioridade ter sido reduzida."
+              ],
+              "answer": 1,
+              "explanation": "O resultado deve ser verificável no histórico. Indicadores e classificação não substituem a evidência de que o serviço voltou a funcionar ou a necessidade foi atendida."
+            },
+            {
+              "question": "O certificado desta trilha representa:",
+              "options": [
+                "Conclusão do treinamento da academia, sem equivaler à certificação oficial GLPI.",
+                "Credencial administrativa de qualquer instalação.",
+                "Autorização automática para alterar ambientes de clientes."
+              ],
+              "answer": 0,
+              "explanation": "O reconhecimento é educacional e interno à academia. Ele não substitui uma certificação do fabricante nem as permissões e autorizações operacionais."
+            }
+          ],
+          "references": [
+            "https://help.glpi-project.org/documentation/modules/assistance",
+            "https://help.glpi-project.org/documentation/modules/management",
+            "https://help.glpi-project.org/documentation/modules/tools",
+            "https://help.glpi-project.org/documentation/modules/configuration"
+          ]
+        }
+      ]
+    }
+  ]
+}

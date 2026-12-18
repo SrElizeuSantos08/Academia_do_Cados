@@ -1,0 +1,1573 @@
+{
+  "id": "datto-rmm-practice",
+  "title": "Datto RMM na Prática: Monitoramento e Gestão Remota",
+  "versionNote": "Rotinas fundamentadas na documentação oficial do Datto RMM consultada em 17/12/2026. Menus, sistemas suportados, permissões e recursos variam conforme versão, agente e configuração; confira seu ambiente com o responsável.",
+  "videoNote": "Vídeos com produção pausada nesta etapa. Estude os textos e portfólios e faça as atividades para concluir.",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Fundamentos e acesso responsável",
+      "badge": "Acesso responsável",
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Entenda o Datto RMM e seu papel",
+          "audience": "Clientes e novos funcionários",
+          "objective": "Distinguir monitoramento, gestão e suporte remoto, reconhecendo o limite de cada papel.",
+          "concepts": [
+            [
+              "Três atividades, um contexto",
+              "Monitorar é acompanhar sinais; gerenciar é planejar e executar ações autorizadas; prestar suporte remoto é ajudar a resolver uma necessidade à distância. O Datto RMM reúne essas rotinas. Uma informação na tela é um ponto de partida para investigar, e não uma ordem automática para alterar o computador."
+            ],
+            [
+              "Site não é página da internet",
+              "Neste curso, site significa o agrupamento de dispositivos de um cliente ou contexto operacional no RMM. Confira o cliente antes de abrir o equipamento. Nomes parecidos devem ser diferenciados por informações adicionais. O cadastro de um dispositivo não substitui a autorização para atendê-lo."
+            ],
+            [
+              "O curso não concede privilégios",
+              "Clientes aprendem a solicitar e acompanhar suporte; técnicos praticam conforme suas permissões; gestores acompanham escopo e resultados. A plataforma da academia é distinta do console Datto. Ter matrícula neste curso não cria conta, licença ou acesso ao ambiente de produção."
+            ]
+          ],
+          "steps": [
+            "Entre apenas no console oficial ou leia o caso no papel.",
+            "Identifique seu papel no atendimento.",
+            "Relacione cliente, site e dispositivo fictícios.",
+            "Separe uma consulta de uma ação que altera o ambiente.",
+            "Registre quem aprova a ação quando ela excede seu papel."
+          ],
+          "scenario": "Uma funcionária confunde o curso com uma liberação para acessar qualquer computador do cliente.",
+          "decision": {
+            "prompt": "O que a matrícula permite?",
+            "orientation": "Ela permite estudar. Acesso ao Datto e aos dispositivos depende de autorização separada, escopo e conta adequada."
+          },
+          "lab": "Desenhe o fluxo cliente solicita, técnico avalia e gestor autoriza quando necessário. Classifique seis ações entre consultar, monitorar e alterar, explicando o responsável por cada uma.",
+          "checks": [
+            "Diferenciei estudo e acesso operacional.",
+            "Conferi o cliente e o dispositivo.",
+            "Separei consulta de mudança."
+          ],
+          "questions": [
+            {
+              "question": "O que significa monitorar?",
+              "options": [
+                "Alterar tudo que estiver em alerta.",
+                "Acompanhar sinais para avaliar uma situação.",
+                "Abrir uma sessão em qualquer equipamento."
+              ],
+              "answer": 1,
+              "explanation": "Monitoramento fornece evidências para análise. A equipe precisa relacionar o sinal ao impacto e ao procedimento antes de executar uma intervenção."
+            },
+            {
+              "question": "O que é site no contexto do curso?",
+              "options": [
+                "A página inicial da academia.",
+                "Uma senha de suporte.",
+                "Um agrupamento operacional de dispositivos."
+              ],
+              "answer": 2,
+              "explanation": "O site organiza o contexto no RMM. Conferir esse agrupamento reduz o risco de consultar ou alterar um equipamento de outro cliente."
+            },
+            {
+              "question": "A matrícula libera o console Datto?",
+              "options": [
+                "Não; o acesso é concedido separadamente.",
+                "Sim, com privilégios globais.",
+                "Sim, usando a conta do instrutor."
+              ],
+              "answer": 0,
+              "explanation": "O curso é educacional. A organização mantém seu próprio processo de licenciamento, criação de contas e concessão de permissões no Datto."
+            },
+            {
+              "question": "Antes de uma ação remota, deve-se conferir:",
+              "options": [
+                "Somente o nome do técnico.",
+                "Cliente, dispositivo, finalidade e autorização.",
+                "Apenas a cor do alerta."
+              ],
+              "answer": 1,
+              "explanation": "A combinação de contexto, identificação e autorização torna a decisão verificável e evita confundir equipamentos com nomes semelhantes."
+            },
+            {
+              "question": "Qual é a função do cliente neste treinamento?",
+              "options": [
+                "Administrar todos os sites.",
+                "Compartilhar a conta do técnico.",
+                "Solicitar e acompanhar suporte pelo canal autorizado."
+              ],
+              "answer": 2,
+              "explanation": "O cliente pode compreender e acompanhar o atendimento sem receber direitos administrativos. As responsabilidades devem permanecer claras para todos."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/1INTRODUCTION/Infrastructure/Overview.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Setup/SecurityLevels.htm"
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Use contas individuais e permissões adequadas",
+          "audience": "Técnicos e gestores; visão conceitual para clientes",
+          "objective": "Avaliar acesso por função, visibilidade e necessidade, sem compartilhar credenciais.",
+          "concepts": [
+            [
+              "Identidade com responsabilidade",
+              "Use conta individual e os fatores de autenticação exigidos pela organização. Registre o chamado ou a finalidade do acesso. Quando uma opção não aparece, a primeira pergunta é se sua função precisa dela. Uma conta emprestada impede atribuir corretamente a ação a quem a realizou."
+            ],
+            [
+              "Permissão também tem alcance",
+              "Os níveis de segurança controlam ações e visibilidade no Datto RMM. Planeje quais sites e dispositivos uma função pode consultar ou gerenciar. Faça dois testes no laboratório: uma ação que deve ser permitida e outra que precisa ser negada."
+            ],
+            [
+              "Acesso temporário tem encerramento",
+              "Uma concessão para uma atividade deve ter responsável e revisão. Ao trocar de função, revise o escopo. Se houver suspeita de exposição, siga o processo interno de proteção da conta; não inclua senhas, códigos de autenticação ou chaves no chamado de treinamento."
+            ]
+          ],
+          "steps": [
+            "Identifique a função fictícia.",
+            "Liste somente as tarefas necessárias.",
+            "Associe os sites autorizados.",
+            "Teste uma permissão permitida e uma negada.",
+            "Documente aprovação, prazo e revisão."
+          ],
+          "scenario": "Um técnico novo pede a conta global do colega porque não consegue executar uma tarefa.",
+          "decision": {
+            "prompt": "Como destravar o trabalho?",
+            "orientation": "Solicite a revisão do acesso individual, justificando tarefa e escopo. Não use credenciais de outra pessoa."
+          },
+          "lab": "Monte uma matriz com cliente, técnico e gestor; marque consultar, conectar, executar e aprovar. Inclua um caso de acesso negado que seria correto manter.",
+          "checks": [
+            "Usei identidade individual.",
+            "Limitei ações e visibilidade.",
+            "Registrei revisão e aprovação."
+          ],
+          "questions": [
+            {
+              "question": "Faltou uma permissão necessária. Qual é o próximo passo?",
+              "options": [
+                "Usar a conta global do colega.",
+                "Tentar um endereço que contorne o menu.",
+                "Pedir revisão justificada do acesso individual."
+              ],
+              "answer": 2,
+              "explanation": "A necessidade deve ser avaliada e concedida à identidade correta. Compartilhar contas compromete a rastreabilidade e amplia o alcance sem controle."
+            },
+            {
+              "question": "Qual teste também é necessário?",
+              "options": [
+                "Verificar que uma ação fora do escopo é negada.",
+                "Só testar o que funciona.",
+                "Desligar a proteção da conta."
+              ],
+              "answer": 0,
+              "explanation": "Um teste positivo confirma funcionalidade; o negativo verifica o limite. Os dois ajudam a identificar permissões excessivas antes de usar o ambiente real."
+            },
+            {
+              "question": "O que deve orientar a concessão?",
+              "options": [
+                "A conveniência de ver todos os clientes.",
+                "Tarefa, função e sites necessários.",
+                "A antiguidade do usuário apenas."
+              ],
+              "answer": 1,
+              "explanation": "Permissões devem corresponder à necessidade de trabalho e ao contexto autorizado. Tempo de empresa não substitui a análise de responsabilidade."
+            },
+            {
+              "question": "Onde guardar um código de autenticação?",
+              "options": [
+                "No portfólio entregue ao professor.",
+                "Na descrição pública do chamado.",
+                "No mecanismo protegido definido pela organização."
+              ],
+              "answer": 2,
+              "explanation": "Os exercícios devem usar dados fictícios. Códigos e credenciais reais não pertencem ao material de treinamento nem a registros compartilhados de atendimento."
+            },
+            {
+              "question": "Ao mudar de função, recomenda-se:",
+              "options": [
+                "Revisar acessos e retirar os que deixaram de ser necessários.",
+                "Somar os novos aos antigos sem análise.",
+                "Emprestar a conta a quem assumir."
+              ],
+              "answer": 0,
+              "explanation": "A revisão mantém o acesso compatível com as responsabilidades atuais e evita acumular permissões que já não possuem finalidade de trabalho."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Setup/SecurityLevels.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/ActivityLog.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Dispositivos e agentes",
+      "badge": "Inventário confiável",
+      "lessons": [
+        {
+          "number": 3,
+          "title": "Localize o equipamento e confira o inventário",
+          "audience": "Técnicos; clientes para identificação do equipamento",
+          "objective": "Confirmar a identidade e a atualidade dos dados antes de iniciar o atendimento.",
+          "concepts": [
+            [
+              "Nome sozinho não identifica",
+              "Compare site, nome, sistema e outro identificador disponível. Dois clientes podem ter computadores chamados RECEPCAO. Confirme também o horário da última comunicação. Evite procurar apenas pelo primeiro resultado da lista."
+            ],
+            [
+              "Inventário é uma fotografia com data",
+              "Informações de hardware e software ajudam a compreender o equipamento. Elas precisam ser interpretadas com o momento da coleta. Um dado antigo pode continuar visível mesmo quando o computador está desligado ou foi substituído."
+            ],
+            [
+              "Consulta tem finalidade",
+              "Leia apenas o necessário para o chamado. Registre identificadores fictícios na atividade e explique qualquer dúvida antes de prosseguir. Diferenças de sistema e agente podem alterar as ferramentas disponíveis; a ausência de um botão não deve ser contornada sem análise."
+            ]
+          ],
+          "steps": [
+            "Localize o site de laboratório.",
+            "Compare pelo menos dois identificadores.",
+            "Confira o sistema e a última comunicação.",
+            "Relacione a informação ao chamado.",
+            "Registre divergências antes de agir."
+          ],
+          "scenario": "A busca retorna dois notebooks com o mesmo nome e um deles tem inventário antigo.",
+          "decision": {
+            "prompt": "Em qual equipamento iniciar a sessão?",
+            "orientation": "Primeiro confirme a identidade e a atualidade dos dados com o solicitante ou responsável. Não escolha apenas pela posição na busca."
+          },
+          "lab": "Crie duas fichas fictícias com o mesmo nome e clientes diferentes. Escreva três perguntas para selecionar o equipamento correto e uma justificativa para não agir no outro.",
+          "checks": [
+            "Comparei mais de um identificador.",
+            "Conferi a data da informação.",
+            "Registrei o escopo da consulta."
+          ],
+          "questions": [
+            {
+              "question": "Dois computadores têm o mesmo nome. Como escolher?",
+              "options": [
+                "Conferir site e identificador adicional.",
+                "Usar o primeiro da lista.",
+                "Escolher o que parece mais rápido."
+              ],
+              "answer": 0,
+              "explanation": "A identidade precisa ser confirmada pelo conjunto de dados e pelo contexto do atendimento. O nome isolado pode existir em vários clientes."
+            },
+            {
+              "question": "Uma coleta antiga representa:",
+              "options": [
+                "O estado garantido deste instante.",
+                "Uma informação que exige conferir sua atualidade.",
+                "Permissão para reinstalar o agente."
+              ],
+              "answer": 1,
+              "explanation": "A data da coleta indica quando o dado foi observado. Antes de concluir sobre o estado atual, confronte a informação com a comunicação e outras evidências."
+            },
+            {
+              "question": "O que registrar no exercício?",
+              "options": [
+                "A lista real de todos os clientes.",
+                "Credenciais do equipamento.",
+                "Identificadores e dados fictícios necessários ao caso."
+              ],
+              "answer": 2,
+              "explanation": "O objetivo é demonstrar o raciocínio de identificação. Dados fictícios permitem avaliar o procedimento sem expor informações operacionais ou pessoais."
+            },
+            {
+              "question": "A ausência de uma ferramenta exige:",
+              "options": [
+                "Analisar suporte, agente e permissões.",
+                "Procurar um desvio de acesso.",
+                "Desabilitar o monitoramento."
+              ],
+              "answer": 0,
+              "explanation": "Ferramentas disponíveis dependem do contexto técnico e de autorização. Entender a limitação evita tratar uma restrição legítima como falha a contornar."
+            },
+            {
+              "question": "Por que verificar o site?",
+              "options": [
+                "Para liberar privilégios globais.",
+                "Para confirmar o contexto do cliente atendido.",
+                "Para mudar a senha da academia."
+              ],
+              "answer": 1,
+              "explanation": "O site ajuda a separar os contextos operacionais. Conferi-lo junto com outros identificadores reduz o risco de atuar sobre o equipamento errado."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/DeviceSummary.htm",
+            "https://rmm.datto.com/help/en/Content/1INTRODUCTION/Infrastructure/Overview.htm"
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Planeje a instalação e o ciclo do agente",
+          "audience": "Técnicos autorizados; visão geral para clientes",
+          "objective": "Distinguir agentes Managed e OnDemand e planejar uma instalação autorizada.",
+          "concepts": [
+            [
+              "O agente conecta o dispositivo ao serviço",
+              "O agente é o componente instalado no equipamento que participa das rotinas do RMM. A instalação deve ocorrer com autorização, pacote oficial e site correto. Este curso não distribui instaladores nem fornece comandos para produção."
+            ],
+            [
+              "Managed e OnDemand têm propostas distintas",
+              "Managed atende gestão contínua; OnDemand atende suporte solicitado pelo usuário e tem limitações de recursos. O estado offline de um OnDemand não deve ser interpretado da mesma forma que o de um dispositivo continuamente gerenciado. Confira a documentação do sistema suportado antes de escolher."
+            ],
+            [
+              "Validar é parte da implantação",
+              "Após o ensaio, confira identificação, comunicação e finalidade. Uma troca de tipo de site pode alterar o comportamento de vários agentes; não a use como solução rápida para um único computador. Mudanças e retirada do agente precisam seguir o procedimento da organização."
+            ]
+          ],
+          "steps": [
+            "Descreva a necessidade de suporte.",
+            "Confirme autorização e sistema suportado.",
+            "Escolha o tipo de agente conforme a finalidade.",
+            "Confira o site antes de obter o pacote oficial.",
+            "Valide comunicação e registre o resultado no laboratório."
+          ],
+          "scenario": "Um colega quer mudar todo o site para OnDemand porque um usuário deseja acompanhar o suporte.",
+          "decision": {
+            "prompt": "A mudança deve ser aplicada imediatamente?",
+            "orientation": "Não. Avalie alcance, requisitos e opções com o responsável. Uma necessidade individual não justifica alterar todos os dispositivos sem planejamento."
+          },
+          "lab": "Preencha uma ficha de implantação com tipo de agente, sistema, site fictício, aprovação, validação e retorno. Compare um cliente de suporte eventual com um servidor gerenciado continuamente.",
+          "checks": [
+            "Escolhi o agente pela necessidade.",
+            "Conferi sistema e site.",
+            "Planejei validação e retorno."
+          ],
+          "questions": [
+            {
+              "question": "O que deve vir antes da instalação?",
+              "options": [
+                "Um link recebido de origem desconhecida.",
+                "Autorização, compatibilidade e site corretos.",
+                "A senha do colega."
+              ],
+              "answer": 1,
+              "explanation": "A implantação precisa corresponder ao contexto aprovado. Confirmar origem do pacote e destino reduz erros de associação e intervenções fora do escopo."
+            },
+            {
+              "question": "OnDemand equivale a gestão contínua?",
+              "options": [
+                "Sim, todos os recursos são idênticos.",
+                "Sim, basta renomear o computador.",
+                "Não; tem finalidade e limitações próprias."
+              ],
+              "answer": 2,
+              "explanation": "O tipo do agente influencia o modo de atendimento e os recursos disponíveis. A escolha deve considerar a necessidade e a documentação vigente do produto."
+            },
+            {
+              "question": "Trocar o tipo de um site requer:",
+              "options": [
+                "Analisar os dispositivos afetados e aprovar a mudança.",
+                "Somente a opinião de um usuário.",
+                "Nenhum teste ou registro."
+              ],
+              "answer": 0,
+              "explanation": "Uma configuração coletiva pode afetar vários equipamentos. O planejamento deve identificar alcance, consequências e forma de verificar o resultado."
+            },
+            {
+              "question": "Como obter o instalador?",
+              "options": [
+                "Em qualquer página com o nome Datto.",
+                "Pelo fluxo oficial e autorizado do console.",
+                "Por um anexo sem validação."
+              ],
+              "answer": 1,
+              "explanation": "Usar a origem oficial e conferir o contexto de implantação ajuda a evitar pacotes indevidos e instalação associada ao cliente errado."
+            },
+            {
+              "question": "Quando o trabalho de implantação termina?",
+              "options": [
+                "Assim que o download começa.",
+                "Quando o nome é digitado.",
+                "Após validar e registrar a comunicação esperada."
+              ],
+              "answer": 2,
+              "explanation": "Baixar ou instalar não comprova operação. A validação precisa mostrar que o equipamento está no contexto correto e atende à finalidade prevista."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/ManagedOnDemandAgent.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/AddADevice/Windows/InstallWindows.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Atendimento remoto",
+      "badge": "Sessão validada",
+      "lessons": [
+        {
+          "number": 5,
+          "title": "Prepare e conduza uma sessão Web Remote",
+          "audience": "Técnicos autorizados; clientes para acompanhar o suporte",
+          "objective": "Iniciar suporte remoto com identidade, contexto e autorização conferidos.",
+          "concepts": [
+            [
+              "A sessão começa antes da conexão",
+              "Confirme o chamado, a identidade do usuário e o dispositivo. Combine objetivo e limites da intervenção. Solicite que o usuário proteja informações não relacionadas ao atendimento. Explique as ações antes de executá-las e registre a autorização conforme o procedimento interno."
+            ],
+            [
+              "Web Remote tem requisitos",
+              "A conexão depende de dispositivo, agente, sistema, permissões e comunicação compatíveis. Confira a documentação atual para o ambiente. Não prometa que qualquer sistema pode ser controlado apenas porque o técnico consegue abrir o navegador."
+            ],
+            [
+              "Privacidade não é obstáculo",
+              "O comportamento de consentimento depende do Privacy Mode e das políticas configuradas. Respeite os controles e a autorização organizacional, inclusive em acesso não assistido. Se o pedido for negado, esclareça o atendimento pelo canal oficial, sem tentar contornar a decisão."
+            ]
+          ],
+          "steps": [
+            "Confirme chamado, cliente e dispositivo.",
+            "Explique objetivo e combine a intervenção.",
+            "Confira requisitos e permissões.",
+            "Solicite a sessão pelo recurso autorizado.",
+            "Valide o atendimento e encerre a conexão."
+          ],
+          "scenario": "O usuário nega a sessão porque não reconhece o nome do técnico.",
+          "decision": {
+            "prompt": "O que fazer antes de tentar novamente?",
+            "orientation": "Interrompa, confirme a identidade pelo canal oficial e explique o atendimento. Respeite a negativa e os controles de consentimento."
+          },
+          "lab": "Escreva um diálogo de seis falas: identificação, confirmação do chamado, objetivo, proteção da tela, autorização e encerramento. Inclua a resposta correta a uma recusa.",
+          "checks": [
+            "Conferi identidade e equipamento.",
+            "Respeitei consentimento e escopo.",
+            "Encerrei e documentei a sessão."
+          ],
+          "questions": [
+            {
+              "question": "O usuário não reconhece o técnico. Qual é a conduta?",
+              "options": [
+                "Insistir até ele aceitar.",
+                "Usar outra conta para conectar.",
+                "Parar e validar o atendimento pelo canal oficial."
+              ],
+              "answer": 2,
+              "explanation": "A dúvida sobre identidade precisa ser resolvida antes do acesso. Pressionar o usuário ou trocar de conta não substitui a validação do atendimento."
+            },
+            {
+              "question": "Privacy Mode deve ser:",
+              "options": [
+                "Respeitado conforme a configuração e o procedimento.",
+                "Contornado quando há pressa.",
+                "Desativado por qualquer técnico."
+              ],
+              "answer": 0,
+              "explanation": "Os controles de privacidade fazem parte do fluxo de autorização. Uma dificuldade operacional deve ser analisada pelo responsável sem contornar a escolha do usuário."
+            },
+            {
+              "question": "Abrir um navegador garante controlar qualquer computador?",
+              "options": [
+                "Sim, em qualquer sistema.",
+                "Não; existem requisitos no dispositivo de destino.",
+                "Sim, mesmo sem comunicação."
+              ],
+              "answer": 1,
+              "explanation": "O navegador do técnico é apenas parte da conexão. O destino também precisa atender aos requisitos técnicos e de autorização definidos pelo produto e pela organização."
+            },
+            {
+              "question": "Antes de compartilhar a tela, é adequado:",
+              "options": [
+                "Deixar todas as senhas abertas.",
+                "Enviar arquivos pessoais ao técnico.",
+                "Proteger conteúdo sem relação com o chamado."
+              ],
+              "answer": 2,
+              "explanation": "Reduzir a exposição da tela ajuda a limitar o atendimento à sua finalidade. O técnico deve solicitar apenas o que é necessário para resolver a demanda."
+            },
+            {
+              "question": "Ao terminar, o técnico deve:",
+              "options": [
+                "Validar o resultado, encerrar e registrar a sessão.",
+                "Deixar o acesso aberto por conveniência.",
+                "Registrar apenas que conseguiu conectar."
+              ],
+              "answer": 0,
+              "explanation": "A conclusão precisa evidenciar o que foi feito e o resultado confirmado. Encerrar a sessão evita manter acesso além do período necessário ao atendimento."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/WebRemote/WebRemote.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/DeviceSummary.htm"
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Resolva falhas de conexão sem improvisar",
+          "audience": "Técnicos; clientes para informar sintomas",
+          "objective": "Distinguir identidade, disponibilidade, permissões e comunicação em uma falha de acesso.",
+          "concepts": [
+            [
+              "Observe antes de repetir",
+              "Anote a mensagem, o horário e o estágio da tentativa. Confira se o dispositivo esperado está disponível e se a tela ou sessão pode ser acessada. Uma nova tentativa sem hipótese não explica por que a anterior falhou."
+            ],
+            [
+              "Teste uma causa por vez",
+              "Separe disponibilidade do equipamento, suporte do sistema, autorização e conectividade. Em macOS, permissões locais podem influenciar o acesso. Qualquer ajuste de rede deve seguir os requisitos oficiais e a equipe responsável; não desligue proteção como teste padrão."
+            ],
+            [
+              "Escalar com evidência economiza tempo",
+              "Entregue ao próximo nível contexto fictício, erro, testes realizados e resultados. Informe o que ainda não foi verificado e o impacto para o usuário. Não registre senhas ou informações desnecessárias em capturas e logs."
+            ]
+          ],
+          "steps": [
+            "Registre erro e horário.",
+            "Confira identidade e disponibilidade.",
+            "Verifique suporte e permissões.",
+            "Teste a hipótese autorizada e anote o resultado.",
+            "Escale com evidências se o limite de atuação for atingido."
+          ],
+          "scenario": "A conexão falha e alguém sugere desligar o firewall de todos os computadores.",
+          "decision": {
+            "prompt": "Qual alternativa mantém controle do diagnóstico?",
+            "orientation": "Investigue um dispositivo autorizado, confira a documentação e envolva a equipe de rede. Uma falha individual não autoriza mudar a proteção de todo o ambiente."
+          },
+          "lab": "Monte uma árvore de quatro verificações para uma sessão que não inicia. Para cada ramo, registre a evidência esperada e a equipe responsável por uma eventual correção.",
+          "checks": [
+            "Coletei o erro sem dados sensíveis.",
+            "Testei uma hipótese por vez.",
+            "Escalei dentro do meu limite."
+          ],
+          "questions": [
+            {
+              "question": "Qual é a primeira evidência útil?",
+              "options": [
+                "Mensagem, horário e contexto da falha.",
+                "A senha do usuário.",
+                "A lista completa de arquivos pessoais."
+              ],
+              "answer": 0,
+              "explanation": "O registro contextual permite reproduzir e investigar a ocorrência sem coletar informações que não contribuem para o diagnóstico da conexão."
+            },
+            {
+              "question": "Desligar o firewall de todo o cliente é:",
+              "options": [
+                "O primeiro teste obrigatório.",
+                "Uma alteração ampla que não se justifica por uma falha isolada.",
+                "Uma simples consulta sem impacto."
+              ],
+              "answer": 1,
+              "explanation": "Mudanças de proteção precisam de análise e autorização. O diagnóstico deve começar com escopo controlado e requisitos oficiais, evitando intervenções amplas por tentativa."
+            },
+            {
+              "question": "Após uma tentativa sem sucesso, deve-se:",
+              "options": [
+                "Repetir indefinidamente.",
+                "Trocar a conta pelo acesso global de um colega.",
+                "Definir uma hipótese e registrar o próximo teste."
+              ],
+              "answer": 2,
+              "explanation": "Testes precisam produzir informação. Uma hipótese e o resultado observado ajudam a eliminar causas e tornam a passagem para outro nível mais eficiente."
+            },
+            {
+              "question": "O que conferir no destino?",
+              "options": [
+                "Disponibilidade, suporte e permissões aplicáveis.",
+                "Somente a velocidade do mouse.",
+                "A senha do portal da academia."
+              ],
+              "answer": 0,
+              "explanation": "Uma sessão depende de condições no equipamento de destino. A combinação dessas verificações orienta a investigação sem presumir uma causa única."
+            },
+            {
+              "question": "Quando o limite de atuação foi atingido:",
+              "options": [
+                "Ocultar a falha no chamado.",
+                "Escalar com contexto, testes e resultados.",
+                "Tentar um acesso não autorizado."
+              ],
+              "answer": 1,
+              "explanation": "A passagem deve permitir continuidade segura do atendimento. Informar o que foi testado evita repetição e permite que a equipe responsável avance com evidências."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/WebRemote/WebRemote.htm",
+            "https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/DeviceSummary.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Monitoramento e triagem",
+      "badge": "Alerta compreendido",
+      "lessons": [
+        {
+          "number": 7,
+          "title": "Leia indicadores e escolha o próximo teste",
+          "audience": "Técnicos e gestores",
+          "objective": "Relacionar métricas, tempo e impacto sem concluir a causa a partir de um único número.",
+          "concepts": [
+            [
+              "Um indicador conta parte da história",
+              "CPU, memória e disco ajudam a observar o comportamento do equipamento. Compare duração, horário e carga esperada. Um pico durante uma tarefa prevista não tem o mesmo significado que uma tendência persistente com impacto no usuário."
+            ],
+            [
+              "Alerta e diagnóstico são etapas diferentes",
+              "O alerta sinaliza uma condição de monitoramento. Confirme a atualidade e o contexto antes de escolher a ação. Não use um valor isolado para decidir que o computador precisa de reinicialização ou substituição."
+            ],
+            [
+              "Primeiro preservar o serviço",
+              "Entenda quem está afetado e qual atividade está em risco. Prefira verificações que não alterem o equipamento. Uma ação corretiva precisa de autorização e de um resultado esperado que possa ser conferido depois."
+            ]
+          ],
+          "steps": [
+            "Identifique sinal e horário.",
+            "Compare duração e comportamento esperado.",
+            "Confirme impacto com o usuário ou responsável.",
+            "Escolha uma verificação de baixo impacto.",
+            "Registre hipótese e critério de validação."
+          ],
+          "scenario": "Um gráfico mostra CPU alta por um minuto durante uma tarefa planejada, sem reclamação.",
+          "decision": {
+            "prompt": "É suficiente para reiniciar o equipamento?",
+            "orientation": "Não. Compare tendência, atividade esperada e impacto. Registre a observação e investigue antes de propor uma intervenção."
+          },
+          "lab": "Compare dois gráficos fictícios: pico breve durante tarefa prevista e uso persistente com lentidão. Escreva uma hipótese, um teste e uma consequência de reiniciar sem combinar.",
+          "checks": [
+            "Considerei tempo e contexto.",
+            "Diferenciei sinal e causa.",
+            "Defini validação da hipótese."
+          ],
+          "questions": [
+            {
+              "question": "Um pico breve prova defeito?",
+              "options": [
+                "Sim, sempre exige troca de equipamento.",
+                "Não; precisa de duração, contexto e impacto.",
+                "Sim, deve-se reiniciar todos os dispositivos."
+              ],
+              "answer": 1,
+              "explanation": "Uma amostra isolada pode refletir uma atividade esperada. A análise deve considerar tendência e consequência para o serviço antes de propor uma correção."
+            },
+            {
+              "question": "O alerta representa:",
+              "options": [
+                "Um diagnóstico completo da causa.",
+                "Uma autorização automática para mudar o sistema.",
+                "Uma condição detectada que precisa ser avaliada."
+              ],
+              "answer": 2,
+              "explanation": "O monitor detecta uma condição configurada. O técnico ainda precisa confirmar o contexto e selecionar um teste que ajude a compreender a ocorrência."
+            },
+            {
+              "question": "Qual teste priorizar no início?",
+              "options": [
+                "Uma verificação autorizada de baixo impacto.",
+                "Uma reinicialização sem aviso.",
+                "A remoção de software sem análise."
+              ],
+              "answer": 0,
+              "explanation": "Começar com observação e consultas preserva o serviço e pode fornecer evidências antes de executar ações que interrompem o trabalho do usuário."
+            },
+            {
+              "question": "Qual dado complementa a métrica?",
+              "options": [
+                "A cor favorita do usuário.",
+                "Horário, duração e impacto no serviço.",
+                "A senha da conta administrativa."
+              ],
+              "answer": 1,
+              "explanation": "O indicador ganha significado quando relacionado ao momento e à atividade realizada. Esses dados ajudam a diferenciar variação normal de uma situação persistente."
+            },
+            {
+              "question": "Uma hipótese útil precisa de:",
+              "options": [
+                "Certeza antes de qualquer observação.",
+                "Uma ação ampla para parecer rápida.",
+                "Teste e resultado esperado verificável."
+              ],
+              "answer": 2,
+              "explanation": "Descrever como confirmar ou rejeitar a hipótese torna o diagnóstico objetivo e permite que outra pessoa continue a investigação com o mesmo contexto."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/DeviceSummary.htm",
+            "https://rmm.datto.com/help/en/Content/2SETUP/BestPractices/Best_Practices_Monitoring_Policies.htm"
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Trate alertas com prioridade e evidências",
+          "audience": "Técnicos e gestores",
+          "objective": "Organizar uma triagem que preserve contexto, responsabilidade e confirmação da recuperação.",
+          "concepts": [
+            [
+              "Prioridade acompanha o impacto",
+              "Considere serviço afetado, quantidade de usuários, duração e risco de agravamento. Vários alertas podem ter uma origem comum; um único alerta pode afetar um serviço essencial. Quantidade e cor não substituem avaliação."
+            ],
+            [
+              "Registro para continuidade",
+              "Identifique responsável, chamado associado quando houver e próximo passo. Separe observação, hipótese e ação autorizada. Se o alerta vier de manutenção planejada, confira a janela e a política antes de tratá-lo como incidente novo."
+            ],
+            [
+              "Fechar não comprova recuperação",
+              "Confirme o estado atual e a estabilidade esperada. Não limpe alertas apenas para reduzir o painel. Se a condição persistir, registre a pendência e escale conforme o procedimento. O histórico deve explicar a conclusão da equipe."
+            ]
+          ],
+          "steps": [
+            "Confirme cliente e dispositivo.",
+            "Avalie impacto e tempo.",
+            "Consulte eventos e manutenção relacionada.",
+            "Atribua responsável e próximo passo.",
+            "Verifique recuperação antes de encerrar."
+          ],
+          "scenario": "Há dez alertas de teste e um alerta de disco em um servidor com serviço crítico.",
+          "decision": {
+            "prompt": "Como ordenar a triagem?",
+            "orientation": "Avalie impacto e contexto. O servidor pode exigir atenção primeiro, mesmo com apenas um alerta; confirme a situação antes de agir."
+          },
+          "lab": "Crie uma fila de três alertas fictícios e justifique a ordem. Para o primeiro, escreva o resumo para o próximo nível e o critério necessário para concluir o atendimento.",
+          "checks": [
+            "Priorizei pelo impacto.",
+            "Registrei responsável e próximo passo.",
+            "Conferi recuperação antes de fechar."
+          ],
+          "questions": [
+            {
+              "question": "O que orienta a prioridade?",
+              "options": [
+                "Somente a quantidade de alertas.",
+                "A ordem alfabética dos computadores.",
+                "Impacto, urgência e contexto do serviço."
+              ],
+              "answer": 2,
+              "explanation": "A prioridade deve refletir a consequência para a operação. Um volume maior pode ter baixo impacto, enquanto uma única ocorrência pode comprometer um serviço essencial."
+            },
+            {
+              "question": "Antes de encerrar um alerta, deve-se:",
+              "options": [
+                "Confirmar recuperação e registrar a evidência.",
+                "Apenas reduzir o número no painel.",
+                "Apagar o chamado relacionado."
+              ],
+              "answer": 0,
+              "explanation": "O encerramento precisa corresponder a uma condição verificada. Limpar o painel sem checar o serviço pode ocultar um problema que ainda exige atendimento."
+            },
+            {
+              "question": "Vários alertas no mesmo horário podem:",
+              "options": [
+                "Ser necessariamente incidentes independentes.",
+                "Compartilhar uma causa que precisa ser investigada.",
+                "Dispensar qualquer análise."
+              ],
+              "answer": 1,
+              "explanation": "Relacionar horário e contexto pode revelar um evento comum. Essa é uma hipótese a verificar, não uma conclusão automática apenas pela coincidência de mensagens."
+            },
+            {
+              "question": "Na passagem para outro nível, inclua:",
+              "options": [
+                "Apenas a palavra urgente.",
+                "Senhas para agilizar.",
+                "Impacto, testes, resultado e próximo passo."
+              ],
+              "answer": 2,
+              "explanation": "Uma passagem contextual reduz repetição e ajuda a equipe a decidir a próxima verificação. Credenciais não devem ser incluídas no histórico do atendimento."
+            },
+            {
+              "question": "Um alerta durante manutenção exige:",
+              "options": [
+                "Conferir janela, escopo e condição atual.",
+                "Ignorar qualquer ocorrência até o dia seguinte.",
+                "Reiniciar tudo sem consultar."
+              ],
+              "answer": 0,
+              "explanation": "A manutenção altera o contexto, mas não elimina a necessidade de avaliar situações relevantes. Confira o que foi planejado e se o comportamento observado corresponde ao esperado."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/2SETUP/BestPractices/Best_Practices_Monitoring_Policies.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Policies/Policies.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/ActivityLog.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Políticas e manutenção",
+      "badge": "Escopo controlado",
+      "lessons": [
+        {
+          "number": 9,
+          "title": "Planeje políticas e confira os alvos",
+          "audience": "Técnicos e gestores autorizados",
+          "objective": "Definir alcance e teste piloto antes de aplicar uma política a vários dispositivos.",
+          "concepts": [
+            [
+              "Uma regra pode alcançar muitos equipamentos",
+              "Políticas organizam configurações e rotinas. Antes de aplicar, descreva finalidade, dispositivos incluídos e exclusões. Confira se o escopo é global ou de um site e como ele se relaciona às políticas já existentes."
+            ],
+            [
+              "Filtro é critério, não lista permanente",
+              "Uma seleção baseada em critérios pode mudar quando os dados dos dispositivos mudam. Confira os alvos no momento da aplicação. Um nome como teste não garante que apenas dispositivos de laboratório sejam selecionados."
+            ],
+            [
+              "Piloto antes da expansão",
+              "Escolha um grupo pequeno autorizado, um resultado esperado e um plano de retorno. Registre aprovação e responsável. Amplie somente depois de confirmar o comportamento; uma configuração de referência ainda precisa ser adaptada ao ambiente."
+            ]
+          ],
+          "steps": [
+            "Escreva objetivo e responsável.",
+            "Liste critérios, inclusões e exclusões.",
+            "Revise os alvos efetivos.",
+            "Teste em grupo piloto autorizado.",
+            "Valide e aprove antes de ampliar."
+          ],
+          "scenario": "Um filtro chamado Laboratório passou a incluir um servidor após uma alteração no inventário.",
+          "decision": {
+            "prompt": "É seguro aplicar só pelo nome do filtro?",
+            "orientation": "Não. Confira os critérios e a lista atual de alvos. Corrija o escopo com aprovação antes de executar."
+          },
+          "lab": "Desenhe uma política fictícia com objetivo, critérios, exclusões, três alvos de piloto e retorno. Explique como uma mudança de inventário poderia alterar a seleção.",
+          "checks": [
+            "Revisei critérios e alvos.",
+            "Considerei políticas existentes.",
+            "Planejei piloto e retorno."
+          ],
+          "questions": [
+            {
+              "question": "O nome de um filtro garante o escopo?",
+              "options": [
+                "Não; confira critérios e alvos atuais.",
+                "Sim, se contiver a palavra teste.",
+                "Sim, se foi criado por um colega antigo."
+              ],
+              "answer": 0,
+              "explanation": "A seleção efetiva depende dos critérios e dos dados do ambiente. O nome é uma descrição e não substitui a conferência antes de aplicar uma ação coletiva."
+            },
+            {
+              "question": "Antes de uma aplicação global, deve-se:",
+              "options": [
+                "Aplicar diretamente em todos.",
+                "Executar um piloto autorizado e validar o resultado.",
+                "Retirar as exclusões por conveniência."
+              ],
+              "answer": 1,
+              "explanation": "O piloto permite observar efeitos em um escopo reduzido. O resultado e as condições de retorno precisam ser conhecidos antes de ampliar a mudança."
+            },
+            {
+              "question": "Uma política de referência pode exigir:",
+              "options": [
+                "Aplicação sem revisão.",
+                "Compartilhamento de credenciais.",
+                "Adaptação ao contexto e teste."
+              ],
+              "answer": 2,
+              "explanation": "Uma recomendação geral não conhece todas as particularidades do ambiente. A equipe deve verificar finalidade, compatibilidade e consequências da configuração."
+            },
+            {
+              "question": "O que documentar no planejamento?",
+              "options": [
+                "Objetivo, alvos, exclusões, aprovação e retorno.",
+                "Somente o título da política.",
+                "A senha de um administrador."
+              ],
+              "answer": 0,
+              "explanation": "Esses elementos permitem revisar o alcance e verificar se a execução corresponde ao que foi autorizado, além de preparar a equipe para um resultado inesperado."
+            },
+            {
+              "question": "Se o filtro passou a incluir um servidor indevido:",
+              "options": [
+                "Executar porque já estava planejado.",
+                "Suspender a execução e revisar o escopo.",
+                "Ignorar o servidor adicional."
+              ],
+              "answer": 1,
+              "explanation": "A descoberta altera as condições da ação. O escopo precisa ser corrigido e conferido antes de executar, evitando atingir um recurso fora do piloto aprovado."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Policies/Policies.htm",
+            "https://rmm.datto.com/help/en/Content/2SETUP/BestPractices/Best_Practices_Monitoring_Policies.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Setup/SecurityLevels.htm"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Organize a manutenção sem ocultar riscos",
+          "audience": "Técnicos e gestores",
+          "objective": "Preparar janela, comunicação e validação após a manutenção.",
+          "concepts": [
+            [
+              "Janela é um acordo operacional",
+              "Defina início, fim, fuso, dispositivos, responsáveis e contato de escalonamento. Avise os envolvidos e identifique o serviço que pode ser interrompido. A janela no RMM não substitui a autorização da empresa."
+            ],
+            [
+              "Manutenção não significa parar todas as ações",
+              "A política de manutenção modifica o tratamento dos alertas; componentes de resposta podem continuar sendo executados. Revise o comportamento documentado antes da janela. Não suponha que colocar um dispositivo em manutenção bloqueia jobs ou toda automação."
+            ],
+            [
+              "A saída precisa ser conferida",
+              "Ao terminar, valide serviço, estado de monitoramento e pendências. Um problema persistente pode voltar a gerar atendimento após a janela. Registre o que foi alterado, o resultado e quem deve acompanhar qualquer ocorrência restante."
+            ]
+          ],
+          "steps": [
+            "Defina janela, fuso e alvos.",
+            "Confirme aprovação e comunicação.",
+            "Revise automações e comportamento dos alertas.",
+            "Execute apenas o trabalho autorizado.",
+            "Valide serviço e monitoramento ao encerrar."
+          ],
+          "scenario": "Um técnico coloca o servidor em manutenção e acredita que nenhum componente executará ações.",
+          "decision": {
+            "prompt": "Essa suposição é suficiente?",
+            "orientation": "Não. Revise as políticas e os componentes de resposta; manutenção não deve ser tratada como bloqueio geral de execução."
+          },
+          "lab": "Monte um aviso de manutenção e uma lista de validação de saída. Inclua uma automação que exige conferência específica e um responsável por uma pendência após a janela.",
+          "checks": [
+            "Combinei janela e comunicação.",
+            "Revisei automações durante a manutenção.",
+            "Conferi a retomada e pendências."
+          ],
+          "questions": [
+            {
+              "question": "A janela do RMM substitui aprovação?",
+              "options": [
+                "Sim, automaticamente.",
+                "Não; a autorização organizacional continua necessária.",
+                "Sim, quando fora do expediente."
+              ],
+              "answer": 1,
+              "explanation": "A configuração técnica da janela não representa por si só um acordo com o cliente. Escopo, impacto e responsáveis precisam estar aprovados pelo processo interno."
+            },
+            {
+              "question": "Modo de manutenção bloqueia toda automação?",
+              "options": [
+                "Sim, qualquer ação é impedida.",
+                "Sim, até ações fora do RMM.",
+                "Não; o comportamento precisa ser conferido."
+              ],
+              "answer": 2,
+              "explanation": "A manutenção altera o tratamento de monitoramento, mas não deve ser interpretada como um bloqueio universal. A equipe precisa revisar os componentes e jobs relevantes."
+            },
+            {
+              "question": "Qual dado evita confusão de horário?",
+              "options": [
+                "Fuso e início e fim da janela.",
+                "Somente o nome do cliente.",
+                "A cor do painel."
+              ],
+              "answer": 0,
+              "explanation": "A janela deve ser compreendida por todos os envolvidos. Identificar o fuso e os limites reduz o risco de executar uma mudança em um horário diferente do combinado."
+            },
+            {
+              "question": "Depois da manutenção, confirme:",
+              "options": [
+                "Apenas que a janela terminou no relógio.",
+                "Serviço, monitoramento e pendências.",
+                "Só o nome do técnico."
+              ],
+              "answer": 1,
+              "explanation": "A passagem do tempo não comprova recuperação. É necessário verificar a operação e o acompanhamento das condições que ainda exigem atenção."
+            },
+            {
+              "question": "Uma pendência persistente deve ser:",
+              "options": [
+                "Ocultada para concluir a janela.",
+                "Transferida sem contexto.",
+                "Documentada e atribuída a um responsável."
+              ],
+              "answer": 2,
+              "explanation": "A responsabilidade precisa continuar clara após a intervenção. Registrar evidências e próximo passo evita que uma condição importante deixe de ser acompanhada."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Policies/Policies.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/ActivityLog.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Atualizações e conformidade",
+      "badge": "Atualização planejada",
+      "lessons": [
+        {
+          "number": 11,
+          "title": "Leia o estado de patches e planeje a janela",
+          "audience": "Técnicos e gestores autorizados",
+          "objective": "Interpretar auditoria, aprovação e estado de atualização sem confundir ausência de dados com conformidade.",
+          "concepts": [
+            [
+              "Auditar e instalar são etapas diferentes",
+              "Os dados de auditoria orientam a gestão de patches. Identifique quando foram coletados e se existe política atribuída. Uma política somente de auditoria não equivale a uma execução de atualização."
+            ],
+            [
+              "Situação precisa de interpretação",
+              "Ausência de dados, erro de instalação, atualização pendente e reinício necessário representam situações distintas. Não apresente um equipamento sem auditoria como atualizado. O recurso de Patch Management possui requisitos de sistema e agente que devem ser conferidos na documentação."
+            ],
+            [
+              "Planejamento com impacto conhecido",
+              "Defina aprovação, piloto, janela e comunicação. Inclua o tratamento de reinício e um critério de validação do serviço. A carga curricular do curso é estimativa de estudo; ela não representa uma janela recomendada de atualização para todos os clientes."
+            ]
+          ],
+          "steps": [
+            "Confira coleta e política.",
+            "Diferencie ausência de dados e pendências.",
+            "Selecione piloto compatível.",
+            "Aprove janela e reinício.",
+            "Defina como confirmar atualização e serviço."
+          ],
+          "scenario": "O relatório mostra No Data e o gestor pede para marcar o computador como atualizado.",
+          "decision": {
+            "prompt": "Qual conclusão é sustentada?",
+            "orientation": "A conformidade ainda não foi demonstrada. Investigue a falta de auditoria antes de informar o estado de atualização."
+          },
+          "lab": "Classifique quatro equipamentos fictícios: sem dados, somente auditoria, erro e reinício necessário. Para cada um, proponha uma próxima verificação e um responsável.",
+          "checks": [
+            "Conferi a data da auditoria.",
+            "Distingui aprovação e instalação.",
+            "Planejei o reinício e a validação."
+          ],
+          "questions": [
+            {
+              "question": "No Data significa:",
+              "options": [
+                "Equipamento totalmente atualizado.",
+                "Reinício dispensado.",
+                "Ausência de dados suficientes para confirmar o estado."
+              ],
+              "answer": 2,
+              "explanation": "Sem auditoria válida não há evidência para afirmar conformidade. A próxima etapa é investigar a coleta e o contexto antes de emitir uma conclusão."
+            },
+            {
+              "question": "Política somente de auditoria comprova instalação?",
+              "options": [
+                "Não; consulta e execução são etapas distintas.",
+                "Sim, qualquer auditoria instala tudo.",
+                "Sim, se o painel estiver verde."
+              ],
+              "answer": 0,
+              "explanation": "O estado da política deve ser interpretado conforme sua finalidade. Uma coleta de informações não representa a aplicação das atualizações encontradas."
+            },
+            {
+              "question": "Antes de distribuir patches, inclua:",
+              "options": [
+                "Execução geral sem aviso.",
+                "Piloto, aprovação, janela e tratamento de reinício.",
+                "Apenas o download do arquivo."
+              ],
+              "answer": 1,
+              "explanation": "O planejamento considera compatibilidade e efeito sobre o serviço. A validação em escopo reduzido e a comunicação ajudam a controlar a expansão da mudança."
+            },
+            {
+              "question": "Um reinício necessário exige:",
+              "options": [
+                "Reiniciar imediatamente sem combinar.",
+                "Ignorar a pendência para sempre.",
+                "Planejar a conclusão e conferir o serviço."
+              ],
+              "answer": 2,
+              "explanation": "O reinício pode interromper a operação e precisa respeitar o procedimento. A equipe deve combinar a ação e depois verificar o resultado esperado."
+            },
+            {
+              "question": "Os mesmos recursos de patch funcionam em todo sistema?",
+              "options": [
+                "Não; é preciso conferir os requisitos atuais.",
+                "Sim, sem qualquer diferença.",
+                "Sim, basta ter navegador."
+              ],
+              "answer": 0,
+              "explanation": "A disponibilidade varia conforme sistema, agente e recurso. O curso ensina o processo e exige consultar a documentação aplicável antes de uma execução real."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Management/PatchManagement.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Devices/ManagedOnDemandAgent.htm"
+          ]
+        },
+        {
+          "number": 12,
+          "title": "Valide a atualização e trate exceções",
+          "audience": "Técnicos e gestores",
+          "objective": "Registrar falhas, exceções e retorno sem declarar sucesso apenas pelo término de um job.",
+          "concepts": [
+            [
+              "Resultado técnico e serviço precisam concordar",
+              "O término de uma execução não comprova que a aplicação voltou a funcionar. Compare o estado de patches, pendências e teste funcional. Registre o horário e a evidência que sustenta a conclusão."
+            ],
+            [
+              "Exceção precisa de dono e prazo",
+              "Uma incompatibilidade pode exigir adiar uma atualização. Documente motivo, risco, aprovação, medida temporária e data de revisão. Evite exclusões permanentes por conveniência ou falta de acompanhamento."
+            ],
+            [
+              "Falha orienta a próxima investigação",
+              "Preserve mensagens e contexto, sem repetir ações coletivas por impulso. Use o plano de retorno aprovado quando necessário e envolva o responsável pelo serviço. Não prometa que toda atualização terá reversão automática pela ferramenta."
+            ]
+          ],
+          "steps": [
+            "Confira o resultado por dispositivo.",
+            "Revise pendências e necessidade de reinício.",
+            "Teste o serviço previsto.",
+            "Documente falhas ou exceções com prazo.",
+            "Comunique conclusão ou retorno autorizado."
+          ],
+          "scenario": "O job terminou, mas o sistema usado pelo cliente não abre.",
+          "decision": {
+            "prompt": "A mudança pode ser concluída como sucesso?",
+            "orientation": "Não. Registre o impacto, siga o plano aprovado e envolva o responsável. A validação deve incluir o serviço, não apenas o estado do job."
+          },
+          "lab": "Preencha uma ficha com execução, teste funcional, falha, decisão e responsável. Acrescente uma exceção temporária com justificativa, aprovação e data de revisão.",
+          "checks": [
+            "Conferi execução e serviço.",
+            "Documentei exceções com prazo.",
+            "Usei retorno conforme aprovação."
+          ],
+          "questions": [
+            {
+              "question": "Job concluído garante serviço funcionando?",
+              "options": [
+                "Não; é necessário teste funcional.",
+                "Sim, sempre.",
+                "Sim, se não houver reclamação imediata."
+              ],
+              "answer": 0,
+              "explanation": "A execução e o funcionamento do serviço são evidências diferentes. A validação precisa confirmar o resultado que motivou a mudança."
+            },
+            {
+              "question": "Uma exceção adequada contém:",
+              "options": [
+                "Apenas a palavra ignorar.",
+                "Motivo, responsável, aprovação e revisão.",
+                "Uma exclusão sem prazo."
+              ],
+              "answer": 1,
+              "explanation": "O registro permite acompanhar o risco e reavaliar a necessidade. Sem responsável e prazo, uma condição temporária pode permanecer indefinidamente."
+            },
+            {
+              "question": "Se a atualização prejudicou o serviço:",
+              "options": [
+                "Executar novamente em todos.",
+                "Ocultar a falha no relatório.",
+                "Aplicar o procedimento aprovado e envolver o responsável."
+              ],
+              "answer": 2,
+              "explanation": "Uma falha muda o contexto da intervenção. A equipe precisa preservar evidências e seguir o plano de resposta ou retorno autorizado, evitando ampliar o impacto."
+            },
+            {
+              "question": "A ferramenta garante reversão automática de qualquer patch?",
+              "options": [
+                "Não; o retorno precisa ser planejado.",
+                "Sim, para qualquer sistema e aplicação.",
+                "Sim, sem testes prévios."
+              ],
+              "answer": 0,
+              "explanation": "A possibilidade de retorno depende da alteração e do ambiente. O planejamento deve definir opções reais e verificáveis antes da execução."
+            },
+            {
+              "question": "Como demonstrar a conclusão?",
+              "options": [
+                "Só pelo horário de término.",
+                "Com estado verificado, teste e registro do resultado.",
+                "Somente pela mensagem enviada ao grupo."
+              ],
+              "answer": 1,
+              "explanation": "A evidência precisa permitir que outra pessoa confira o que foi feito e por que foi considerado concluído, incluindo as pendências ainda existentes."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Management/PatchManagement.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/ActivityLog.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Automação com controle",
+      "badge": "Automação revisada",
+      "lessons": [
+        {
+          "number": 13,
+          "title": "Avalie componentes antes de executar",
+          "audience": "Técnicos autorizados; visão conceitual para gestores",
+          "objective": "Revisar finalidade, origem e impacto de um componente sem executar scripts desconhecidos.",
+          "concepts": [
+            [
+              "Componente é uma ação com efeito",
+              "Um componente pode conter script ou programa utilizado na automação. Leia finalidade, requisitos, parâmetros e efeitos esperados antes de selecionar. A presença na biblioteca não dispensa análise de adequação ao cliente."
+            ],
+            [
+              "Contexto de execução importa",
+              "Uma ação pode ter privilégios e alcance diferentes do usuário que vê o console. Não coloque credenciais em parâmetros visíveis, saídas ou documentação. Solicite revisão quando o efeito ou a identidade de execução não estiverem claros."
+            ],
+            [
+              "Laboratório antes do cliente",
+              "Use somente componentes autorizados e um piloto controlado. O exercício deste curso é uma revisão no papel, sem fornecer scripts executáveis. Defina entrada fictícia, resultado esperado e evidência de validação antes de qualquer teste operacional."
+            ]
+          ],
+          "steps": [
+            "Leia finalidade e origem.",
+            "Confira requisitos e parâmetros.",
+            "Identifique identidade e alcance da execução.",
+            "Revise autorização e retorno.",
+            "Teste somente no piloto aprovado e registre o resultado."
+          ],
+          "scenario": "Um componente promete corrigir tudo, mas ninguém leu seus parâmetros ou efeitos.",
+          "decision": {
+            "prompt": "É adequado distribuí-lo aos clientes?",
+            "orientation": "Não. Revise o componente, confirme a origem e teste em laboratório com aprovação. Conveniência não substitui entendimento."
+          },
+          "lab": "Crie uma ficha de revisão de componente fictício com finalidade, origem, parâmetros sem segredos, impacto, contexto de execução e critério de sucesso. Não escreva comandos.",
+          "checks": [
+            "Entendi a finalidade e os efeitos.",
+            "Protegi parâmetros e saídas.",
+            "Planejei revisão e piloto."
+          ],
+          "questions": [
+            {
+              "question": "Estar na biblioteca dispensa revisão?",
+              "options": [
+                "Sim, qualquer componente é sempre seguro.",
+                "Não; a adequação ao ambiente precisa ser avaliada.",
+                "Sim, se o nome parece conhecido."
+              ],
+              "answer": 1,
+              "explanation": "A biblioteca facilita o uso, mas não conhece todas as particularidades do cliente. Finalidade, parâmetros e impacto continuam exigindo análise antes da execução."
+            },
+            {
+              "question": "O que evitar em parâmetros e saídas?",
+              "options": [
+                "Dados fictícios de laboratório.",
+                "O identificador do teste autorizado.",
+                "Senhas e outros segredos expostos."
+              ],
+              "answer": 2,
+              "explanation": "Parâmetros e resultados podem ser vistos por outras pessoas e registrados. Use os mecanismos protegidos definidos pela organização para tratar informações sensíveis."
+            },
+            {
+              "question": "Uma revisão deve identificar:",
+              "options": [
+                "Efeito, requisitos e contexto de execução.",
+                "Somente a cor do ícone.",
+                "Apenas quem recomendou."
+              ],
+              "answer": 0,
+              "explanation": "Conhecer o que a ação faz e com qual alcance permite avaliar riscos e escolher um teste adequado, em vez de executar apenas por indicação informal."
+            },
+            {
+              "question": "Onde realizar o primeiro teste autorizado?",
+              "options": [
+                "Em todos os clientes ao mesmo tempo.",
+                "Em laboratório ou grupo piloto controlado.",
+                "No servidor mais importante sem aviso."
+              ],
+              "answer": 1,
+              "explanation": "O teste reduzido permite observar o comportamento e corrigir o planejamento antes de qualquer expansão que possa afetar vários serviços."
+            },
+            {
+              "question": "O portfólio pede executar scripts em produção?",
+              "options": [
+                "Sim, para obter a nota.",
+                "Sim, usando a conta do instrutor.",
+                "Não; a atividade é de revisão com dados fictícios."
+              ],
+              "answer": 2,
+              "explanation": "O objetivo é demonstrar compreensão e planejamento. O curso não concede autorização operacional nem exige usar dispositivos reais para concluir as atividades."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Automation/Components/CreateAComponent.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Automation/Components/COMPONENTLIBRARY.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Setup/SecurityLevels.htm"
+          ]
+        },
+        {
+          "number": 14,
+          "title": "Escolha jobs imediatos ou agendados",
+          "audience": "Técnicos e gestores autorizados",
+          "objective": "Planejar execução, alvos, horário e análise dos resultados de uma automação.",
+          "concepts": [
+            [
+              "Imediato não significa sem consequência",
+              "Quick jobs iniciam a distribuição de componentes sem montar um agendamento completo. Na documentação consultada, executam como LocalSystem e não possuem expiração; destinos indisponíveis podem manter trabalho pendente. Não use uma execução imediata para evitar uma janela exigida."
+            ],
+            [
+              "Agendamento exige contexto",
+              "Confira horário, fuso, alvos, condições e identidade de execução. Nem todo job tem o mesmo comportamento. Verifique a configuração e a documentação específica antes de concluir que uma atividade expirou ou que não será executada mais tarde."
+            ],
+            [
+              "Resultado é por dispositivo",
+              "Compare sucessos, falhas e pendências. Não repita a distribuição para todos se somente um equipamento falhou. Investigue esse destino e registre a decisão de reexecução com escopo mínimo e autorização."
+            ]
+          ],
+          "steps": [
+            "Escolha finalidade e componente aprovado.",
+            "Confira os alvos atuais.",
+            "Revise modalidade, horário e identidade.",
+            "Planeje o tratamento de pendentes e falhas.",
+            "Valide resultados por dispositivo."
+          ],
+          "scenario": "Um quick job foi enviado a um notebook offline e alguém acredita que ele deixou de existir.",
+          "decision": {
+            "prompt": "Qual verificação é necessária?",
+            "orientation": "Consulte o estado do job e trate a pendência conforme a documentação e o procedimento. Não suponha expiração automática de quick jobs."
+          },
+          "lab": "Planeje um job fictício para três dispositivos: um disponível, um offline e um com falha anterior. Registre modalidade, horário, resultado esperado e tratamento individual.",
+          "checks": [
+            "Conferi alvos e modalidade.",
+            "Considerei execução pendente.",
+            "Analisei o resultado individual."
+          ],
+          "questions": [
+            {
+              "question": "Notebook offline recebeu quick job. Pode-se presumir expiração?",
+              "options": [
+                "Sim, ele some imediatamente.",
+                "Sim, quando o navegador fecha.",
+                "Não; é necessário verificar e tratar a pendência."
+              ],
+              "answer": 2,
+              "explanation": "A modalidade possui comportamento próprio para destinos indisponíveis. Consultar o estado evita que uma ação permaneça pendente e seja executada fora da expectativa da equipe."
+            },
+            {
+              "question": "Quick jobs usam qual contexto na documentação consultada?",
+              "options": [
+                "LocalSystem.",
+                "Sempre a conta sem privilégios do usuário.",
+                "A conta do aluno na academia."
+              ],
+              "answer": 0,
+              "explanation": "O contexto de execução influencia o alcance da ação. Ele precisa ser considerado na revisão de componentes, parâmetros e efeitos antes de distribuir o trabalho."
+            },
+            {
+              "question": "Falhou um entre vários dispositivos. Qual é a abordagem?",
+              "options": [
+                "Reexecutar em todos sem análise.",
+                "Investigar o destino afetado antes de repetir.",
+                "Declarar sucesso geral."
+              ],
+              "answer": 1,
+              "explanation": "A análise individual evita repetir ações desnecessárias nos destinos que já concluíram. A reexecução deve ter justificativa e escopo revisado."
+            },
+            {
+              "question": "Uma execução imediata elimina a necessidade de aprovação?",
+              "options": [
+                "Sim, por ser rápida.",
+                "Sim, se houver urgência informal.",
+                "Não; a autorização continua necessária."
+              ],
+              "answer": 2,
+              "explanation": "A modalidade altera o planejamento técnico, mas não substitui as regras da organização sobre impacto, janela e autorização para modificar o ambiente."
+            },
+            {
+              "question": "O plano de execução deve incluir:",
+              "options": [
+                "Alvos, horário, contexto e tratamento dos resultados.",
+                "Somente o nome do componente.",
+                "Uma conta compartilhada para agilizar."
+              ],
+              "answer": 0,
+              "explanation": "Esses dados tornam a execução revisável e permitem compreender os estados de cada destino, incluindo falhas e tarefas que continuem pendentes."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Automation/Jobs/QuickJobs.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Automation/Components/CreateAComponent.htm"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Gestão e operação integrada",
+      "badge": "Operação acompanhada",
+      "lessons": [
+        {
+          "number": 15,
+          "title": "Produza relatórios com contexto e privacidade",
+          "audience": "Gestores e técnicos; leitura orientada para clientes",
+          "objective": "Selecionar indicadores e destinatários adequados sem expor informações de outros clientes.",
+          "concepts": [
+            [
+              "Relatório responde uma pergunta",
+              "Defina o objetivo antes de exportar. Exemplos: quais equipamentos ainda precisam de verificação ou qual manutenção foi validada no período? Informe período, escopo e limitações dos dados. Uma porcentagem sem denominador não explica a situação."
+            ],
+            [
+              "Visibilidade e destinatário são conferências distintas",
+              "O acesso ao relatório e aos alvos depende das permissões. Mesmo assim, confira destinatários antes de compartilhar ou agendar envio. Um arquivo exportado pode circular fora do console e expor dados desnecessários."
+            ],
+            [
+              "Histórico para entender o trabalho",
+              "Use registros de atividade para apoiar a investigação de ações, respeitando o acesso permitido. O log ajuda a correlacionar eventos; ele não substitui o teste funcional nem o chamado com contexto. Não copie dados pessoais para a atividade da academia."
+            ]
+          ],
+          "steps": [
+            "Defina pergunta e período.",
+            "Selecione apenas os alvos necessários.",
+            "Confira a atualidade e as limitações.",
+            "Revise destinatários e dados expostos.",
+            "Explique resultado, pendências e próximo passo."
+          ],
+          "scenario": "O gestor quer enviar a um cliente uma planilha que contém equipamentos de todas as empresas atendidas.",
+          "decision": {
+            "prompt": "Como preparar uma entrega adequada?",
+            "orientation": "Restrinja o escopo ao cliente autorizado e à finalidade, revise os campos e valide os destinatários antes de compartilhar."
+          },
+          "lab": "Escreva um relatório de meia página com cinco equipamentos fictícios: três validados, um sem dados e um pendente. Calcule os grupos separadamente e explique por que sem dados não significa conforme.",
+          "checks": [
+            "Defini escopo e período.",
+            "Separei ausência de dados de sucesso.",
+            "Revisei conteúdo e destinatários."
+          ],
+          "questions": [
+            {
+              "question": "Antes de exportar, defina:",
+              "options": [
+                "A pergunta, o escopo e o período.",
+                "Somente o formato da planilha.",
+                "A lista de todos os clientes."
+              ],
+              "answer": 0,
+              "explanation": "Um objetivo claro evita coleta excessiva e permite explicar os resultados. Escopo e período delimitam o que os dados conseguem demonstrar."
+            },
+            {
+              "question": "Permissão para ver um relatório autoriza qualquer envio?",
+              "options": [
+                "Sim, sem restrições.",
+                "Não; destinatário e finalidade também devem ser conferidos.",
+                "Sim, se for enviado por e-mail."
+              ],
+              "answer": 1,
+              "explanation": "O compartilhamento cria um novo alcance para a informação. A equipe deve revisar os dados e a autorização de quem vai receber, mesmo tendo acesso no console."
+            },
+            {
+              "question": "Como tratar um dispositivo sem dados?",
+              "options": [
+                "Contá-lo como sucesso.",
+                "Removê-lo sem explicar.",
+                "Apresentá-lo separadamente e informar a limitação."
+              ],
+              "answer": 2,
+              "explanation": "A ausência de dados altera a interpretação do indicador. Explicitar essa condição evita transmitir uma conformidade que não foi verificada."
+            },
+            {
+              "question": "O registro de atividade substitui teste funcional?",
+              "options": [
+                "Não; são evidências de naturezas diferentes.",
+                "Sim, qualquer evento prova recuperação.",
+                "Sim, se mostrar o nome do técnico."
+              ],
+              "answer": 0,
+              "explanation": "O histórico pode mostrar ações, enquanto o teste confirma o efeito sobre o serviço. Os dois podem se complementar na análise do atendimento."
+            },
+            {
+              "question": "Uma planilha mistura dados de clientes. O que fazer?",
+              "options": [
+                "Enviar e pedir que cada um ignore os outros.",
+                "Revisar e restringir antes de compartilhar.",
+                "Publicar para facilitar o acesso."
+              ],
+              "answer": 1,
+              "explanation": "A entrega deve respeitar a finalidade e o contexto de cada destinatário. Misturar dados amplia a exposição e pode revelar informações que o cliente não deveria receber."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/Reports/Reports.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/ActivityLog.htm"
+          ]
+        },
+        {
+          "number": 16,
+          "title": "Conclua um atendimento do alerta ao acompanhamento",
+          "audience": "Clientes, técnicos e gestores",
+          "objective": "Integrar identificação, diagnóstico, autorização, execução e evidência em um único caso.",
+          "concepts": [
+            [
+              "Um caso, responsabilidades diferentes",
+              "O usuário informa lentidão; o técnico confirma dispositivo e sinais; o gestor aprova a intervenção quando necessário. Cada etapa deve preservar contexto e limite de acesso. O mesmo registro pode ligar alerta, diagnóstico e ação autorizada."
+            ],
+            [
+              "Ação pequena, resultado conferido",
+              "Escolha uma hipótese com evidência e uma ação proporcional. Se houver necessidade de atualização, job ou reinício, siga o planejamento já estudado. Quando o limite de atuação for atingido, escale com testes e resultados, sem improvisar."
+            ],
+            [
+              "Conclusão inclui acompanhamento",
+              "Registre o antes, a ação, o depois e as pendências. Combine como verificar estabilidade e quem acompanha. A avaliação da academia demonstra aprendizagem; não é certificação oficial Datto nem autorização para operar o ambiente de um cliente."
+            ]
+          ],
+          "steps": [
+            "Identifique cliente, chamado e dispositivo.",
+            "Relacione sinal, impacto e hipótese.",
+            "Planeje ação, autorização e retorno.",
+            "Valide execução e funcionamento.",
+            "Registre pendências, responsável e acompanhamento."
+          ],
+          "scenario": "Um notebook apresenta lentidão e há um job pendente. O usuário pede reinício imediato durante uma reunião.",
+          "decision": {
+            "prompt": "Como conduzir o atendimento?",
+            "orientation": "Confirme impacto e contexto, revise a pendência e combine a intervenção autorizada. Escolha a ação pelo diagnóstico e valide o resultado com o usuário."
+          },
+          "lab": "Entregue um dossiê de uma página usando dados fictícios: contexto, sinal, teste, decisão, autorização, ação prevista, retorno, validação e acompanhamento. Inclua uma fala do cliente e a passagem para outro nível, se necessária.",
+          "checks": [
+            "Cada ação tem contexto e autorização.",
+            "O resultado possui evidência verificável.",
+            "Pendências têm responsável e próximo passo."
+          ],
+          "questions": [
+            {
+              "question": "Um pedido de reinício imediato dispensa análise?",
+              "options": [
+                "Sim, qualquer pedido deve ser executado.",
+                "Não; impacto, contexto e autorização precisam ser conferidos.",
+                "Sim, se houver um alerta."
+              ],
+              "answer": 1,
+              "explanation": "A solicitação precisa ser relacionada à situação do serviço e ao procedimento. Uma ação precipitada pode interromper atividades e não resolver a causa da lentidão."
+            },
+            {
+              "question": "O dossiê final deve permitir:",
+              "options": [
+                "Ver somente uma captura do painel.",
+                "Acessar as senhas do cliente.",
+                "Entender decisão, ação, resultado e pendências."
+              ],
+              "answer": 2,
+              "explanation": "O registro deve permitir continuidade e revisão do atendimento. A evidência explica o que foi feito e o que ainda precisa de acompanhamento, sem expor segredos."
+            },
+            {
+              "question": "Se não há autorização para a próxima ação:",
+              "options": [
+                "Escalar e aguardar a decisão pelo fluxo interno.",
+                "Executar com a conta de outra pessoa.",
+                "Ocultar a ação do histórico."
+              ],
+              "answer": 0,
+              "explanation": "O limite de atuação faz parte do processo. Uma passagem clara permite que o responsável avalie a necessidade sem perder contexto nem comprometer a rastreabilidade."
+            },
+            {
+              "question": "Concluir o curso equivale a certificação oficial Datto?",
+              "options": [
+                "Sim, automaticamente.",
+                "Não; é formação da academia.",
+                "Sim, e libera todos os clientes."
+              ],
+              "answer": 1,
+              "explanation": "O certificado registra a aprendizagem neste curso. Credenciamento oficial, licença e autorização operacional são processos distintos definidos por seus responsáveis."
+            },
+            {
+              "question": "Qual é uma boa conclusão de atendimento?",
+              "options": [
+                "Apenas conexão iniciada.",
+                "Alerta removido sem teste.",
+                "Resultado validado e acompanhamento atribuído."
+              ],
+              "answer": 2,
+              "explanation": "Concluir exige confirmar o efeito da ação e manter claras as pendências. Isso permite ao usuário e à equipe compreenderem o estado real do serviço."
+            }
+          ],
+          "references": [
+            "https://rmm.datto.com/help/en/Content/1INTRODUCTION/Infrastructure/Overview.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/ActivityLog.htm",
+            "https://rmm.datto.com/help/en/Content/3NEWUI/Analytics/Reports/Reports.htm"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# PDF portfolios are binary assets; never apply text conversion or text diffs.
+*.pdf binary

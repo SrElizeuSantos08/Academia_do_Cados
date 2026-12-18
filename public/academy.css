@@ -87,6 +87,7 @@ html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#17
 .home-page .hero-scene{position:relative;isolation:isolate;min-height:100svh;height:100svh;overflow:hidden}
 .home-page .scene-video{opacity:0;transition:opacity .48s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .home-page .scene-video.is-active{opacity:1}
+.home-page .scene-video-idle{z-index:-4;object-position:center 50%;transform:scale(1.06);transform-origin:center 50%}
 .home-page .scene-video-down{z-index:-2}.home-page .scene-video-up{z-index:-3}
 .home-page .hero-copy{transition:opacity .12s linear}
 .home-page .scene-caption{position:absolute;z-index:2;left:clamp(24px,7vw,112px);right:clamp(24px,7vw,112px);top:56%;display:grid;gap:15px;max-width:700px;opacity:0;transform:translate3d(0,-50%,0);transition:opacity .12s linear;pointer-events:none}
@@ -97,6 +98,7 @@ html[data-theme="light"] .bbs-contact-band{background:linear-gradient(115deg,#17
 html[data-device-class="tablet"] .home-page .hero-journey.is-ready{height:160svh}
 html[data-device-class="mobile"] .home-page .hero-journey.is-ready{height:150svh}
 html[data-device-class="mobile"] .home-background-video{transform:scale(1.12)}
+html[data-device-class="mobile"] .home-page .scene-video-idle{transform:scale(1.01);object-position:center 50%}
 html[data-device-class="mobile"] .home-page .scene-caption{top:54%}
 html[data-device-class="mobile"] .home-page .scene-caption{left:24px;right:24px;top:44%;gap:10px}
 html[data-device-class="mobile"] .home-page .scene-caption strong{max-width:17ch;font-size:clamp(34px,9vw,50px)}
@@ -104,6 +106,25 @@ html[data-device-class="mobile"] .home-page .scene-caption strong{max-width:17ch
 @media(max-height:520px) and (orientation:landscape){.home-page .hero-scene{min-height:520px;height:100svh}.home-page .hero-journey.is-ready{height:160svh}.home-page .hero-copy h1{font-size:clamp(36px,7vh,54px)}.home-page .hero-copy>p{max-width:48ch;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.home-page .hero-journey.is-ready{height:150svh}.home-page .hero-journey.is-ready .hero-scene{position:sticky;top:0}.home-page .scene-video{transition-duration:.16s}.home-page .hero-copy,.home-page .scene-caption{transition-duration:.01s}.home-page .hero-scene.is-idle .home-video-shade{animation:none!important}}
 @media(max-width:699px) and (prefers-reduced-motion:reduce){.home-page .hero-scene{min-height:100svh;height:100svh}}
-.home-page .hero-journey[data-static="true"] .hero-scene{background-image:url("assets/bbs-academy-scroll-poster.webp");background-size:cover;background-position:center 55%}
-.home-page .hero-journey[data-static="true"] .scene-video-down{opacity:1}
+.home-page .hero-journey[data-static="true"] .hero-scene{background-image:url("assets/bbs-academy-idle-poster.webp");background-size:cover;background-position:center 50%}
+.home-page .hero-journey[data-static="true"] .scene-video-idle{opacity:1}
+.home-page .hero-journey[data-static="true"] .scene-video-down,.home-page .hero-journey[data-static="true"] .scene-video-up{opacity:0}
 .home-page .hero-journey[data-static="true"] .scene-caption{display:none}
+
+/* Home editorial pass: BBS ONE typography, concise copy, and calmer reading rhythm. */
+.home-page{font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif}
+.home-page main p{max-width:62ch;font-size:16px;line-height:1.7;text-wrap:pretty}
+.home-page .hero-copy h1{max-width:15ch;margin:20px 0 16px;font-size:clamp(42px,5.2vw,70px);font-weight:650;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.home-page .hero-copy>p{max-width:48ch;font-size:16px;line-height:1.7}
+.home-page .hero .actions{margin-top:24px}
+.home-page .hero-notes{margin-top:20px;font-size:11px}
+.home-page .intro h2,.home-page .section-heading h2,.home-page .method h2,.home-page .business-band h2,.home-page .partners h2,.home-page .bbs-identity h2,.home-page .faq h2{font-size:clamp(28px,3.5vw,46px);font-weight:620;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+.home-page .course-copy h3{font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.04em}
+.home-page .course-copy p{font-size:16px;line-height:1.65}
+.home-page .course-section .note{font-size:14px;line-height:1.6}
+.home-page .steps article h3{font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.home-page .steps article p{font-size:16px;line-height:1.6}
+.home-page .faq details p{font-size:16px;line-height:1.65}
+.home-page .bbs-identity-intro,.home-page .partners>p{font-size:16px;line-height:1.7}
+@media(max-width:850px){.home-page .hero-copy h1{max-width:14ch;font-size:clamp(40px,7.2vw,60px)}}
+@media(max-width:600px){.home-page main p{font-size:16px;line-height:1.65}.home-page .hero-copy h1{max-width:13ch;font-size:clamp(38px,10vw,52px);line-height:1.04;margin:16px 0 13px}.home-page .hero-copy>p{font-size:16px;line-height:1.6}.home-page .hero-notes{margin-top:14px}.home-page .intro h2,.home-page .section-heading h2,.home-page .method h2,.home-page .business-band h2,.home-page .partners h2,.home-page .bbs-identity h2,.home-page .faq h2{font-size:clamp(28px,8vw,38px)}.home-page .course-copy p,.home-page .steps article p,.home-page .faq details p{font-size:16px}}

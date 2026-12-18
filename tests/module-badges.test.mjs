@@ -168,7 +168,7 @@ testPilot();
 for (const name of ['aluno', 'admin', 'portal', 'piloto']) {
   const html = readFileSync(new URL('../public/' + name + '.html', import.meta.url), 'utf8');
   assert(html.includes('module-badges.css'));
-  const badgesScript = html.indexOf('src="module-badges.js"');
+  const badgesScript = html.search(/src="module-badges\.js(?:\?[^"]*)?"/);
   const appScript = html.search(new RegExp('src="' + (name === 'piloto' ? 'app' : 'portal') + '\\.js(?:\\?[^\"]*)?"'));
   assert(badgesScript >= 0 && appScript > badgesScript, 'Module badges must load before the application script, including cache-busted URLs');
 }
