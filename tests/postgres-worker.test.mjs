@@ -18,5 +18,8 @@ const mf=new Miniflare({modules:true,script:compiled.outputFiles[0].text,compati
 try{
  assert.deepEqual(await (await mf.dispatchFetch('http://localhost/old-mode')).json(),{illegalInvocation:true});assert.equal(calls,0);
  const response=await mf.dispatchFetch('http://localhost/read');const body=await response.json();assert.equal(response.status,200,JSON.stringify(body));assert.deepEqual(body,{value:'off'});assert.equal(calls,1);
- console.log('PASS: real Workers runtime reproduces unbound fetch failure and validates bound Supabase transport without external requests or real credentials.');
+ const concurrent=await Promise.all(Array.from({length:50},(_,index)=>mf.dispatchFetch(`http://localhost/read?request=${index}`)));
+ assert.equal(concurrent.length,50);assert(concurrent.every(item=>item.status===200));
+ assert.equal(calls,51,'each concurrent request should complete through the isolated database transport');
+ console.log('PASS: real Workers runtime validates bound Supabase transport and 50 concurrent requests without external requests or real credentials.');
 }finally{await mf.dispose()}
