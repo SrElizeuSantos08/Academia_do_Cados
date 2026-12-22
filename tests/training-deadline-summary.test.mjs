@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {trainingDeadlineRoute as route} from '../lib/training-deadline-route.mjs';
+const course={id:'c',published:1,body:JSON.stringify([{id:'m',title:'M',lessons:[{id:'l'}]}])};
+const rows=[{user:'a',course:'c',created:'1'},{user:'b',course:'c',created:'1'},{user:'z',course:'c',created:'1'}];
+const db={prepare(q){return {bind(...a){return {first:async()=>q.includes('FROM courses')?(a[0]==='c'?course:null):q.includes('FROM people')?{active:a[0]==='z'?0:1}:q.includes('FROM enrollments')?rows.find(r=>r.user===a[0]&&r.course===a[1]):q.includes('FROM settings')&&a[0]==='course:c:mandatory_due_date'?{value:'"2026-12-22"'}:null,all:async()=>({results:q.includes('FROM enrollments')?rows:[]})}}}}};
+const actor={id:'admin',role:'admin',active:1};
+const run=(opts={})=>route({db,actor,path:['summary','c'],verb:'GET',clock:new Date('2026-12-22T15:00:00Z'),...opts});
+const result=await run();assert.equal(result.total,3);assert.equal(result.due_soon,2);assert.equal(result.inactive,1);assert.equal(result.completionOnTimeRate,null);
+await assert.rejects(run({actor:{id:'a',role:'student',active:1}}),{status:403});
+await assert.rejects(run({verb:'PATCH'}),{status:405});
+await assert.rejects(run({path:['summary','missing']}),{status:404});
+console.log('PASS: course deadline summary and access control');
