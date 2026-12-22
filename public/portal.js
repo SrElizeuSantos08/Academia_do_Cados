@@ -191,7 +191,7 @@ if(f.id==='enrollForm'){
  const status=f.querySelector('#bulkEnrollmentResult');
  try{for(const user of users){
   if(S.enrollments.some(e=>e.user===user&&e.course===course)){skipped++;continue}
-  try{await api('enrollments','POST',{user,course});added++}catch{failed.push(user)}
+  try{const result=await api('enrollments','POST',{user,course});if(result.alreadyEnrolled)skipped++;else added++}catch{failed.push(user)}
   status.textContent='Processadas: '+(added+skipped+failed.length)+' de '+users.length;
  }
  await refresh();await navigate('enrollments');
