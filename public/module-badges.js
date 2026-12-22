@@ -45,9 +45,16 @@
     return Boolean(module?.lessons?.length && module.lessons.every(lesson => getProgress(lesson.id)?.done));
   }
 
-  function card(badge) {
+  const pendingVerification = '<span class="ac-badge-pending"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Selo bloqueado</span>';
+
+  function card(badge, {earned = true} = {}) {
     if (!badge) return '';
-    return `<article class="ac-badge-card"><div class="ac-badge-art"><img src="${badge.image}" width="128" height="128" loading="lazy" decoding="async" alt="Selo ${badge.name}"></div><div class="ac-badge-details">${verification}<small>${badge.courseTitle ? badge.courseTitle + ' · ' : ''}Módulo ${badge.number} concluído</small><h3>${badge.name}</h3></div></article>`;
+    return `<article class="ac-badge-card ${earned ? 'is-earned' : 'is-locked'}"><div class="ac-badge-art"><img src="${badge.image}" width="128" height="128" loading="lazy" decoding="async" alt="Selo ${badge.name}"></div><div class="ac-badge-details">${earned ? verification : pendingVerification}<small>${badge.courseTitle ? badge.courseTitle + ' · ' : ''}Módulo ${badge.number}${earned ? ' concluído' : ' · em andamento'}</small><h3>${badge.name}</h3>${earned ? '' : '<p class="ac-badge-unlock-hint">Conclua todas as aulas e avaliações deste módulo para conquistar este selo.</p>'}</div></article>`;
+  }
+
+  function preview(badge, {earned = false} = {}) {
+    if (!badge) return '';
+    return `<span class="ac-module-badge-preview ${earned ? 'is-earned' : 'is-locked'}"><img src="${badge.image}" width="72" height="72" loading="lazy" decoding="async" alt=""><span class="ac-module-badge-details"><strong>${badge.name}</strong>${earned ? verification : pendingVerification}</span></span>`;
   }
 
   function celebrate(badge, {onContinue, onDismiss, continueLabel = 'Continuar aprendizado', description = 'Você concluiu todas as aulas deste módulo. Esta conquista faz parte do seu progresso.'} = {}) {
@@ -72,5 +79,5 @@
     return dialog;
   }
 
-  window.AcademyBadges = Object.freeze({forModule, forIndex: (index, courseId = 'cyber-pilot') => catalog[courseId]?.[index], isComplete, card, celebrate});
+  window.AcademyBadges = Object.freeze({forModule, forIndex: (index, courseId = 'cyber-pilot') => catalog[courseId]?.[index], isComplete, card, preview, celebrate});
 })();
