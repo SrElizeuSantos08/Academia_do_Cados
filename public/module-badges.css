@@ -28,3 +28,23 @@ dialog.ac-achievement-dialog::backdrop{background:#07110de0;backdrop-filter:blur
 @media(max-width:480px){dialog.ac-achievement-dialog{padding:24px 20px}.ac-achievement-image{width:210px}.ac-achievement-dialog h2{font-size:26px}.ac-badge-card{gap:13px;padding:14px}.ac-badge-art img{width:80px;height:80px}.ac-badge-details h3{font-size:18px}.ac-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ac-badge-grid .ac-badge-card{padding:14px 8px}.ac-badge-grid .ac-badge-details h3{font-size:15px}}
 @media(prefers-reduced-motion:reduce){dialog.ac-achievement-dialog[open]{animation:none}}
 @media print{dialog.ac-achievement-dialog{display:none!important}}
+
+/* Show every module achievement without awarding it before server-confirmed completion. */
+.ac-badge-pending{display:inline-flex;align-items:center;gap:7px;color:#586269;font:600 14px/1.4 Arial,Helvetica,sans-serif}
+.ac-badge-pending svg,.ac-module-badge-preview .ac-badge-verified svg{flex:0 0 auto}
+.ac-badge-card.is-locked .ac-badge-art img,.ac-module-badge-preview.is-locked img{filter:grayscale(1) brightness(.75);opacity:.4}
+.ac-badge-unlock-hint{font-size:14px;line-height:1.5;margin:10px 0 0;color:var(--muted,#65716a)}
+.ac-module-badge-preview{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;margin-top:12px;padding:10px;border:1px solid #b7bfc2;border-radius:10px;background:var(--panel,#fff);text-align:left}
+.ac-module-badge-preview img{display:block;width:72px;height:72px;object-fit:contain}
+.ac-module-badge-details{display:grid;gap:5px;min-width:0}
+.ac-module-badge-details strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere;color:inherit}
+.ac-module-badge-preview .ac-badge-verified,.ac-module-badge-preview .ac-badge-pending{justify-content:flex-start;font-size:14px}
+.ac-module-badge-preview.is-earned{border-color:#C0AC4F}
+.ac-module-badge-preview.is-earned .ac-badge-verified{color:#765b1b}
+html[data-theme="dark"] .ac-module-badge-preview{background:#101213;border-color:#454b4f;color:#FFFFFF}
+html[data-theme="dark"] .ac-module-badge-preview.is-earned{border-color:#C0AC4F}
+html[data-theme="dark"] .ac-module-badge-preview.is-earned .ac-badge-verified{color:#C0AC4F}
+html[data-theme="dark"] .ac-badge-pending{color:#cdd2d5}
+html[data-theme="dark"] #view .ac-badge-card.is-locked{background:#171b1d!important;border-color:#454b4f!important;box-shadow:none}
+html[data-theme="dark"] #view .ac-badge-card.is-locked .ac-badge-details :is(small,h3){color:#d6dbde!important}
+@media(max-width:480px){.ac-module-badge-preview{grid-template-columns:60px minmax(0,1fr);gap:10px}.ac-module-badge-preview img{width:60px;height:60px}}

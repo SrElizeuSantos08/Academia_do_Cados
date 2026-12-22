@@ -168,8 +168,32 @@ testPilot();
 for (const name of ['aluno', 'admin', 'portal', 'piloto']) {
   const html = readFileSync(new URL('../public/' + name + '.html', import.meta.url), 'utf8');
   assert(html.includes('module-badges.css'));
-  const badgesScript = html.indexOf('src="module-badges.js"');
+  const badgesScript = html.search(/src="module-badges\.js(?:\?[^"]*)?"/);
   const appScript = html.search(new RegExp('src="' + (name === 'piloto' ? 'app' : 'portal') + '\\.js(?:\\?[^\"]*)?"'));
   assert(badgesScript >= 0 && appScript > badgesScript, 'Module badges must load before the application script, including cache-busted URLs');
 }
 console.log('PASS: fourteen badge assets across both tracks, commented review before advancement, complete modules only, server confirmation, failed quizzes, replay, offline refresh, accessible dialog actions and controlled automatic advancement.');
+
+// Pending module badges are visible, but only all completed lessons unlock them.
+for (const [course, prefix, count] of [['cyber-pilot','pilot',8],['cyber-intermediate','intermediate',6],['glpi-practice','glpi',8],['datto-rmm-practice','datto',8]]) {
+  for (let i=1;i<=count;i++) {
+    const badge=badges.forModule(course,prefix+'-m'+i);
+    const module={lessons:[{id:'first'},{id:'second'}]};
+    for (const done of [[],['first'],['first','second']]) {
+      const earned=badges.isComplete(module,id=>({done:done.includes(id)}));
+      const compact=badges.preview(badge,{earned});
+      const full=badges.card(badge,{earned});
+      for (const html of [compact,full]) {
+        assert(html.includes(badge.image),'Pending and earned achievements keep their image visible');
+        assert(html.includes(badge.name));
+        assert.match(html,earned?/is-earned/:/is-locked/);
+        assert.match(html,earned?/Selo conquistado/:/Selo bloqueado/);
+        if(!earned)assert(!html.includes('Selo conquistado'),'A partial module must not claim an award');
+      }
+      if(!earned)assert(full.includes('Conclua todas as aulas e avaliações deste módulo'));
+    }
+  }
+}
+assert.equal(badges.preview(undefined),'');
+assert.match(badges.preview(badges.forIndex(0)),/Selo bloqueado/,'New previews are locked by default');
+assert.match(badges.card(badges.forIndex(0)),/Selo conquistado/,'Existing earned galleries retain their default');

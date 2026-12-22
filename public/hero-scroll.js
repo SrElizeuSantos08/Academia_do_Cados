@@ -3,6 +3,7 @@
   const root=document.documentElement;
   const scene=document.querySelector('[data-scroll-scene]');
   if(!scene)return;
+  const idle=scene.querySelector('.scene-video-idle');
   const down=scene.querySelector('.scene-video-down');
   const up=scene.querySelector('.scene-video-up');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,25 +24,28 @@
   // the clip is a background and the scroll-seeking stays tightly bounded.
   const staticMode=()=>slowConnection;
   const activate=video=>{
-    const other=video===down?up:down;
-    video.classList.add('is-active');
-    other.classList.remove('is-active');
-    other.pause();
+    [idle,down,up].forEach(candidate=>{
+      if(!candidate)return;
+      const active=candidate===video;
+      candidate.classList.toggle('is-active',active);
+      if(!active)candidate.pause();
+    });
   };
   const stopIdle=()=>{
     clearTimeout(idleTimer);
     scene.classList.remove('is-idle');
+    idle.pause();idle.classList.remove('is-active');
     down.pause();up.pause();
   };
   const startIdle=()=>{
     if(!ready||staticMode()||scrollY>2)return;
-    direction='down';scene.classList.add('is-idle');activate(down);
+    direction='down';scene.classList.add('is-idle');activate(idle);
     scene.style.setProperty('--scroll-progress','0');
     scene.querySelector('.hero-copy')?.style.setProperty('opacity','1');
     scene.querySelector('.hero-copy')?.style.setProperty('transform','translate3d(0,0,0)');
     scene.querySelector('.scene-caption')?.style.setProperty('opacity','0');
-    try{down.currentTime=0}catch{}
-    down.play().catch(()=>{});
+    try{idle.currentTime=0}catch{}
+    idle.play().catch(()=>{});
   };
   const scheduleIdle=()=>{
     clearTimeout(idleTimer);
@@ -53,6 +57,7 @@
       scene.querySelectorAll('.hero-copy,.scene-caption').forEach(el=>{el.style.removeProperty('opacity');el.style.removeProperty('transform')});
       scene.classList.remove('is-ready');
       root.removeAttribute('data-scroll-scene-ready');
+      idle.pause();idle.classList.remove('is-active');
       down.pause();up.pause();
       down.currentTime=0;
     }else if(ready){
@@ -131,12 +136,6 @@
       scheduleIdle();
     }
   };
-  down.addEventListener('timeupdate',()=>{
-    if(scene.classList.contains('is-idle')&&down.currentTime>=Math.min(duration||down.duration,downEnd)){
-      try{down.currentTime=0}catch{}
-      down.play().catch(()=>{});
-    }
-  });
   down.addEventListener('loadedmetadata',onReady,{once:true});
   up.addEventListener('loadedmetadata',onReady,{once:true});
   down.addEventListener('loadeddata',onReady,{once:true});
