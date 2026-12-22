@@ -39,6 +39,10 @@ try{
   const created=await call('people','POST',{name:'Pessoa de teste',email:'new-person@example.test',role:'student'},'admin',201);
   await call('people/'+created.id,'PATCH',{name:'Pessoa atualizada'});
   await call('people','POST',{name:'Sem permissão',email:'no-access@example.test'},'student',403);
+  // Onboarding automatically enrolls new students in cyber-pilot.
+  assert.equal((await call('bootstrap')).enrollments.filter(e=>e.user===created.id&&e.course==='cyber-pilot').length,1);
+  await call('enrollments','POST',{user:created.id,course:'cyber-pilot',remove:true});
+  assert.equal((await call('bootstrap')).enrollments.filter(e=>e.user===created.id&&e.course==='cyber-pilot').length,0);
   const enrollResults=await Promise.all(Array.from({length:3},()=>call('enrollments','POST',{user:created.id,course:'cyber-pilot'})));
   assert.equal(enrollResults.filter(r=>r.alreadyEnrolled===false).length,1);
   assert.equal(enrollResults.filter(r=>r.alreadyEnrolled===true).length,2);
