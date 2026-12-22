@@ -67,7 +67,8 @@ try{
   await call('reports/cohorts/transfer','POST',transfer,'teacher',403);
   await call('reports/cohorts/transfer','POST',transfer,'student',403);
   await call('reports/cohorts/transfer','POST',{...transfer,destination:cohort.id},'admin',400);
-  await call('reports/cohorts/transfer','POST',transfer);
+  const competing=await Promise.all([200,409].map(()=>fetch(base+'/api/lms/reports/cohorts/transfer',{method:'POST',headers:{cookie:cookies.admin,origin:base,'Content-Type':'application/json'},body:JSON.stringify(transfer)})));
+  assert.deepEqual(competing.map(r=>r.status).sort((a,b)=>a-b),[200,409]);
   const afterTransfer=await call('reports/cohorts');
   assert.deepEqual(afterTransfer.find(c=>c.id===cohort.id).students,[]);
   assert.deepEqual(afterTransfer.find(c=>c.id===destination.id).students,[created.id]);
