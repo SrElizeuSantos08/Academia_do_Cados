@@ -39,7 +39,11 @@ try{
   const created=await call('people','POST',{name:'Pessoa de teste',email:'new-person@example.test',role:'student'},'admin',201);
   await call('people/'+created.id,'PATCH',{name:'Pessoa atualizada'});
   await call('people','POST',{name:'Sem permissão',email:'no-access@example.test'},'student',403);
-  await call('enrollments','POST',{user:created.id,course:'cyber-pilot'});
+  const enrollResults=await Promise.all(Array.from({length:3},()=>call('enrollments','POST',{user:created.id,course:'cyber-pilot'})));
+  assert.equal(enrollResults.filter(r=>r.alreadyEnrolled===false).length,1);
+  assert.equal(enrollResults.filter(r=>r.alreadyEnrolled===true).length,2);
+  assert.equal((await call('bootstrap')).enrollments.filter(e=>e.user===created.id&&e.course==='cyber-pilot').length,1);
+  assert.equal((await call('audit')).filter(e=>e.action==='enroll'&&e.target===created.id+':cyber-pilot').length,1);
   await call('enrollments','POST',{user:created.id,course:'cyber-pilot'},'teacher',403);
   const cohortPayload={name:'Turma regressao',course:'cyber-pilot',students:[created.id,created.id]};
   const cohort=await call('reports/cohorts','POST',cohortPayload,'admin',201);
