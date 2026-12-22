@@ -5,6 +5,15 @@ import vm from 'node:vm';
 import { startPreview } from '../scripts/preview-academy.mjs';
 
 const source=readFileSync(new URL('../public/portal.js',import.meta.url),'utf8');
+const csvContext=vm.createContext({});
+vm.runInContext(source.slice(source.indexOf('function parseEnrollmentCsv('),source.indexOf('function managementItems(')),csvContext);
+const parse=csvContext.parseEnrollmentCsv;
+const people=[{id:'a',ra:'AC-2026-0001',role:'student',active:1},{id:'b',ra:'AC-2026-0002',role:'student',active:0},{id:'c',ra:'AC-2026-0003',role:'teacher',active:1}];
+const imported=parse('\uFEFFRA\r\n"ac-2026-0001"\r\nAC-2026-0001\nAC-2026-0002\nAC-2026-0003\nunknown\nRA,other',people);
+assert.deepEqual([...imported.ids],['a']);assert.equal(imported.duplicates,1);assert.equal(imported.errors.length,4);
+assert.throws(()=>parse('RA\n',people),/1 a 100/);
+assert.throws(()=>parse(Array(101).fill('AC-2026-0001').join('\n'),people),/1 a 100/);
+assert.equal(parse(Array(100).fill('AC-2026-0001').join('\n'),people).duplicates,99);
 const helpers=source.slice(source.indexOf('function managementItems('),source.indexOf('function nav('));
 const context={S:{me:{id:'me',role:'admin'},certificates:[{user:'me'},{user:'other'}]},roles:{admin:'Administrador',teacher:'Professor',student:'Aluno'},icon:()=>'<svg></svg>'};
 let adminSpace=true;
