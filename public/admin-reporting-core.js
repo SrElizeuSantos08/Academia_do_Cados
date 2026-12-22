@@ -6,9 +6,17 @@
  const round=v=>Math.round(v*100)/100;
  const ratio=(a,b)=>b?Math.round(a/b*100):null;
  function gradeBand(r){if(r.grade==null||r.grade===''||!Number.isFinite(Number(r.grade)))return 'none';return Number(r.grade)>=75?'above':'below'}
+ // Operational follow-up categories are not deadlines or certification rules.
+ function attention(r){
+  if(Number(r.active)!==1||r.status==='Concluído'||r.approval==='approved')return '';
+  if(r.approval==='failed')return 'failed';
+  if(r.approval==='pending')return 'pending';
+  if(r.status==='Não iniciado')return 'not_started';
+  return '';
+ }
  function filter(rows,f={}){
   const q=normalize(f.q);
-  return rows.filter(r=>(!q||normalize([r.name,r.ra,r.email].join(' ')).includes(q))&&(!f.course||r.course===f.course)&&(!f.status||r.status===f.status)&&(!f.level||r.level===f.level)&&(!f.folder||r.folder===f.folder)&&(!f.grade||gradeBand(r)===f.grade)&&(!f.approval||r.approval===f.approval)&&(!f.module||r.modules?.some(m=>m.id===f.module))&&(!f.assessment||r.assessments?.some(a=>a.id===f.assessment))&&(!f.cohort||r.cohort===f.cohort)&&(!f.teacher||r.teacher===f.teacher)&&(!f.certificate||String(!!r.hasCertificate)===(f.certificate==='yes'))&&(!f.active||String(Number(!!Number(r.active)))===f.active)&&((f.progressMin===''||f.progressMin==null)||Number(r.percent)>=Number(f.progressMin))&&((f.progressMax===''||f.progressMax==null)||Number(r.percent)<=Number(f.progressMax))&&(!f.from||(r.last&&String(r.last).slice(0,10)>=f.from))&&(!f.to||(r.last&&String(r.last).slice(0,10)<=f.to)));
+  return rows.filter(r=>(!f.attention||attention(r)===f.attention)&&(!q||normalize([r.name,r.ra,r.email].join(' ')).includes(q))&&(!f.course||r.course===f.course)&&(!f.status||r.status===f.status)&&(!f.level||r.level===f.level)&&(!f.folder||r.folder===f.folder)&&(!f.grade||gradeBand(r)===f.grade)&&(!f.approval||r.approval===f.approval)&&(!f.module||r.modules?.some(m=>m.id===f.module))&&(!f.assessment||r.assessments?.some(a=>a.id===f.assessment))&&(!f.cohort||r.cohort===f.cohort)&&(!f.teacher||r.teacher===f.teacher)&&(!f.certificate||!!r.hasCertificate===(f.certificate==='yes'))&&(!f.active||String(Number(!!Number(r.active)))===f.active)&&((f.progressMin===''||f.progressMin==null)||Number(r.percent)>=Number(f.progressMin))&&((f.progressMax===''||f.progressMax==null)||Number(r.percent)<=Number(f.progressMax))&&(!f.from||(r.last&&String(r.last).slice(0,10)>=f.from))&&(!f.to||(r.last&&String(r.last).slice(0,10)<=f.to)));
  }
  function summarize(rows,certificates=null){
   const total=rows.length,complete=rows.filter(r=>r.status==='Concluído').length,started=rows.filter(r=>r.status==='Em andamento').length,graded=rows.filter(r=>gradeBand(r)!=='none'),above=graded.filter(r=>gradeBand(r)==='above').length;
@@ -55,5 +63,5 @@
   const end=block(22,[[0,0x06054b50,4],[8,central.length/2,2],[10,central.length/2,2],[12,centralSize,4],[16,offset,4]]);
   const result=new Uint8Array(offset+centralSize+22);let pos=0;for(const p of [...parts,...central,end]){result.set(p,pos);pos+=p.length}return result;
  }
- return {filter,summarize,group,csv,xlsx,columns,gradeBand};
+ return {filter,summarize,group,csv,xlsx,columns,gradeBand,attention};
 });
