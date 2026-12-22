@@ -60,15 +60,18 @@ async function rawUpload(scope,course,type,contents,user=admin,expected=201,stat
 await rawUpload('photo','','image/svg+xml','<svg/>',admin,400);
 await rawUpload('photo','','image/png','123',admin,413,21*1024*1024);
 await rawUpload('photo','','image/png','123',admin,400,4);
-const photo=await rawUpload('photo','','image/png','1234');assert.equal(photo.size,4);
+await rawUpload('photo','','image/png','<svg/>',admin,400);
+assert.equal(objects.size,0,'Rejected uploads must leave no stored object.');
+const png=Uint8Array.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]);const photo=await rawUpload('photo','','image/png',png);assert.equal(photo.size,png.length);
 await call('people/'+adminId,'PATCH',{photo:photo.id});
 await call('enrollments','POST',{user:p2.id,course:course.id});
-const doc=await rawUpload('forum',course.id,'application/pdf','documento',other);assert.equal(doc.size,9);
-const fileResponse=await handleLms(new Request('https://academy.test/api/lms/assets/'+doc.id,{headers:{'oai-authenticated-user-id':admin.id,'oai-authenticated-user-email':admin.email,range:'bytes=0-3'}}),env);assert.equal(fileResponse.status,206);assert.equal(await fileResponse.text(),'docu');assert.equal(fileResponse.headers.get('content-range'),'bytes 0-3/9');
+await rawUpload('forum',course.id,'application/pdf','documento',other,400);
+const pdf='%PDF-1.7\n',doc=await rawUpload('forum',course.id,'application/pdf',pdf,other);assert.equal(doc.size,pdf.length);
+const fileResponse=await handleLms(new Request('https://academy.test/api/lms/assets/'+doc.id,{headers:{'oai-authenticated-user-id':admin.id,'oai-authenticated-user-email':admin.email,range:'bytes=0-3'}}),env);assert.equal(fileResponse.status,206);assert.equal(await fileResponse.text(),'%PDF');assert.equal(fileResponse.headers.get('content-range'),'bytes 0-3/9');
 await rawUpload('video',course.id,'video/mp4','1234',other,403);
-const vid=await rawUpload('video',course.id,'video/mp4','1234');
+const mp4=Uint8Array.from([0,0,0,24,0x66,0x74,0x79,0x70]),vid=await rawUpload('video',course.id,'video/mp4',mp4);
 await call('assets/'+vid.id,'GET',null,other,403);
-await call('enrollments','POST',{user:p2.id,course:course.id,remove:true});const ownFile=await handleLms(new Request('https://academy.test/api/lms/assets/'+doc.id,{headers:{'oai-authenticated-user-id':other.id,'oai-authenticated-user-email':other.email}}),env);assert.equal(ownFile.status,200);assert.equal(await ownFile.text(),'documento'); // author retains access to their own attachment
+await call('enrollments','POST',{user:p2.id,course:course.id,remove:true});const ownFile=await handleLms(new Request('https://academy.test/api/lms/assets/'+doc.id,{headers:{'oai-authenticated-user-id':other.id,'oai-authenticated-user-email':other.email}}),env);assert.equal(ownFile.status,200);assert.equal(await ownFile.text(),pdf); // author retains access to their own attachment
 console.log('PASS: streamed files, size/type validation, interrupted uploads, profile photos, attachment authorship, video authorization and range delivery.');
 
 export {env,call,admin,student,other,sql,course,p,p2,cert,doc,rawUpload};
