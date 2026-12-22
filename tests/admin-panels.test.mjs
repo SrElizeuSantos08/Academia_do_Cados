@@ -62,6 +62,19 @@ try{
   assert.deepEqual(stored.students,[created.id]);
   assert.equal(stored.name,'Turma revisada');
   await call('people/'+created.id,'PATCH',{active:1});
+  const destination=await call('reports/cohorts','POST',{name:'Destino regressao',course:'cyber-pilot',students:[]},'admin',201);
+  const transfer={source:cohort.id,destination:destination.id,student:created.id};
+  await call('reports/cohorts/transfer','POST',transfer,'teacher',403);
+  await call('reports/cohorts/transfer','POST',transfer,'student',403);
+  await call('reports/cohorts/transfer','POST',{...transfer,destination:cohort.id},'admin',400);
+  await call('reports/cohorts/transfer','POST',transfer);
+  const afterTransfer=await call('reports/cohorts');
+  assert.deepEqual(afterTransfer.find(c=>c.id===cohort.id).students,[]);
+  assert.deepEqual(afterTransfer.find(c=>c.id===destination.id).students,[created.id]);
+  await call('reports/cohorts/transfer','POST',transfer,'admin',409);
+  assert.equal((await call('bootstrap')).enrollments.filter(e=>e.user===created.id&&e.course==='cyber-pilot').length,1);
+  assert.equal((await call('audit')).filter(e=>e.action==='report-cohort-transfer'&&e.target===created.id+':'+cohort.id+':'+destination.id).length,1);
+
   await call('audit','GET',null,'student',403);
   const message=await call('forum?course=cyber-pilot','POST',{text:'Dúvida do aluno'},'student',201);
   const forum=await call('forum?course=cyber-pilot');assert(forum.some(m=>m.id===message.id));
