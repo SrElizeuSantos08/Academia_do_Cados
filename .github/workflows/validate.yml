@@ -80,6 +80,13 @@ jobs:
           docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < supabase/migrations/20261027140402_academia_core.sql
           docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < migration-candidate/*_training_deadline_gateway.sql
           docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < tests/sql/training-deadline-atomicity.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare SQLite and PostgreSQL deadline results
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: node tests/integration/training-deadline-equivalence.mjs
       - name: Test concurrent deadline transactions
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
