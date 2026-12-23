@@ -45,3 +45,54 @@ jobs:
           deno-version: v2.x
       - run: deno task --config supabase/functions/deno.json check
       - run: node tests/github-site-update-oidc.test.mjs
+  postgres:
+    name: PostgreSQL deadline gateway atomicity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: academy_test
+        options: >-
+          --health-cmd "pg_isready -U postgres -d academy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify versioned gateway migration
+        run: |
+          cmp supabase/backend-rpc.sql supabase/migrations/20261223112527_training_deadline_gateway.sql
+          mkdir -p migration-candidate
+          cp supabase/migrations/20261223112527_training_deadline_gateway.sql migration-candidate/
+      - name: Test gateway in isolated PostgreSQL
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN BYPASSRLS;
+          SQL
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < supabase/migrations/20261027140402_academia_core.sql
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < migration-candidate/*_training_deadline_gateway.sql
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < tests/sql/training-deadline-atomicity.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare SQLite and PostgreSQL deadline results
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: node tests/integration/training-deadline-equivalence.mjs
+      - name: Test concurrent deadline transactions
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash tests/sql/training-deadline-concurrency.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: training-deadline-gateway-migration
+          path: migration-candidate/*.sql
+          if-no-files-found: error
