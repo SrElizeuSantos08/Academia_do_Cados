@@ -45,3 +45,51 @@ jobs:
           deno-version: v2.x
       - run: deno task --config supabase/functions/deno.json check
       - run: node tests/github-site-update-oidc.test.mjs
+  postgres:
+    name: PostgreSQL deadline gateway atomicity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-test-only
+          POSTGRES_DB: academy_test
+        options: >-
+          --health-cmd "pg_isready -U postgres -d academy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Generate versioned migration candidate
+        run: |
+          supabase migration new training_deadline_gateway
+          migration="$(find supabase/migrations -maxdepth 1 -name '*_training_deadline_gateway.sql' -print)"
+          test "$(printf '%s\n' "$migration" | wc -l)" -eq 1
+          test -f "$migration"
+          cp supabase/backend-rpc.sql "$migration"
+          mkdir -p migration-candidate
+          cp "$migration" migration-candidate/
+          echo "Generated migration: $migration"
+      - name: Test gateway in isolated PostgreSQL
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN BYPASSRLS;
+          SQL
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < supabase/migrations/20261027140402_academia_core.sql
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < migration-candidate/*_training_deadline_gateway.sql
+          docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d academy_test < tests/sql/training-deadline-atomicity.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: training-deadline-gateway-migration
+          path: migration-candidate/*.sql
+          if-no-files-found: error
