@@ -152,6 +152,14 @@
     "registration": false
   },
   {
+    "id": "30f9bb0f3fa9f4a55ec4f6e7a07c3db9b5b2fbd2bfc02e808bee85cdc0a892d7",
+    "sqlite": "INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM enrollments WHERE user=? AND course=? AND created=?)",
+    "sql": "WITH affected AS (INSERT INTO audit SELECT %L,%L,%L,%L,%L WHERE EXISTS(SELECT 1 FROM enrollments WHERE \"user\"=%L AND course=%L AND created=%L) RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
+    "arity": 8,
+    "write": true,
+    "registration": false
+  },
+  {
     "id": "24ab09e84f10b2b88ae62a2118ae33e75ae13d2b52179c4789e8ab62ce5bb17b",
     "sqlite": "INSERT INTO audit VALUES(?,?,?,?,?)",
     "sql": "WITH affected AS (INSERT INTO audit VALUES(%L,%L,%L,%L,%L) RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
@@ -347,6 +355,14 @@
     "id": "f42539826359439d7c1a21dbff7f8422405164b4c1d0d9063bc1e70b24efb9ab",
     "sqlite": "INSERT INTO settings(key,value) SELECT ?,? WHERE EXISTS(SELECT 1 FROM courses WHERE id=? AND updated=? AND body=?)",
     "sql": "WITH affected AS (INSERT INTO settings(key,value) SELECT %L,%L WHERE EXISTS(SELECT 1 FROM courses WHERE id=%L AND updated=%L AND body=%L) RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
+    "arity": 5,
+    "write": true,
+    "registration": false
+  },
+  {
+    "id": "5bff2e4aef020fd3907fc55fd8a45aba954b7afb2ea82681151da50b39a969f1",
+    "sqlite": "INSERT INTO settings(key,value) SELECT ?,? WHERE EXISTS(SELECT 1 FROM enrollments WHERE user=? AND course=? AND created=?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+    "sql": "WITH affected AS (INSERT INTO settings(key,value) SELECT %L,%L WHERE EXISTS(SELECT 1 FROM enrollments WHERE \"user\"=%L AND course=%L AND created=%L) ON CONFLICT(key) DO UPDATE SET value=excluded.value RETURNING 1 AS changed) SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(affected)),'[]'::jsonb),'changes',count(*)) FROM affected",
     "arity": 5,
     "write": true,
     "registration": false
@@ -1024,6 +1040,22 @@
     "registration": false
   },
   {
+    "id": "2d5dd35000873210bb5c9af86aa54f0e63bab9ef922b883caf8d0fda34503152",
+    "sqlite": "SELECT e.user,e.course,e.created,p.active FROM enrollments e LEFT JOIN people p ON p.id=e.user WHERE e.course=? AND e.user>? ORDER BY e.user LIMIT ?",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT e.\"user\",e.course,e.created,p.active FROM enrollments e LEFT JOIN people p ON p.id=e.\"user\" WHERE e.course=%L AND e.\"user\">%L ORDER BY e.\"user\" LIMIT %L) found",
+    "arity": 3,
+    "write": false,
+    "registration": false
+  },
+  {
+    "id": "7a7d7e90a53af7c0083874528a20ab4f42dd38f3d3c7d40bfb81c93e36c36668",
+    "sqlite": "SELECT e.user,e.course,e.created,p.active FROM enrollments e LEFT JOIN people p ON p.id=e.user WHERE e.course=? ORDER BY e.user LIMIT ?",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT e.\"user\",e.course,e.created,p.active FROM enrollments e LEFT JOIN people p ON p.id=e.\"user\" WHERE e.course=%L ORDER BY e.\"user\" LIMIT %L) found",
+    "arity": 2,
+    "write": false,
+    "registration": false
+  },
+  {
     "id": "613bc9d7a0ca88f6b41b0bcf0df2dfbf1e9afbd8d8b6d4fe4ce804147716c1d6",
     "sqlite": "SELECT enabled FROM auth_totp WHERE user=?",
     "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT enabled FROM auth_totp WHERE \"user\"=%L) found",
@@ -1196,6 +1228,14 @@
     "sqlite": "SELECT key FROM settings WHERE key LIKE 'course:%:development' AND value='on'",
     "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT key FROM settings WHERE key LIKE 'course:%%:development' AND value='on') found",
     "arity": 0,
+    "write": false,
+    "registration": false
+  },
+  {
+    "id": "7a865206a330ca2f48fd93a9136fdc7e57d68228ba8b3a71b52a2d69be51efb7",
+    "sqlite": "SELECT key,value FROM settings WHERE key IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT key,value FROM settings WHERE key IN (%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L)) found",
+    "arity": 64,
     "write": false,
     "registration": false
   },
@@ -1388,6 +1428,22 @@
     "sqlite": "SELECT user FROM auth_totp WHERE user=? AND enabled=1",
     "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT \"user\" FROM auth_totp WHERE \"user\"=%L AND enabled=1) found",
     "arity": 1,
+    "write": false,
+    "registration": false
+  },
+  {
+    "id": "301b068fe7e6686ecc067480e9e102c686f0849c5301a4e75052836586e5125c",
+    "sqlite": "SELECT user,lesson,done,score,updated FROM progress WHERE course=? AND user IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) AND (user>? OR (user=? AND lesson>?)) ORDER BY user,lesson LIMIT ?",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT \"user\",lesson,done,score,updated FROM progress WHERE course=%L AND \"user\" IN (%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L) AND (\"user\">%L OR (\"user\"=%L AND lesson>%L)) ORDER BY \"user\",lesson LIMIT %L) found",
+    "arity": 69,
+    "write": false,
+    "registration": false
+  },
+  {
+    "id": "03508e347c106091b5ae2aa5ca9d5cd356bbe90b2c3a0a727d8078327b71366a",
+    "sqlite": "SELECT user,lesson,done,score,updated FROM progress WHERE course=? AND user IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ORDER BY user,lesson LIMIT ?",
+    "sql": "SELECT jsonb_build_object('results',COALESCE(jsonb_agg(to_jsonb(found)),'[]'::jsonb),'changes',0) FROM (SELECT \"user\",lesson,done,score,updated FROM progress WHERE course=%L AND \"user\" IN (%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L,%L) ORDER BY \"user\",lesson LIMIT %L) found",
+    "arity": 66,
     "write": false,
     "registration": false
   },
