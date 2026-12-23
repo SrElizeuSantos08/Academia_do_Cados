@@ -16,9 +16,7 @@ const postgres=new SupabaseDatabase({SUPABASE_URL:'https://abcdefghijklmnopqrst.
     return new Response(result,{status:200});
   }catch{return new Response('{}',{status:400});}
 });
-// Invoke the same route logic while retaining the production provider guard.
-// This wrapper is test-only; the real adapter still identifies as Supabase.
-const pgDb={prepare:postgres.prepare.bind(postgres),batch:postgres.batch.bind(postgres)};
+const pgDb=postgres;
 const sqlite=new DatabaseSync(':memory:');
 sqlite.exec('CREATE TABLE people(id TEXT PRIMARY KEY,active INTEGER);CREATE TABLE courses(id TEXT PRIMARY KEY,body TEXT,published INTEGER);CREATE TABLE enrollments(user TEXT,course TEXT,created TEXT,PRIMARY KEY(user,course));CREATE TABLE progress(user TEXT,course TEXT,lesson TEXT,done INTEGER,score INTEGER,updated TEXT,PRIMARY KEY(user,course,lesson));CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE audit(id TEXT PRIMARY KEY,user TEXT,action TEXT,target TEXT,created TEXT);');
 const db={prepare(q){return {bind(...a){return {first:async()=>sqlite.prepare(q).get(...a)||null,all:async()=>({results:sqlite.prepare(q).all(...a)}),run:async()=>({meta:{changes:Number(sqlite.prepare(q).run(...a).changes)}})}}}},async batch(stmts){sqlite.exec('BEGIN');try{const r=[];for(const s of stmts)r.push(await s.run());sqlite.exec('COMMIT');return r;}catch(e){sqlite.exec('ROLLBACK');throw e;}}};
@@ -40,12 +38,12 @@ for(const u of ['eq-001','eq-002'])for(const lesson of ['l',final.key]){
 }
 pg('BEGIN;'+seed+'COMMIT;');
 const actor={id:'eq-admin',role:'admin',active:1},clock=new Date('2026-12-23T15:00:00Z');
-const invoke=(database,path,verb='GET',dueDate,who=actor)=>route({db:database,path,verb,actor:who,clock,json:async()=>({dueDate})});
+const invoke=(database,path,verb='GET',dueDate,who=actor,supabaseEnabled=true)=>route({db:database,path,verb,actor:who,clock,supabaseEnabled,json:async()=>({dueDate})});
 async function same(path,verb='GET',dueDate,who=actor){
  const a=await invoke(db,path,verb,dueDate,who),b=await invoke(pgDb,path,verb,dueDate,who);
  assert.deepEqual(b,a);return a;
 }
-await assert.rejects(invoke(postgres,['summary',course.id]),{status:503});
+await assert.rejects(invoke(postgres,['summary',course.id],'GET',undefined,actor,false),{status:503});
 await same(['course',course.id],'PATCH','2026-12-23');
 await same(['enrollment',course.id,'eq-002'],'PATCH','2026-12-22');
 await same(['enrollment',course.id,'eq-003'],'PATCH','2027-02-01');

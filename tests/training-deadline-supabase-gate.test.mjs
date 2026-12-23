@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {trainingDeadlineRoute as route} from '../lib/training-deadline-route.mjs';
+const admin={id:'a',role:'admin',active:1};
+let queries=0,writes=0;
+const db={provider:'supabase',prepare(q){queries++;return {bind(){return {all:async()=>{throw Object.assign(new Error('Gateway outdated'),{status:503});}};}}},batch(){writes++;throw Error('unexpected write');}};
+const run=(extra={})=>route({db,actor:admin,path:['course','c'],verb:'PATCH',json:async()=>({dueDate:'2027-01-01'}),...extra});
+await assert.rejects(run(),{status:503});assert.equal(queries,0);
+await assert.rejects(run({supabaseEnabled:'on'}),{status:503});assert.equal(queries,0);
+await assert.rejects(run({supabaseEnabled:true,actor:{id:'s',role:'student',active:1}}),{status:403});assert.equal(queries,0);
+await assert.rejects(run({supabaseEnabled:true}),{status:503});assert.equal(queries,1);assert.equal(writes,0);
+console.log('PASS: server-only opt-in, unauthorized request blocked before probe, outdated gateway fails closed');
