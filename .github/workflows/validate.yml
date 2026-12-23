@@ -62,19 +62,11 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-      - name: Generate versioned migration candidate
+      - name: Verify versioned gateway migration
         run: |
-          supabase migration new training_deadline_gateway
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_training_deadline_gateway.sql' -print)"
-          test "$(printf '%s\n' "$migration" | wc -l)" -eq 1
-          test -f "$migration"
-          cp supabase/backend-rpc.sql "$migration"
+          cmp supabase/backend-rpc.sql supabase/migrations/20261223112527_training_deadline_gateway.sql
           mkdir -p migration-candidate
-          cp "$migration" migration-candidate/
-          echo "Generated migration: $migration"
+          cp supabase/migrations/20261223112527_training_deadline_gateway.sql migration-candidate/
       - name: Test gateway in isolated PostgreSQL
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
